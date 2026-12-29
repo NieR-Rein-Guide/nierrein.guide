@@ -64,7 +64,7 @@ export default function Header(): JSX.Element {
   return (
     <>
       <div className="absolute xl:fixed right-0 left-0 top-0 mx-auto z-menu hidden xl:block">
-        <div className="relative flex flex-wrap gap-x-1 gap-y-1 justify-start items-center px-4 py-2 bg-grey-lighter text-beige w-full border-b border-beige-inactive/20">
+        <div className="relative flex flex-wrap gap-x-1 gap-y-1 justify-start md:justify-center items-center px-4 py-2 bg-grey-lighter text-beige w-full border-b border-beige-inactive/20">
           <div className="contents">
           <a
             href="https://nier.fandom.com/wiki/NieR_Reincarnation"
@@ -237,7 +237,7 @@ export default function Header(): JSX.Element {
 
       <nav
         className={classNames(
-          "xl:flex flex-col gap-y-3 xl:flex-row justify-start gap-x-6 w-full relative bg-grey-dark border-y py-4 border-beige/50 -mt-8 xl:mt-0 mb-16 transition ease-out-cubic transform origin-top xl:scale-y-100 xl:max-h-full px-4 xl:px-0",
+          "xl:flex flex-col gap-y-3 xl:flex-row justify-center gap-x-6 w-full relative bg-grey-dark border-y py-4 border-beige/50 -mt-8 xl:mt-0 mb-16 transition ease-out-cubic transform origin-top xl:scale-y-100 xl:max-h-full px-4 xl:px-0",
           isNavOpened ? "flex" : "hidden",
         )}
       >

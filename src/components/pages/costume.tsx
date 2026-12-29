@@ -2,13 +2,13 @@
 
 import Meta from "@components/Meta";
 import Layout from "@components/Layout";
-import Link from "next/link";
 import CostumeDetails from "@components/CharacterInfo";
 import { useEffect, useState, type ComponentProps, type JSX } from "react";
 import CharacterCostumes from "@components/characters/CharacterCostumes";
+import CostumeViewTabs from "@components/characters/CostumeViewTabs";
 import slug from "slugg";
+import classNames from "classnames";
 import { CDN_URL } from "@config/constants";
-import SVG from "react-inlinesvg";
 import {
   character,
   character_rank_bonus,
@@ -22,10 +22,11 @@ import {
   emblem,
 } from "@generated/prisma-dump/client";
 import * as Tabs from "@radix-ui/react-tabs";
-import TierlistTab from "@components/tierlist/TierListTab";
-import Lines from "@components/decorations/Lines";
 import DebrisThumbnail from "@components/DebrisThumbnail";
-import Chip from "@mui/material/Chip";
+import Squares from "@components/decorations/Squares";
+import OverlapTitle from "@components/decorations/OverlapTitle";
+import RankBonuses from "@components/characters/RankBonuses";
+import StoryViewTabs from "@components/stories/StoryViewTabs";
 import { CharacterStory } from "@components/stories/CharacterStory";
 import { ExCharacterStory } from "@components/stories/ExCharacterStory";
 import { RodCharacterStory } from "@components/stories/RodCharacterStory";
@@ -97,28 +98,16 @@ export default function CostumePage({
         description={currentCostume.description}
       />
 
-      <nav className="flex flex-col items-start md:items-center gap-y-4 md:flex-row justify-between">
-        <Link href="/characters" className="btn">
-          <SVG src="/decorations/arrow-left.svg" className="h-6" />
-          <span>Return to Characters</span>
-        </Link>
-      </nav>
-
       <Tabs.Root className="mt-8" defaultValue="costume">
-        <Tabs.List className="grid grid-cols-2">
-          <TierlistTab className="w-full" index="costume">
-            <span className="text-base text-shadow text-white">Costume</span>
-          </TierlistTab>
-          <TierlistTab className="w-full" index="character">
-            <span className="text-base text-shadow text-white">Character</span>
-          </TierlistTab>
-        </Tabs.List>
+        <CostumeViewTabs
+          currentCharacter={currentCharacter}
+          currentCostume={currentCostume}
+        />
 
         <div className="mt-12 md:mt-0 md:col-span-10">
           <Tabs.Content value="costume">
             <div className="hidden md:block">
               <CharacterCostumes
-                currentCharacter={currentCharacter}
                 costumes={costumes.filter(
                   () =>
                     currentCostume.character_id ===
@@ -146,46 +135,63 @@ export default function CostumePage({
             )}
           </Tabs.Content>
 
-          <Tabs.Content className="flex flex-col gap-8" value="character">
-            {rankBonus && (
-              <div className="mt-1 flex flex-col">
-                <h3 className="text-2xl text-beige text-center my-4">
-                  Rank bonuses
-                </h3>
-                <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-                  {rankBonus.map((rank, index) => (
-                    <Chip
-                      key={`${rank.character_id}-${index}`}
-                      label={`${rank.description}`}
-                      variant="outlined"
-                    />
-                  ))}
-                </div>
-              </div>
-            )}
+          <Tabs.Content className="flex flex-col gap-8 md:mt-6" value="character">
+            <div className="relative bg-grey-dark bordered p-4 pt-8 md:p-6 md:pt-10">
+              <OverlapTitle>Stories</OverlapTitle>
 
-            <div>
-              <Lines
-                className="mb-2"
-                containerClass="justify-center"
-                svgClass="w-96 xl:w-42"
-              >
-                <h2 className="text-2xl text-center">
-                  Character Exalt Debris (Lv.100)
-                </h2>
-              </Lines>
-              <div className="flex gap-4 bg-grey-dark p-4 relative bordered">
+              <Tabs.Root defaultValue="character">
+                <StoryViewTabs />
+
+                <div className="mt-12 md:mt-0 md:col-span-10">
+                  <Tabs.Content className="flex flex-col gap-8" value="character">
+                    <CharacterStory
+                      character={currentCharacter}
+                      framed={false}
+                    />
+                  </Tabs.Content>
+                  <Tabs.Content className="flex flex-col gap-8" value="ex-story">
+                    <ExCharacterStory character={currentCharacter} />
+                  </Tabs.Content>
+                  <Tabs.Content className="flex flex-col gap-8" value="rod-story">
+                    <RodCharacterStory character={currentCharacter} />
+                  </Tabs.Content>
+                  <Tabs.Content
+                    className="flex flex-col gap-8"
+                    value="hidden-story"
+                  >
+                    <CharacterHiddenStory character={currentCharacter} />
+                  </Tabs.Content>
+                </div>
+              </Tabs.Root>
+            </div>
+
+            <div
+              className={classNames(
+                "grid grid-cols-1 gap-8",
+                rankBonus.length > 0 && "md:grid-cols-2"
+              )}
+            >
+              <RankBonuses rankBonus={rankBonus} />
+
+              <div className="relative bg-grey-dark bordered p-4 pt-8 md:p-6 md:pt-10">
+                <Squares />
+                <OverlapTitle>Character Exalt Debris</OverlapTitle>
                 <div className="flex items-center">
-                  <div className="relative mr-4">
+                  <div className="relative mr-4 shrink-0">
                     <DebrisThumbnail
-                      sizeClasses="h-16 w-16"
+                      sizeClasses="h-20 w-20"
                       {...currentCostume.character.debris}
                     />
                   </div>
                   <div className="flex flex-col items-start">
-                    <strong className="font-display text-2xl text-beige">
-                      {currentCostume.character.debris?.name ?? "WIP"}
-                    </strong>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <strong className="font-display text-2xl text-beige">
+                        {currentCostume.character.debris?.name ?? "WIP"}
+                      </strong>
+                      <span className="bg-brown px-2 py-1 text-xs">
+                        Lv. 100
+                      </span>
+                    </div>
                     <p className="text-beige-text">
                       <span>
                         {currentCostume.character.debris?.description_long ??
@@ -196,57 +202,6 @@ export default function CostumePage({
                 </div>
               </div>
             </div>
-
-            <Lines
-              className="mb-2"
-              containerClass="justify-center"
-              svgClass="w-96 xl:w-42"
-            >
-              <h2 className="text-2xl text-center">Stories</h2>
-            </Lines>
-
-            <Tabs.Root defaultValue="character">
-              <Tabs.List className="grid grid-cols-2 md:grid-cols-4">
-                <TierlistTab className="w-full" index="character">
-                  <span className="text-base text-shadow text-white">
-                    Character Story
-                  </span>
-                </TierlistTab>
-                <TierlistTab className="w-full" index="ex-story">
-                  <span className="text-base text-shadow text-white">
-                    EX Story
-                  </span>
-                </TierlistTab>
-                <TierlistTab className="w-full" index="rod-story">
-                  <span className="text-base text-shadow text-white">
-                    RoD Story
-                  </span>
-                </TierlistTab>
-                <TierlistTab className="w-full" index="hidden-story">
-                  <span className="text-base text-shadow text-white">
-                    Hidden Story
-                  </span>
-                </TierlistTab>
-              </Tabs.List>
-
-              <div className="mt-12 md:mt-0 md:col-span-10">
-                <Tabs.Content className="flex flex-col gap-8" value="character">
-                  <CharacterStory character={currentCharacter} />
-                </Tabs.Content>
-                <Tabs.Content className="flex flex-col gap-8" value="ex-story">
-                  <ExCharacterStory character={currentCharacter} />
-                </Tabs.Content>
-                <Tabs.Content className="flex flex-col gap-8" value="rod-story">
-                  <RodCharacterStory character={currentCharacter} />
-                </Tabs.Content>
-                <Tabs.Content
-                  className="flex flex-col gap-8"
-                  value="hidden-story"
-                >
-                  <CharacterHiddenStory character={currentCharacter} />
-                </Tabs.Content>
-              </div>
-            </Tabs.Root>
           </Tabs.Content>
         </div>
       </Tabs.Root>

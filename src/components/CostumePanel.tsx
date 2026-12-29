@@ -111,7 +111,7 @@ export function CostumePanel({ costumeId }) {
           <div className="flex w-64">
             <CostumeThumbnail
               href={`/characters/${costume.character.slug}/${costume.slug}`}
-              src={`${CDN_URL}${costume.image_path_base}standard.png`}
+              src={`${CDN_URL}${costume.image_path_base}battle.png`}
               alt={costume.title}
               weaponType={costume.weapon_type}
               rarity={costume.rarity}

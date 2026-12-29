@@ -116,7 +116,7 @@ export default function EmblemsPage({
                         return (
                           <CostumeThumbnail
                             key={char.character_id}
-                            src={`${CDN_URL}${char.costume[0].image_path_base}standard.png`}
+                            src={`${CDN_URL}${char.costume[0].image_path_base}battle.png`}
                             alt={char.name}
                           />
                         );
