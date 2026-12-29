@@ -10,7 +10,8 @@ import logoData from "../../lottie/logo.json";
 import { useEffect, useState, type JSX } from "react";
 import SVG from "react-inlinesvg";
 import { FaYoutube } from "react-icons/fa";
-// import SettingsModal from "@components/Settings";
+import SettingsDropdown from "@components/SettingsDropdown";
+import RegionSelect from "@components/RegionSelect";
 import { ITEMS } from "@components/DatabaseNavbar";
 
 const Lottie = dynamic(() => import("react-lottie-player"), {
@@ -62,8 +63,9 @@ export default function Header(): JSX.Element {
 
   return (
     <>
-      <div className="absolute xl:fixed right-0 left-0 top-0 mx-auto z-menu">
+      <div className="absolute xl:fixed right-0 left-0 top-0 mx-auto z-menu hidden xl:block">
         <div className="relative flex flex-wrap gap-x-1 gap-y-1 justify-start md:justify-center items-center px-4 py-2 bg-grey-lighter text-beige w-full border-b border-beige-inactive/20">
+          <div className="contents">
           <a
             href="https://nier.fandom.com/wiki/NieR_Reincarnation"
             className="group flex items-center gap-x-1.5 text-xs md:text-sm px-2.5 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200"
@@ -142,11 +144,17 @@ export default function Header(): JSX.Element {
           >
             Naoto Hex <FaYoutube className="w-4 h-4 opacity-70 group-hover:opacity-100 transition-opacity duration-200" />
           </a>
+          </div>
+
+          <div className="hidden xl:flex xl:absolute xl:right-4 xl:top-1/2 xl:-translate-y-1/2 xl:items-center xl:gap-x-1">
+            <RegionSelect />
+            <SettingsDropdown />
+          </div>
         </div>
       </div>
 
       <header className="container relative">
-        <div className="flex justify-between items-center flex-wrap gap-y-8 mt-12 mb-12 lg:mt-16">
+        <div className="flex justify-between items-center flex-wrap gap-y-8 mt-4 xl:mt-16 mb-12">
           <Link
             href="/"
             passHref={true}
@@ -209,7 +217,11 @@ export default function Header(): JSX.Element {
             </div>
           </nav>
 
-          <div className="flex gap-x-2 xl:hidden">
+          <div className="flex gap-x-2 items-center xl:hidden">
+            <SettingsDropdown
+              iconSize={22}
+              triggerClassName="mr-2 p-2"
+            />
             <button
               onClick={handleNavToggle}
               className={classNames(
@@ -286,6 +298,90 @@ export default function Header(): JSX.Element {
             </span>
           </Link>
         ))}
+
+        <div className="xl:hidden mt-4 pt-2 border-t border-beige/50">
+          <h3 className="text-beige text-xl text-center">Links</h3>
+        </div>
+        <div className="grid grid-cols-2 gap-3 xl:hidden">
+          <a
+            href="https://nier.fandom.com/wiki/NieR_Reincarnation"
+            className="flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200"
+          >
+            <img
+              src="https://www.google.com/s2/favicons?domain=nier.fandom.com&sz=32"
+              alt=""
+              className="w-4 h-4 opacity-70"
+            />
+            NieR Wiki
+          </a>
+          <a
+            href="https://accords-library.com/"
+            className="flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200"
+          >
+            <img
+              src="https://www.google.com/s2/favicons?domain=accords-library.com&sz=32"
+              alt=""
+              className="w-4 h-4 opacity-70"
+            />
+            Accord's Library
+          </a>
+          <a
+            href="https://reinlibrary.neocities.org/"
+            className="flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200"
+          >
+            <img
+              src="https://www.google.com/s2/favicons?domain=reinlibrary.neocities.org&sz=32"
+              alt=""
+              className="w-4 h-4 opacity-70"
+            />
+            Re[in] Library
+          </a>
+          <a
+            href="https://nierrein.com/"
+            className="flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200"
+          >
+            <img
+              src="https://www.google.com/s2/favicons?domain=nierrein.com&sz=32"
+              alt=""
+              className="w-4 h-4 opacity-70"
+            />
+            nierrein.com
+          </a>
+          <a
+            href="https://lunar-tear.com/"
+            className="flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200"
+          >
+            <img
+              src="https://www.google.com/s2/favicons?domain=lunar-tear.com&sz=32"
+              alt=""
+              className="w-4 h-4 opacity-70"
+            />
+            Lunar Tear
+          </a>
+          <a
+            href="https://veritr1x.github.io/bunker/"
+            className="flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200"
+          >
+            <img
+              src="https://www.google.com/s2/favicons?domain=veritr1x.github.io&sz=32"
+              alt=""
+              className="w-4 h-4 opacity-70"
+            />
+            Bunker
+          </a>
+          <a
+            href="https://www.youtube.com/@BillyCoolGR/featured"
+            className="flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200"
+          >
+            <FaYoutube className="w-4 h-4 opacity-70" /> BillyCool
+          </a>
+          <a
+            href="https://www.youtube.com/@naotohex/videos"
+            className="flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200"
+          >
+            <FaYoutube className="w-4 h-4 opacity-70" /> Naoto Hex
+          </a>
+        </div>
       </nav>
     </>
   );

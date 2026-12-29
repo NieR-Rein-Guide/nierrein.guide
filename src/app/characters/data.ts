@@ -207,37 +207,6 @@ export async function getCharacterPageData(
   );
 }
 
-export async function getCharacterStaticParams() {
-  const characters = await cachedPrismaRead("dump", "character", "findMany", {
-    select: {
-      slug: true,
-    },
-  });
-
-  return characters.map((character) => ({ character: character.slug }));
-}
-
-export async function getCostumeStaticParams() {
-  const costumes = await cachedPrismaRead("dump", "costume", "findMany", {
-    select: {
-      title: true,
-      slug: true,
-      character: {
-        select: {
-          slug: true,
-        },
-      },
-    },
-  });
-
-  return costumes
-    .filter((costume) => costume.title)
-    .map((costume) => ({
-      character: costume.character.slug,
-      costume: costume.slug,
-    }));
-}
-
 function groupByKey(list, key) {
   return list.reduce(
     (hash, obj) => ({

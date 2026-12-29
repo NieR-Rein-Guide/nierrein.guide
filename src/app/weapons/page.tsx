@@ -1,4 +1,4 @@
-import WeaponsIndex from "./WeaponsIndex";
+import WeaponsPageRedesigned from "@components/weapons/WeaponsPageRedesigned";
 import { getAllWeapons } from "@models/weapon";
 import { cachedPrismaRead } from "@libs/cached-prisma";
 export const instant = false;
@@ -15,5 +15,5 @@ export default async function Page() {
     JSON.stringify({ weapons, abilitiesLookup, characters }),
   );
 
-  return <WeaponsIndex {...props} />;
+  return <WeaponsPageRedesigned {...props} />;
 }

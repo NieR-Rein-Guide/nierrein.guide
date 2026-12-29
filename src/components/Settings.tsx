@@ -3,6 +3,8 @@ import { useSettingsStore } from "@store/settings";
 import AwakeningLevelSelect from "./AwakeningLevelSelect";
 import CursedGodSlabsSelect from "./CursedGodSlabsSelect";
 import StoneSlabsSelect from "./StoneSlabsSelect";
+import SkillLevelSelect from "./SkillLevelSelect";
+import AscendLevelSelect from "./AscendLevelSelect";
 import Checkbox from "@components/form/Checkbox";
 
 export default function SettingsModal() {
@@ -36,6 +38,8 @@ export default function SettingsModal() {
         />
       </div>
       <AwakeningLevelSelect />
+      <SkillLevelSelect />
+      <AscendLevelSelect />
       <StoneSlabsSelect />
       <CursedGodSlabsSelect />
       <div className="bg-grey-dark border border-red-300/50 p-2 flex justify-between">

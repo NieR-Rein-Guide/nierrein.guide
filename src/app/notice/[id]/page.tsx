@@ -2,25 +2,6 @@ import NoticePage from "./NoticePage";
 import { notFound } from "next/navigation";
 import { cachedPrismaRead } from "@libs/cached-prisma";
 
-export async function generateStaticParams() {
-  const notifications = await cachedPrismaRead(
-    "nrg",
-    "notification",
-    "findMany",
-    {
-      select: {
-        notification_id: true,
-      },
-    },
-  );
-
-  const params = notifications.map((notification) => ({
-    id: `${notification.notification_id}`,
-  }));
-
-  return params.length ? params : [{ id: "__placeholder__" }];
-}
-
 export default async function Page({
   params,
 }: {

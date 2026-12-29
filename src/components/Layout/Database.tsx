@@ -8,7 +8,6 @@ import PanelGroup from "@components/PanelGroup";
 import { usePanelStore } from "@store/panels";
 import { CostumePanel } from "@components/CostumePanel";
 import ErrorBoundary from "@components/Error";
-import Settings from "@components/Settings";
 import {
   Button,
   ToggleButton,
@@ -69,7 +68,6 @@ function DatabaseLayout({
           )}
         >
           {aside}
-          <Settings />
         </aside>
         <main
           className={classNames(

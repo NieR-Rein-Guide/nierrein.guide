@@ -6,7 +6,6 @@ import Link from "next/link";
 import CostumeDetails from "@components/CharacterInfo";
 import { useEffect, useState, type ComponentProps, type JSX } from "react";
 import CharacterCostumes from "@components/characters/CharacterCostumes";
-import CostumeSelect from "@components/characters/CostumeSelect";
 import slug from "slugg";
 import { CDN_URL } from "@config/constants";
 import SVG from "react-inlinesvg";
@@ -22,10 +21,7 @@ import {
   debris,
   emblem,
 } from "@generated/prisma-dump/client";
-import { useSettingsStore } from "store/settings";
-import Slider from "rc-slider";
 import * as Tabs from "@radix-ui/react-tabs";
-import { Switch } from "@mui/material";
 import TierlistTab from "@components/tierlist/TierListTab";
 import Lines from "@components/decorations/Lines";
 import DebrisThumbnail from "@components/DebrisThumbnail";
@@ -71,11 +67,6 @@ export default function CostumePage({
   const [currentCostume, setCurrentCostume] = useState<Costume | null>(
     (selectedCostume as Costume) || costumes[0],
   );
-  const [skillLevel, setSkillLevel] = useState(14);
-  const [ascendLevel, setAscendLevel] = useState(4);
-
-  const isExalted = useSettingsStore((state) => state.isExalted);
-  const setIsExalted = useSettingsStore((state) => state.setIsExalted);
 
   // Select the first costume if the character changes
   useEffect(() => {
@@ -111,45 +102,6 @@ export default function CostumePage({
           <SVG src="/decorations/arrow-left.svg" className="h-6" />
           <span>Return to Characters</span>
         </Link>
-
-        <div className="flex flex-col-reverse sm:flex-row items-center gap-x-4 w-full md:w-auto">
-          <div className="flex items-center sm:items-start sm:flex-col h-9">
-            <label htmlFor="exalt" className="text-beige cursor-pointer">
-              Exalted Stats
-            </label>
-            <Switch
-              id="exalt"
-              size="small"
-              onChange={(e) => setIsExalted(e.target.checked)}
-              checked={isExalted}
-            />
-          </div>
-          <div className="hidden md:block mr-4 w-32">
-            <p className="text-beige">Skill Lv. {skillLevel + 1}</p>
-            <Slider
-              value={skillLevel}
-              className="mt-2 xl:mt-0 max-w-lg"
-              min={0}
-              max={14}
-              onChange={(value) => setSkillLevel(value as number)}
-            />
-          </div>
-          <div className="hidden md:block mr-4 w-32">
-            <p className="text-beige">Ascend Lv. {ascendLevel}</p>
-            <Slider
-              value={ascendLevel}
-              className="mt-2 xl:mt-0 max-w-lg"
-              min={0}
-              max={4}
-              onChange={(value) => setAscendLevel(value as number)}
-            />
-          </div>
-          <CostumeSelect
-            costumes={costumes.toSorted(
-              (a, b) => -b.character.name.localeCompare(a.character.name)
-            )}
-          />
-        </div>
       </nav>
 
       <Tabs.Root className="mt-8" defaultValue="costume">
@@ -190,8 +142,6 @@ export default function CostumePage({
                 skill={skills[currentCostume.costume_id]}
                 stats={stats[currentCostume.costume_id]}
                 rankBonus={rankBonus}
-                ascendLevel={ascendLevel}
-                skillLevel={skillLevel}
               />
             )}
           </Tabs.Content>

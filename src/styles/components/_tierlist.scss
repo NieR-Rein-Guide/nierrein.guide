@@ -1,6 +1,8 @@
 .tierlist__row {
   @apply grid gap-4 place-items-center;
   grid-template-columns: 1fr;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 200px;
 
   @media (min-width: theme(--breakpoint-md)) {
     @apply place-items-start;

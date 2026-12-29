@@ -16,14 +16,20 @@ export default function Lines({
         className
       )}
     >
-      <div className="hidden xl:flex justify-start">
-        <SVG src="/decorations/line-left-arrow.svg" className={svgClass} />
+      <div className="hidden xl:flex justify-start min-w-0">
+        <SVG
+          src="/decorations/line-left-arrow.svg"
+          className={classNames("min-w-0 max-w-full", svgClass)}
+        />
       </div>
-      <div className={classNames("flex relative w-full px-7", containerClass)}>
+      <div className={classNames("flex relative flex-1 px-7", containerClass)}>
         {children}
       </div>
-      <div className="hidden xl:flex justify-end">
-        <SVG src="/decorations/line-right-arrow.svg" className={svgClass} />
+      <div className="hidden xl:flex justify-end min-w-0">
+        <SVG
+          src="/decorations/line-right-arrow.svg"
+          className={classNames("min-w-0 max-w-full", svgClass)}
+        />
       </div>
     </div>
   );

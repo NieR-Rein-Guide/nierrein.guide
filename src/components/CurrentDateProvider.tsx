@@ -1,6 +1,13 @@
 "use client";
 
-import { createContext, useContext, useMemo, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 
 const CurrentDateContext = createContext<number | null>(null);
 
@@ -8,11 +15,21 @@ export function CurrentDateProvider({
   timestamp,
   children,
 }: {
-  timestamp: number;
+  timestamp?: number;
   children: ReactNode;
 }) {
+  const [currentTimestamp, setCurrentTimestamp] = useState(
+    timestamp ?? 0,
+  );
+
+  useEffect(() => {
+    if (timestamp === undefined) {
+      setCurrentTimestamp(Date.now());
+    }
+  }, [timestamp]);
+
   return (
-    <CurrentDateContext.Provider value={timestamp}>
+    <CurrentDateContext.Provider value={currentTimestamp}>
       {children}
     </CurrentDateContext.Provider>
   );

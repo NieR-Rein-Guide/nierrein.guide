@@ -95,34 +95,3 @@ export default async function Page({ params }: WeaponPageProps) {
   const props = JSON.parse(JSON.stringify({ selectedWeapon, events }));
   return <Weapon weapon={props.selectedWeapon} events={props.events} />;
 }
-
-export async function generateStaticParams() {
-  const [weapons, exWeapons] = await Promise.all([
-    cachedPrismaRead("dump", "weapon", "findMany", {
-      select: {
-        slug: true,
-      },
-      where: {
-        evolution_order: 2,
-        is_ex_weapon: false,
-      },
-      distinct: "evolution_group_id",
-    }),
-    cachedPrismaRead("dump", "weapon", "findMany", {
-      select: {
-        slug: true,
-      },
-      where: {
-        evolution_order: 11,
-        is_ex_weapon: true,
-      },
-      distinct: "evolution_group_id",
-    }),
-  ]);
-
-  const params = [...weapons, ...exWeapons]
-    .filter((weapon) => weapon.slug)
-    .map((weapon) => ({ weapon: weapon.slug }));
-
-  return params.length ? params : [{ weapon: "__placeholder__" }];
-}

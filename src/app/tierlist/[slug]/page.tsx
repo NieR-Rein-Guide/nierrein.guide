@@ -22,20 +22,3 @@ export default async function Page({ params }: TierListPageProps) {
 
   return <TierListPage {...props} />;
 }
-
-export async function generateStaticParams() {
-  const tierlists = await cachedPrismaRead("nrg", "tierlists", "findMany", {
-    where: {
-      is_unlisted: false,
-      votes: {
-        gt: 10,
-      },
-    },
-    select: {
-      slug: true,
-    },
-  });
-
-  const params = tierlists.map((tierlist) => ({ slug: tierlist.slug }));
-  return params.length ? params : [{ slug: "__placeholder__" }];
-}

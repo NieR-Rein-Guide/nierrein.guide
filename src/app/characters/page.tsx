@@ -1,4 +1,4 @@
-import Index from "@components/pages/costumes";
+import CharactersPageRedesigned from "@components/characters/CharactersPageRedesigned";
 import { getAllCostumes } from "@models/costume";
 import { cachedPrismaRead } from "@libs/cached-prisma";
 export const instant = false;
@@ -23,5 +23,5 @@ export default async function Page() {
     }),
   );
 
-  return <Index {...props} />;
+  return <CharactersPageRedesigned {...props} />;
 }

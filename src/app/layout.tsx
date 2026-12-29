@@ -10,7 +10,6 @@ import "rc-slider/assets/index.css";
 import Providers from "./providers";
 import { env } from "../env";
 import { SITE_URL } from "@config/constants";
-import { getCachedCurrentDate } from "@libs/cached-date";
 import { CurrentDateProvider } from "@components/CurrentDateProvider";
 
 export const metadata: Metadata = {
@@ -25,8 +24,6 @@ export const metadata: Metadata = {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>): Promise<JSX.Element> {
-  const currentTimestamp = (await getCachedCurrentDate()).getTime();
-
   return (
     <html lang="en">
       <head>
@@ -48,7 +45,7 @@ export default async function RootLayout({
         <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
       </head>
       <body>
-        <CurrentDateProvider timestamp={currentTimestamp}>
+        <CurrentDateProvider>
           <Providers>{children}</Providers>
         </CurrentDateProvider>
         {env.NODE_ENV === "production" && (

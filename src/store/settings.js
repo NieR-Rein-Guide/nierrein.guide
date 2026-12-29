@@ -14,6 +14,8 @@ export const useSettingsStore = create(
       stoneTowerSlabsPercent: 0, // 0 | 33 | 67 | 100
       cursedGodSlabsPercent: 0, // 0 | 33 | 67 | 100
       awakeningLevel: 0, // 0 | 1 | 2 | 3 | 4 | 5
+      skillLevel: 14,
+      ascendLevel: 4,
       isExalted: false,
       setShowUnreleasedContent: (showUnreleasedContent) =>
         set({ showUnreleasedContent }),
@@ -29,6 +31,10 @@ export const useSettingsStore = create(
         set({ cursedGodSlabsPercent }),
       setAwakeningLevel: (awakeningLevel) =>
         set({ awakeningLevel }),
+      setSkillLevel: (skillLevel) =>
+        set({ skillLevel }),
+      setAscendLevel: (ascendLevel) =>
+        set({ ascendLevel }),
       setShowInventory: (showInventory) =>
         set({ showInventory }),
       setOrder: (order) =>

@@ -93,8 +93,6 @@ function CostumeDetails({
   stats,
   rankBonus,
   character,
-  ascendLevel,
-  skillLevel,
 }: {
   costume: costume & {
     costume_ability_link: (costume_ability_link & {
@@ -132,8 +130,6 @@ function CostumeDetails({
   stats: costume_stat[];
   rankBonus: character_rank_bonus[];
   character: character;
-  ascendLevel: number;
-  skillLevel: number;
 }): JSX.Element {
   const currentDate = useCurrentDate();
   const hasReplace = REPLACE_COSTUME_IDS.includes(costume.costume_id);
@@ -151,6 +147,8 @@ function CostumeDetails({
   );
   const region = useSettingsStore((state) => state.region);
   const awakeningLevel = useSettingsStore((state) => state.awakeningLevel);
+  const ascendLevel = useSettingsStore((state) => state.ascendLevel);
+  const skillLevel = useSettingsStore((state) => state.skillLevel);
 
   const ownedCostumes = useInventoryStore((state) => state.costumes);
   const toggleFromInventory = useInventoryStore((state) => state.toggleCostume);

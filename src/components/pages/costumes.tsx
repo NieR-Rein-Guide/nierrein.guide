@@ -845,12 +845,7 @@ export function CostumesGrid({
           if (!isSmall) {
             return (
               <div
-                className={classNames(
-                  "group relative",
-                  isLibrary && !ownedCostumes.includes(cost.costume_id)
-                    ? "opacity-50"
-                    : "",
-                )}
+                className="group relative"
                 key={cost.costume_id}
               >
                 <div className="relative flex flex-col items-center justify-center gap-y-2 font-mono mb-2">
@@ -908,12 +903,7 @@ export function CostumesGrid({
 
           return (
             <div
-              className={classNames(
-                "group flex flex-col items-center gap-y-2 relative font-mono",
-                isLibrary && !ownedCostumes.includes(cost.costume_id)
-                  ? "opacity-50"
-                  : "",
-              )}
+              className="group flex flex-col items-center gap-y-2 relative font-mono"
               key={cost.costume_id}
             >
               <CostumeThumbnail

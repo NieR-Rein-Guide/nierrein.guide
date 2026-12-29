@@ -3,29 +3,6 @@ import slug from "slugg";
 import { notFound } from "next/navigation";
 import { cachedPrismaRead } from "@libs/cached-prisma";
 
-export async function generateStaticParams() {
-  const abilities = await cachedPrismaRead(
-    "dump",
-    "weapon_ability",
-    "findMany",
-    {
-      where: {
-        ability_level: 15,
-      },
-      select: {
-        ability_id: true,
-        name: true,
-      },
-    },
-  );
-
-  const params = abilities.map((ability) => ({
-    slug: `${slug(ability.name)}-${ability.ability_id.toString()}`,
-  }));
-
-  return params.length ? params : [{ slug: "__placeholder__" }];
-}
-
 export default async function Page({
   params,
 }: {

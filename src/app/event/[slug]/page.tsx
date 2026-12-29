@@ -1,19 +1,9 @@
 import EventPage from "./EventPage";
-import { getAllEvents, getEventBySlug } from "@models/event";
+import { getEventBySlug } from "@models/event";
 import prisma from "@libs/prisma";
 import { notFound } from "next/navigation";
 import { cachedPrismaRead } from "@libs/cached-prisma";
 export const instant = false;
-
-export async function generateStaticParams() {
-  const events = await getAllEvents({});
-
-  const params = events.map((event) => ({
-    slug: event.attributes.slug,
-  }));
-
-  return params.length ? params : [{ slug: "__placeholder__" }];
-}
 
 export default async function Page({
   params,

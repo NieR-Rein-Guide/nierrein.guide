@@ -1,4 +1,5 @@
 import "server-only";
+import { cookies } from "next/headers";
 import prisma from "./prisma";
 
 type Database = keyof typeof prisma;
@@ -34,6 +35,16 @@ function normalizeCacheValue(value: unknown): unknown {
   );
 }
 
+async function resolveRegionDatabase(
+  database: Database,
+  skipRegion = false,
+): Promise<Database> {
+  if (database !== "dump" || skipRegion) return database;
+  const store = await cookies();
+  if (store.get("region")?.value === "JP") return "dumpJp";
+  return database;
+}
+
 /**
  * Read from Prisma without Next.js cache. The "use cache" directive was
  * removed because Next.js 16 cache serialization cannot handle Prisma 7
@@ -45,8 +56,10 @@ export async function cachedPrismaRead<T = any>(
   model: string,
   operation: ReadOperation,
   args?: unknown,
+  skipRegion = false,
 ): Promise<T> {
-  const client = prisma[database] as any;
+  const resolved = await resolveRegionDatabase(database, skipRegion);
+  const client = prisma[resolved] as any;
   const result = await client[model][operation](args);
   return normalizeCacheValue(result) as T;
 }

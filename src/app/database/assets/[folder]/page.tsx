@@ -1,13 +1,6 @@
 import { notFound } from "next/navigation";
 import AssetsFolderPage from "./AssetsFolderPage";
-import { getAssetFiles, getAssetFolders } from "../data";
-
-export async function generateStaticParams() {
-  const folders = await getAssetFolders();
-  const params = folders.map((folder) => ({ folder }));
-
-  return params.length ? params : [{ folder: "__placeholder__" }];
-}
+import { getAssetFiles } from "../data";
 
 export default async function Page({
   params,

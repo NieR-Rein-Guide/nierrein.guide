@@ -31,7 +31,7 @@ import { useCreatedTierlists } from "@store/created-tierlists";
 import Link from "next/link";
 import { useInventoryStore } from "@store/inventory";
 import Checkbox from "@components/form/Checkbox";
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState, startTransition } from "react";
 
 import getBaseRarity from "@utils/getBaseRarity";
 import classNames from "classnames";
@@ -40,6 +40,21 @@ import { usePanelStore } from "@store/panels";
 import { useSettingsStore } from "@store/settings";
 import Element from "@components/Element";
 import ATTRIBUTES from "@utils/attributes";
+
+const InlineNote = memo(function InlineNote({
+  html,
+  className,
+}: {
+  html: string;
+  className?: string;
+}) {
+  return (
+    <div
+      className={className}
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  );
+});
 
 export interface TierListProps {
   tierlist: {
@@ -211,9 +226,9 @@ export function TierlistContent({
           )}
 
           <FormControl className="w-36 mt-8 md:mt-0">
-            <InputLabel id="attribute-select-label">Hiding mode</InputLabel>
+            <InputLabel id="hiding-mode-select-label">Hiding mode</InputLabel>
             <Select
-              labelId="attribute-select-label"
+              labelId="hiding-mode-select-label"
               value={hidingMode}
               label="Hiding mode"
               onChange={(e) => setHidingMode(e.target.value)}
@@ -234,7 +249,9 @@ export function TierlistContent({
             <Checkbox
               label="Show notes inline"
               isChecked={showNotesInline}
-              setState={(e) => setShowNotesInline(e.target.checked)}
+              setState={(e) =>
+                startTransition(() => setShowNotesInline(e.target.checked))
+              }
             />
           </div>
         </div>
@@ -253,11 +270,11 @@ export function TierlistContent({
       </div>
 
       <div className="z-50 fixed bottom-0 left-0 rounded-t-xl w-full lg:sticky lg:top-0 bg-grey-dark p-4 lg:rounded-b-xl lg:rounded-t-none flex gap-x-2 justify-between items-center">
-        <div className="flex gap-4 items-center overflow-hidden">
+        <div className="flex gap-4 items-center">
           <FormControl className="w-36 mt-2 lg:mt-4 md:mt-0">
-            <InputLabel id="attribute-select-label">Character</InputLabel>
+            <InputLabel id="character-select-label">Character</InputLabel>
             <Select
-              labelId="attribute-select-label"
+              labelId="character-select-label"
               value={characterId}
               label="Character"
               onChange={(e) => setCharacterId(e.target.value)}
@@ -287,9 +304,9 @@ export function TierlistContent({
           </FormControl>
 
           <FormControl className="w-36 mt-2 lg:mt-4 md:mt-0">
-            <InputLabel id="attribute-select-label">Attribute</InputLabel>
+            <InputLabel id="attribute-filter-select-label">Attribute</InputLabel>
             <Select
-              labelId="attribute-select-label"
+              labelId="attribute-filter-select-label"
               value={attribute}
               label="Attribute"
               onChange={(e) => setAttribute(e.target.value)}
@@ -328,7 +345,9 @@ export function TierlistContent({
             <Checkbox
               label="Show notes inline"
               isChecked={showNotesInline}
-              setState={(e) => setShowNotesInline(e.target.checked)}
+              setState={(e) =>
+                startTransition(() => setShowNotesInline(e.target.checked))
+              }
             />
           </div>
         </div>
@@ -534,13 +553,11 @@ export function TierlistContent({
                           </button>
                         </div>
 
-                        {showNotesInline && (
-                          <div
+                        {showNotesInline && tierItem.tooltip && (
+                          <InlineNote
                             className="wysiwyg flex-1 ml-4 max-w-xl"
-                            dangerouslySetInnerHTML={{
-                              __html: tierItem.tooltip,
-                            }}
-                          ></div>
+                            html={tierItem.tooltip}
+                          />
                         )}
                       </div>
                     );
@@ -615,13 +632,11 @@ export function TierlistContent({
                           </p>
                         </div>
 
-                        {showNotesInline && (
-                          <div
+                        {showNotesInline && tierItem.tooltip && (
+                          <InlineNote
                             className="flex-1 ml-4 max-w-xl"
-                            dangerouslySetInnerHTML={{
-                              __html: tierItem.tooltip,
-                            }}
-                          ></div>
+                            html={tierItem.tooltip}
+                          />
                         )}
                       </div>
                     );
