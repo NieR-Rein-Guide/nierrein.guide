@@ -29,7 +29,6 @@ export default function WeaponsPageRedesigned({
   characters,
 }: WeaponsPageRedesignedProps): JSX.Element {
   const currentDate = useCurrentDate();
-  const showUnreleasedContent = useSettingsStore((s) => s.showUnreleasedContent);
   const showInventory = useSettingsStore((s) => s.showInventory);
   const order = useSettingsStore((s) => s.order);
   const ownedWeapons = useInventoryStore((s) => s.weapons);
@@ -62,7 +61,6 @@ export default function WeaponsPageRedesigned({
         filteredCharacters,
         ownedWeapons,
         showInventory,
-        showUnreleasedContent,
         isRefinable,
         isEX,
         isRD,
@@ -76,7 +74,6 @@ export default function WeaponsPageRedesigned({
       filteredCharacters,
       ownedWeapons,
       showInventory,
-      showUnreleasedContent,
       isRefinable,
       isEX,
       isRD,
@@ -126,7 +123,6 @@ export default function WeaponsPageRedesigned({
             weapons={filteredWeapons}
             abilitiesLookup={abilitiesLookup}
             valuedWeaponType={valuedWeaponType}
-            showUnreleasedContent={showUnreleasedContent}
           />
         )}
 
@@ -135,7 +131,6 @@ export default function WeaponsPageRedesigned({
             weapons={filteredWeapons}
             isSmall={displayType === "compact"}
             isLibrary={order === "library"}
-            showUnreleasedContent={showUnreleasedContent}
           />
         )}
       </div>

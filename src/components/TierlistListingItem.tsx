@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Element from "./Element";
 import { tierlists } from "@generated/prisma-nrg/client";
-import { Chip } from "@mui/material";
+import Chip from "@mui/material/Chip";
 import axios from "axios";
 import { useRouter } from "next/navigation";
 import { FiThumbsUp } from "react-icons/fi";

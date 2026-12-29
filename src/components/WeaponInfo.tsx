@@ -240,7 +240,9 @@ export function SingleWeapon({
             >
               {isShowingModel && (
                 <ModelWithNoSSR
-                  path={`${CDN_URL}3d/actor/${weapon.asset_id}/mesh/dc_${weapon.asset_id}/dc_${weapon.asset_id}.fbx`}
+                  float
+                  path={`https://cdn.nierrein.guide/3d/actor/${weapon.asset_id}/mesh/dc_${weapon.asset_id}/dc_${weapon.asset_id}.fbx`}
+                  name={weapon.name}
                 />
               )}
             </div>
@@ -291,43 +293,49 @@ export function SingleWeapon({
             </button>
           </div>
 
-          <span className="flex absolute bottom-6 right-6">
-            {Array.from({
-              length: RARITY[weapon.rarity],
-            }).map((_, index) => (
-              <div className="w-8 h-8" key={index}>
-                <Star rarity={RARITY[weapon.rarity]} />
-              </div>
-            ))}
-          </span>
+          {!isShowingModel && (
+            <span className="flex absolute bottom-6 right-6">
+              {Array.from({
+                length: RARITY[weapon.rarity],
+              }).map((_, index) => (
+                <div className="w-8 h-8" key={index}>
+                  <Star rarity={RARITY[weapon.rarity]} />
+                </div>
+              ))}
+            </span>
+          )}
 
-          <div className="absolute flex flex-col gap-y-4 top-4 left-4 p-1">
-            <div className="w-16 h-16">
-              <Element type={weapon.attribute} />
+          {!isShowingModel && (
+            <div className="absolute flex flex-col gap-y-4 top-4 left-4 p-1">
+              <div className="w-16 h-16">
+                <Element type={weapon.attribute} />
+              </div>
+              <div className="w-16 h-16">
+                <Image
+                  src={weaponsIcons[weapon.weapon_type]}
+                  alt={weapon.weapon_type}
+                />
+              </div>
+
+              {weapon.is_ex_weapon && (
+                <SVG src="/icons/weapons/dark.svg" className="h-16 w-16" />
+              )}
             </div>
-            <div className="w-16 h-16">
-              <Image
-                src={weaponsIcons[weapon.weapon_type]}
-                alt={weapon.weapon_type}
+          )}
+
+          {!isShowingModel && (
+            <div className="absolute flex flex-col gap-y-4 top-4 right-4 p-1 z-20">
+              <Checkbox
+                label={
+                  ownedWeapons.includes(weapon.weapon_id) ? "Owned" : "Owned?"
+                }
+                isChecked={ownedWeapons.includes(weapon.weapon_id)}
+                setState={() => toggleFromInventory(weapon.weapon_id)}
               />
             </div>
+          )}
 
-            {weapon.is_ex_weapon && (
-              <SVG src="/icons/weapons/dark.svg" className="h-16 w-16" />
-            )}
-          </div>
-
-          <div className="absolute flex flex-col gap-y-4 top-4 right-4 p-1 z-20">
-            <Checkbox
-              label={
-                ownedWeapons.includes(weapon.weapon_id) ? "Owned" : "Owned?"
-              }
-              isChecked={ownedWeapons.includes(weapon.weapon_id)}
-              setState={() => toggleFromInventory(weapon.weapon_id)}
-            />
-          </div>
-
-          {weapon.costume && (
+          {weapon.costume && !isShowingModel && (
             <div className="absolute left-6 bottom-6 z-50">
               <CostumeThumbnail
                 href={`/characters/${weapon.costume.character.slug}/${weapon.costume.slug}`}

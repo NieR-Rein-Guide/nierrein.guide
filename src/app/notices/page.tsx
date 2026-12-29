@@ -22,7 +22,7 @@ export default async function Page() {
     },
   );
 
-  const props = JSON.parse(JSON.stringify({ notifications }));
+  const props = { notifications };
 
   return <NoticesPage {...props} />;
 }

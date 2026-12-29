@@ -26,7 +26,8 @@ import type {
 import type { loadouts, loadout_slots } from "@generated/prisma-nrg/client";
 import Link from "next/link";
 import SVG from "react-inlinesvg";
-import { Chip, Tooltip } from "@mui/material";
+import Chip from "@mui/material/Chip";
+import Tooltip from "@mui/material/Tooltip";
 import { FiThumbsUp } from "react-icons/fi";
 import { useRouter } from "next/navigation";
 import { useLoadoutsVotes } from "@store/votes";

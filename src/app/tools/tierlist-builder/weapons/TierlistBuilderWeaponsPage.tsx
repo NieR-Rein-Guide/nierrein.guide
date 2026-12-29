@@ -14,7 +14,6 @@ import type {
   weapon_stat,
 } from "@generated/prisma-dump/client";
 import Link from "next/link";
-import { useSettingsStore } from "@store/settings";
 import { useInventoryStore } from "@store/inventory";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import { Suspense, useEffect, useState } from "react";
@@ -27,16 +26,14 @@ import {
 } from "react-icons/fi";
 import classNames from "classnames";
 import Image from "next/image";
-import {
-  Autocomplete,
-  FormControl,
-  InputLabel,
-  MenuItem,
-  Modal,
-  Select,
-  TextField,
-  Tooltip,
-} from "@mui/material";
+import Autocomplete from "@mui/material/Autocomplete";
+import FormControl from "@mui/material/FormControl";
+import InputLabel from "@mui/material/InputLabel";
+import MenuItem from "@mui/material/MenuItem";
+import Modal from "@mui/material/Modal";
+import Select from "@mui/material/Select";
+import TextField from "@mui/material/TextField";
+import Tooltip from "@mui/material/Tooltip";
 import { BtnSecondary } from "@components/btn";
 import axios from "axios";
 import Wysiwyg from "@components/Wysiwyg";
@@ -134,10 +131,6 @@ function TierlistBuilder({ weapons }: TierlistBuilderProps): JSX.Element {
     weapons,
     filteredCharacters: [],
   });
-
-  const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent,
-  );
 
   const addTierlist = useCreatedTierlists((state) => state.addTierlist);
 
@@ -331,10 +324,6 @@ function TierlistBuilder({ weapons }: TierlistBuilderProps): JSX.Element {
 
   function getWeaponsSelection() {
     const filtered = filteredWeapons
-      .filter((costume) => {
-        if (showUnreleasedContent) return true;
-        return currentDate > new Date(costume.release_time);
-      })
       .filter((weap) => {
         if (!showOnlyInventory) return true;
         return ownedWeapons.includes(weap.weapon_id);

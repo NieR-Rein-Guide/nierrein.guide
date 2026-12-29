@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type JSX } from "react";
+import { useMemo, useState, type JSX } from "react";
 import Meta from "@components/Meta";
 import Layout from "@components/Layout";
 import { useSettingsStore } from "@store/settings";
@@ -26,7 +26,6 @@ export default function CharactersPageRedesigned({
   characters,
 }: CharactersPageRedesignedProps): JSX.Element {
   const currentDate = useCurrentDate();
-  const showUnreleasedContent = useSettingsStore((s) => s.showUnreleasedContent);
   const showInventory = useSettingsStore((s) => s.showInventory);
   const order = useSettingsStore((s) => s.order);
   const ownedCostumes = useInventoryStore((s) => s.costumes);
@@ -40,14 +39,8 @@ export default function CharactersPageRedesigned({
 
   const databaseDisplayType = useSettingsStore((s) => s.databaseDisplayType);
   const setDatabaseDisplayType = useSettingsStore((s) => s.setDatabaseDisplayType);
-  const [displayType, setDisplayType] = useState<ViewType>("grid");
-
-  useEffect(() => {
-    setDisplayType(databaseDisplayType as ViewType);
-  }, [databaseDisplayType]);
 
   function handleViewChange(value: ViewType) {
-    setDisplayType(value);
     setDatabaseDisplayType(value);
   }
 
@@ -61,7 +54,6 @@ export default function CharactersPageRedesigned({
         skills,
         ownedCostumes,
         showInventory,
-        showUnreleasedContent,
         rod,
         affinity,
         now: currentDate,
@@ -75,7 +67,6 @@ export default function CharactersPageRedesigned({
       skills,
       ownedCostumes,
       showInventory,
-      showUnreleasedContent,
       rod,
       affinity,
       currentDate,
@@ -90,12 +81,12 @@ export default function CharactersPageRedesigned({
         cover="https://nierrein.guide/cover-characters.jpg"
       />
 
-      <div className={displayType === "table" ? "w-full px-2 md:px-4 lg:px-8 py-8" : "container py-8"}>
+      <div className={(databaseDisplayType as ViewType) === "table" ? "w-full px-2 md:px-4 lg:px-8 py-8" : "container py-8"}>
         <CharactersToolbar
           characters={characters}
           resultCount={filteredCostumes.length}
           totalCount={costumes.length}
-          viewType={displayType}
+          viewType={databaseDisplayType as ViewType}
           onViewChange={handleViewChange}
           affinity={affinity}
           onAffinityChange={setAffinity}
@@ -115,22 +106,20 @@ export default function CharactersPageRedesigned({
           </div>
         )}
 
-        {displayType === "table" && (
+        {(databaseDisplayType as ViewType) === "table" && (
           <CostumesTable
             costumes={filteredCostumes}
             abilitiesLookup={abilitiesLookup}
             charactersLookup={charactersLookup}
-            showUnreleasedContent={showUnreleasedContent}
           />
         )}
 
-        {["grid", "compact"].includes(displayType) && (
+        {["grid", "compact"].includes(databaseDisplayType as ViewType) && (
           <CostumesGrid
             costumes={filteredCostumes}
             abilitiesLookup={abilitiesLookup}
             charactersLookup={charactersLookup}
-            showUnreleasedContent={showUnreleasedContent}
-            isSmall={displayType === "compact"}
+            isSmall={(databaseDisplayType as ViewType) === "compact"}
             isLibrary={order === "library"}
           />
         )}

@@ -5,7 +5,7 @@ import Layout from "@components/Layout";
 import Meta from "@components/Meta";
 import { useEffect, useRef, useState } from "react";
 import type { memoir, memoir_series } from "@generated/prisma-dump/client";
-import { Autocomplete } from "@mui/material";
+import Autocomplete from "@mui/material/Autocomplete";
 import TextField from "@mui/material/TextField";
 import { useRouter } from "next/navigation";
 import { Box } from "@mui/system";

@@ -92,6 +92,6 @@ export default async function Page({ params }: WeaponPageProps) {
     events = data.data;
   }
 
-  const props = JSON.parse(JSON.stringify({ selectedWeapon, events }));
+  const props = { selectedWeapon, events };
   return <Weapon weapon={props.selectedWeapon} events={props.events} />;
 }

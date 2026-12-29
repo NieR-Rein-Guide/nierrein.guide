@@ -71,5 +71,5 @@ export async function getTierlistsPageData(
     );
   }
 
-  return JSON.parse(JSON.stringify(props));
+  return props;
 }

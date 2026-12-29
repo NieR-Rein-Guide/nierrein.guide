@@ -2,7 +2,10 @@
 
 import { tierlists } from "@generated/prisma-nrg/client";
 import TierlistListingItem from "@components/TierlistListingItem";
-import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
+import FormControl from "@mui/material/FormControl";
+import InputLabel from "@mui/material/InputLabel";
+import MenuItem from "@mui/material/MenuItem";
+import Select from "@mui/material/Select";
 import ATTRIBUTES from "@utils/attributes";
 import { useEffect, useRef, useState, type JSX } from "react";
 import { useRouter } from "next/navigation";

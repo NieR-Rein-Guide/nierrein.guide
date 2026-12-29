@@ -2,7 +2,7 @@ import {
   CURSED_GOD_MONUMENT_SLABS,
   STONE_TOWER_MONUMENT_SLABS,
 } from "@config/constants";
-import { Tooltip } from "@mui/material";
+import Tooltip from "@mui/material/Tooltip";
 import { useSettingsStore } from "@store/settings";
 import classNames from "classnames";
 

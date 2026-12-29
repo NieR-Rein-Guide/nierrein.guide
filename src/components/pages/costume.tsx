@@ -25,7 +25,7 @@ import * as Tabs from "@radix-ui/react-tabs";
 import TierlistTab from "@components/tierlist/TierListTab";
 import Lines from "@components/decorations/Lines";
 import DebrisThumbnail from "@components/DebrisThumbnail";
-import { Chip } from "@mui/material";
+import Chip from "@mui/material/Chip";
 import { CharacterStory } from "@components/stories/CharacterStory";
 import { ExCharacterStory } from "@components/stories/ExCharacterStory";
 import { RodCharacterStory } from "@components/stories/RodCharacterStory";

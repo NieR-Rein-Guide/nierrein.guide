@@ -8,11 +8,9 @@ import PanelGroup from "@components/PanelGroup";
 import { usePanelStore } from "@store/panels";
 import { CostumePanel } from "@components/CostumePanel";
 import ErrorBoundary from "@components/Error";
-import {
-  Button,
-  ToggleButton,
-  ToggleButtonGroup,
-} from "@mui/material";
+import Button from "@mui/material/Button";
+import ToggleButton from "@mui/material/ToggleButton";
+import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import { FiFilter } from "react-icons/fi";
 import { useState, type JSX } from "react";
 import { MdFilterAlt, MdViewColumn, MdViewComfy } from "react-icons/md";

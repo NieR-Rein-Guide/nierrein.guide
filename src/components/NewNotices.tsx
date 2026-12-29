@@ -1,5 +1,7 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Pagination, Navigation } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/pagination";
 import Link from "next/link";
 import useBreakpoint from "@hooks/useBreakpoint";
 import classNames from "classnames";

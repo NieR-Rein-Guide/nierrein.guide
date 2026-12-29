@@ -1,7 +1,8 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Scrollbar } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/scrollbar";
 import Link from "next/link";
-import { useSettingsStore } from "@store/settings";
 import slug from "slugg";
 import { useMedia } from "react-use";
 import WeaponArtwork from "./WeaponArtwork";
@@ -21,9 +22,6 @@ export default function NewWeapons({
   weapons: WeaponWithCostume[];
 }) {
   const currentDate = useCurrentDate();
-  const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent,
-  );
 
   const isMobile = useMedia("(max-width: 1279px)", true);
 
@@ -40,11 +38,6 @@ export default function NewWeapons({
           className="cursor-move"
         >
           {weapons
-            .filter((weapon) => {
-              if (typeof window === "undefined") return true;
-              if (showUnreleasedContent) return true;
-              return currentDate > new Date(weapon.release_time);
-            })
             .map((weapon) => (
               <SwiperSlide key={weapon.weapon_id}>
                 <div className="relative">

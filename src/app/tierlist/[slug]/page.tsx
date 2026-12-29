@@ -18,7 +18,7 @@ export default async function Page({ params }: TierListPageProps) {
     "findMany",
     {},
   );
-  const props = JSON.parse(JSON.stringify({ tierlist, items, characters }));
+  const props = { tierlist, items, characters };
 
   return <TierListPage {...props} />;
 }

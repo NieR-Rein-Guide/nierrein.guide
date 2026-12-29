@@ -20,10 +20,6 @@ module.exports = {
       },
       {
         protocol: "https",
-        hostname: "assets.nierrein.guide",
-      },
-      {
-        protocol: "https",
         hostname: "cdn.nierrein.guide",
       },
     ],

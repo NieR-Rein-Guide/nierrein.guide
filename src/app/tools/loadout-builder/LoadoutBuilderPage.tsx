@@ -28,7 +28,10 @@ import { BtnSecondary } from "@components/btn";
 import toast from "react-hot-toast";
 import axios from "axios";
 import { useRouter } from "next/navigation";
-import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
+import FormControl from "@mui/material/FormControl";
+import InputLabel from "@mui/material/InputLabel";
+import MenuItem from "@mui/material/MenuItem";
+import Select from "@mui/material/Select";
 import ATTRIBUTES from "@utils/attributes";
 import type {
   character,
@@ -50,7 +53,6 @@ import type {
   weapon_stat,
 } from "@generated/prisma-dump/client";
 import Link from "next/link";
-import { useSettingsStore } from "@store/settings";
 import { useInventoryStore } from "@store/inventory";
 import Checkbox from "@components/form/Checkbox";
 
@@ -100,10 +102,6 @@ export default function LoadoutBuilderPage({
   charactersLookup,
   weaponsAbilitiesLookup,
 }: LoadoutBuilderProps): JSX.Element {
-  const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent,
-  );
-
   /**
    * Loadout slots
    */
@@ -199,7 +197,6 @@ export default function LoadoutBuilderPage({
           }
           abilitiesLookup={abilitiesLookup}
           charactersLookup={charactersLookup}
-          showUnreleasedContent={showUnreleasedContent}
           onRowClick={(event, costume) => setCostume(costume)}
         />
       </Modal>
@@ -219,7 +216,6 @@ export default function LoadoutBuilderPage({
           })}
           onRowClick={(event, weapon) => setWeapon(weapon)}
           abilitiesLookup={weaponsAbilitiesLookup}
-          showUnreleasedContent={showUnreleasedContent}
         />
       </Modal>
 

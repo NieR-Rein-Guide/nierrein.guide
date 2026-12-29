@@ -27,7 +27,7 @@ export default async function Page({
     notFound();
   }
 
-  const props = JSON.parse(JSON.stringify({ notification }));
+  const props = { notification };
 
   return <NoticePage {...props} />;
 }

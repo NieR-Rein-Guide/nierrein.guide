@@ -3,10 +3,6 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import type { JSX } from "react";
 import "@styles/index.scss";
-import "swiper/css";
-import "swiper/css/pagination";
-import "swiper/css/scrollbar";
-import "rc-slider/assets/index.css";
 import Providers from "./providers";
 import { env } from "../env";
 import { SITE_URL } from "@config/constants";
@@ -57,12 +53,6 @@ export default async function RootLayout({
             strategy="afterInteractive"
           />
         )}
-        <Script async src="/scripts/cusdis.js" strategy="afterInteractive" />
-        <Script
-          async
-          src="https://cdn.strawpoll.com/dist/widgets.js"
-          strategy="afterInteractive"
-        />
       </body>
     </html>
   );

@@ -40,7 +40,7 @@ export default function Progress(): JSX.Element {
       timeout.current = setTimeout(() => NProgress.start(), 100);
     };
 
-    document.addEventListener("click", start);
+    document.addEventListener("click", start, { passive: true });
     return () => {
       document.removeEventListener("click", start);
       if (timeout.current) clearTimeout(timeout.current);

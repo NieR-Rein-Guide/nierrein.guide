@@ -41,7 +41,8 @@ import {
   weapon_stat,
 } from "@generated/prisma-dump/client";
 import { costumes_link } from "@generated/prisma-nrg/client";
-import { Chip, Switch, Tooltip } from "@mui/material";
+import Chip from "@mui/material/Chip";
+import Tooltip from "@mui/material/Tooltip";
 import CostumeThumbnail from "./CostumeThumbnail";
 import getEmblemPath from "@utils/getEmblemPath";
 import slug from "slugg";
@@ -134,9 +135,6 @@ function CostumeDetails({
   const currentDate = useCurrentDate();
   const hasReplace = REPLACE_COSTUME_IDS.includes(costume.costume_id);
 
-  const [isSpoiler, setIsSpoiler] = useState(
-    currentDate < new Date(costume.release_time),
-  );
   const [isReplaced, setIsReplaced] = useState(false);
   const [isShowingModel, setIsShowingModel] = useState(false);
   const [isShowingWeaponModel, setIsShowingWeaponModel] = useState(false);
@@ -145,7 +143,6 @@ function CostumeDetails({
       addSuffix: true,
     }),
   );
-  const region = useSettingsStore((state) => state.region);
   const awakeningLevel = useSettingsStore((state) => state.awakeningLevel);
   const ascendLevel = useSettingsStore((state) => state.ascendLevel);
   const skillLevel = useSettingsStore((state) => state.skillLevel);
@@ -154,12 +151,6 @@ function CostumeDetails({
   const toggleFromInventory = useInventoryStore((state) => state.toggleCostume);
   const cursedGodSlabsPercent = useSettingsStore(
     (state) => state.cursedGodSlabsPercent,
-  );
-  const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent,
-  );
-  const setShowUnreleasedContent = useSettingsStore(
-    (state) => state.setShowUnreleasedContent,
   );
   const stoneTowerSlabsPercent = useSettingsStore(
     (state) => state.stoneTowerSlabsPercent,
@@ -173,12 +164,6 @@ function CostumeDetails({
       }),
     );
   }, [costume]);
-
-  useEffect(() => {
-    setIsSpoiler(
-      !showUnreleasedContent && new Date() < new Date(costume.release_time),
-    );
-  }, [showUnreleasedContent, region, costume]);
 
   useEffect(() => {
     if (isReplaced && !hasReplace) {
@@ -214,32 +199,7 @@ function CostumeDetails({
 
   return (
     <div>
-      {isSpoiler && (
-        <div className="p-8 bg-grey-dark border border-red-300/50 flex flex-col sm:flex-row mb-8">
-          <label htmlFor="spoilers" className="text-beige cursor-pointer pr-4">
-            Show spoilers/unreleased items
-          </label>
-          <Switch
-            id="spoilers"
-            size="small"
-            onChange={(e) => setShowUnreleasedContent(e.target.checked)}
-            checked={showUnreleasedContent}
-          />
-        </div>
-      )}
-
-      {new Date(costume.release_time) > currentDate && (
-        <p className="text-2xl font-display text-center p-8 bg-grey-dark border border-red-300/50 mt-4 md:mt-0 mb-4">
-          As a courtesy to other fans, please refrain from sharing unreleased
-          costumes on public platforms.
-        </p>
-      )}
-
-      <div
-        className={classNames({
-          "filter blur-xl opacity-50": isSpoiler,
-        })}
-      >
+      <div>
         <div className="flex flex-col md:flex-row justify-between gap-y-6">
           <div>
             <div className="flex flex-wrap items-center gap-2 text-xl mt-4">
@@ -462,6 +422,7 @@ function CostumeDetails({
                   {isShowingModel && (
                     <ModelWithNoSSR
                       path={`https://cdn.nierrein.guide/3d/actor/dc_${costume.asset_id}/dc_${costume.asset_id}.fbx`}
+                      name={`${character.name} - ${costume.title}`}
                     />
                   )}
                 </div>
@@ -505,16 +466,18 @@ function CostumeDetails({
                 />
               </div>
             </div>
-            <span className="flex absolute bottom-6 right-6">
-              {Array.from({ length: RARITY[costume.rarity] }).map(
-                (_, index) => (
-                  <div className="w-8 h-8" key={index}>
-                    <Star rarity={RARITY[costume.rarity]} />
-                  </div>
-                ),
-              )}
-            </span>
-            {costume?.weapon && (
+            {!isShowingModel && (
+              <span className="flex absolute bottom-6 right-6">
+                {Array.from({ length: RARITY[costume.rarity] }).map(
+                  (_, index) => (
+                    <div className="w-8 h-8" key={index}>
+                      <Star rarity={RARITY[costume.rarity]} />
+                    </div>
+                  ),
+                )}
+              </span>
+            )}
+            {costume?.weapon && !isShowingModel && (
               <div className="absolute left-6 bottom-6 transform transition-transform ease-out-cubic hover:scale-105 z-50">
                 <WeaponThumbnail
                   href={`/weapons/${costume?.weapon.slug}`}
@@ -528,19 +491,21 @@ function CostumeDetails({
               </div>
             )}
 
-            <div className="absolute top-6 left-6 z-10">
-              <Checkbox
-                label={
-                  ownedCostumes.includes(costume.costume_id)
-                    ? "Owned"
-                    : "Owned?"
-                }
-                isChecked={ownedCostumes.includes(costume.costume_id)}
-                setState={() => toggleFromInventory(costume.costume_id)}
-              />
-            </div>
+            {!isShowingModel && (
+              <div className="absolute top-6 left-6 z-10">
+                <Checkbox
+                  label={
+                    ownedCostumes.includes(costume.costume_id)
+                      ? "Owned"
+                      : "Owned?"
+                  }
+                  isChecked={ownedCostumes.includes(costume.costume_id)}
+                  setState={() => toggleFromInventory(costume.costume_id)}
+                />
+              </div>
+            )}
 
-            {hasReplace && (
+            {hasReplace && !isShowingModel && (
               <div className="absolute top-16 left-6 z-10">
                 <button
                   className="w-12"
@@ -564,9 +529,11 @@ function CostumeDetails({
                 {(isShowingModel && "View Artwork") || "View 3D Model"}
               </button>
             </div>
-            <div className="absolute top-6 right-8">
-              <Ascend level={ascendLevel} />
-            </div>
+            {!isShowingModel && (
+              <div className="absolute top-6 right-8">
+                <Ascend level={ascendLevel} />
+              </div>
+            )}
           </div>
         </div>
 

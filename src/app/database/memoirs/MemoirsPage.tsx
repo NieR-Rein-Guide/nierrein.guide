@@ -11,7 +11,7 @@ import slug from "slugg";
 import { useState } from "react";
 import type { memoir, memoir_series } from "@generated/prisma-dump/client";
 import DatabaseNavbar from "@components/DatabaseNavbar";
-import { Chip } from "@mui/material";
+import Chip from "@mui/material/Chip";
 import type { Event } from "@models/types";
 import { EventItem } from "@components/events/EventsListing";
 

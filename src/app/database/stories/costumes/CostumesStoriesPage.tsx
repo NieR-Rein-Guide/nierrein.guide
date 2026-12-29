@@ -8,7 +8,7 @@ import type { character, costume } from "@generated/prisma-dump/client";
 import { CDN_URL } from "@config/constants";
 import CostumeThumbnail from "@components/CostumeThumbnail";
 import RARITY from "@utils/rarity";
-import { Autocomplete } from "@mui/material";
+import Autocomplete from "@mui/material/Autocomplete";
 import TextField from "@mui/material/TextField";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -17,7 +17,6 @@ import { sub } from "date-fns";
 import CostumeSelect from "@components/characters/CostumeSelect";
 import { useRouter } from "next/navigation";
 import { Box } from "@mui/system";
-import { useSettingsStore } from "@store/settings";
 import StoriesLayout from "@components/Layout/StoriesLayout";
 import { useCurrentDate } from "@components/CurrentDateProvider";
 
@@ -50,9 +49,6 @@ export default function CostumesStoriesPage({
   });
   const router = useRouter();
   const firstUpdate = useRef(true);
-  const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent,
-  );
 
   const [fromDate, setFromDate] = useState<Date | null>(defaultFromDate);
   const [costumeSlug, setCostumeSlug] = useState("all");
@@ -168,10 +164,6 @@ export default function CostumesStoriesPage({
         </div>
         <div>
           {costumes
-            .filter((costume) => {
-              if (showUnreleasedContent) return true;
-              return currentDate > new Date(costume.release_time);
-            })
             .map((costume) => (
               <div
                 key={costume.costume_id}

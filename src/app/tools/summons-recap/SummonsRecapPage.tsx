@@ -25,13 +25,11 @@ import type {
   weapon_stat,
 } from "@generated/prisma-dump/client";
 import Link from "next/link";
-import { useSettingsStore } from "@store/settings";
 import { CDN_URL } from "@config/constants";
 import RARITY from "@utils/rarity";
 import { useState } from "react";
 import CostumeSelect from "@components/characters/CostumeSelect";
 import WeaponSelect from "@components/weapons/WeaponSelect";
-import { useCurrentDate } from "@components/CurrentDateProvider";
 
 interface SummonsRecapProps {
   costumes: (costume & {
@@ -72,24 +70,12 @@ export default function SummonsRecapPage({
   costumes,
   weapons,
 }: SummonsRecapProps): JSX.Element {
-  const currentDate = useCurrentDate();
-  const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent,
-  );
-
   const imageContainer = useRef(null);
   const [summonedCostumes, setSummonedCostumes] = useState([]);
   const [summonedWeapons, setSummonedWeapons] = useState([]);
 
-  const allCostumes = costumes.filter((costume) => {
-    if (showUnreleasedContent) return true;
-    return currentDate > new Date(costume.release_time);
-  });
-
-  const allWeapons = weapons.filter((weapon) => {
-    if (showUnreleasedContent) return true;
-    return currentDate > new Date(weapon.release_time);
-  });
+  const allCostumes = costumes;
+  const allWeapons = weapons;
 
   const selectCostumes = [...allCostumes].sort(
     (a, b) => -b.character.name.localeCompare(a.character.name),

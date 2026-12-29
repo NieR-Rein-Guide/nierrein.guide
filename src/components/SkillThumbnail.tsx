@@ -1,5 +1,5 @@
 import { CDN_URL } from "@config/constants";
-import { Tooltip } from "@mui/material";
+import Tooltip from "@mui/material/Tooltip";
 import { weapon_skill, costume_skill } from "@generated/prisma-dump/client";
 import SVG from "react-inlinesvg";
 

@@ -3,7 +3,7 @@ import React, { type JSX } from "react";
 import slug from "slugg";
 import { character } from "@generated/prisma-dump/client";
 import { useSettingsStore } from "@store/settings";
-import { Tooltip } from "@mui/material";
+import Tooltip from "@mui/material/Tooltip";
 
 export function CharacterDiamond({
   character,

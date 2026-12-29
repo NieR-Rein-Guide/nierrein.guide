@@ -12,13 +12,11 @@ import type {
 } from "@generated/prisma-dump/client";
 import { CDN_URL } from "@config/constants";
 import { useState } from "react";
-import {
-  Button,
-  FormControl,
-  InputLabel,
-  MenuItem,
-  Select,
-} from "@mui/material";
+import Button from "@mui/material/Button";
+import FormControl from "@mui/material/FormControl";
+import InputLabel from "@mui/material/InputLabel";
+import MenuItem from "@mui/material/MenuItem";
+import Select from "@mui/material/Select";
 import Squares from "@components/decorations/Squares";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import StoriesLayout from "@components/Layout/StoriesLayout";

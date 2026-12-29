@@ -36,7 +36,7 @@ export default async function Page({
     },
   });
 
-  const props = JSON.parse(JSON.stringify({ event, costumes }));
+  const props = { event, costumes };
 
   return <EventPage {...props} />;
 }

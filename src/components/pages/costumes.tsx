@@ -1,6 +1,5 @@
 "use client";
 
-/* eslint-disable react-hooks/rules-of-hooks */
 import Meta from "@components/Meta";
 import { useEffect, useMemo, useState, type JSX } from "react";
 import {
@@ -29,16 +28,14 @@ import { usePanelStore } from "../../store/panels";
 import Link from "next/link";
 import Checkbox from "@components/form/Checkbox";
 import classNames from "classnames";
-import {
-  Button,
-  FormControl,
-  InputLabel,
-  ListItemText,
-  MenuItem,
-  Modal,
-  Select,
-  Checkbox as MuiCheckbox,
-} from "@mui/material";
+import Button from "@mui/material/Button";
+import FormControl from "@mui/material/FormControl";
+import InputLabel from "@mui/material/InputLabel";
+import ListItemText from "@mui/material/ListItemText";
+import MenuItem from "@mui/material/MenuItem";
+import Modal from "@mui/material/Modal";
+import Select from "@mui/material/Select";
+import MuiCheckbox from "@mui/material/Checkbox";
 import AbilityThumbnail from "@components/AbilityThumbnail";
 import Stat from "@components/Stat";
 import WeaponThumbnail from "@components/WeaponThumbnail";
@@ -134,7 +131,6 @@ export function filterCostumes(
     skills = [],
     ownedCostumes = [],
     showInventory,
-    showUnreleasedContent,
     now,
     rod,
     affinity,
@@ -152,12 +148,6 @@ export function filterCostumes(
   }
 
   let filteredCostumes: ICostume[] = costumes;
-
-  if (!showUnreleasedContent) {
-    filteredCostumes = filteredCostumes.filter((costume) => {
-      return now >= new Date(costume.release_time);
-    });
-  }
 
   if (affinity !== "all") {
     filteredCostumes = filteredCostumes.filter((cost) => {
@@ -210,9 +200,6 @@ export default function CharactersPage({
   characters,
 }: CharactersPageProps): JSX.Element {
   const currentDate = useCurrentDate();
-  const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent,
-  );
   const showInventory = useSettingsStore((state) => state.showInventory);
   const order = useSettingsStore((state) => state.order);
   const ownedCostumes = useInventoryStore((state) => state.costumes);
@@ -238,7 +225,6 @@ export default function CharactersPage({
         skills,
         ownedCostumes,
         showInventory,
-        showUnreleasedContent,
         rod,
         affinity,
         now: currentDate,
@@ -253,32 +239,21 @@ export default function CharactersPage({
       skills,
       ownedCostumes,
       showInventory,
-      showUnreleasedContent,
       rod,
       affinity,
       currentDate,
     ],
   );
 
-  /**
-   * Using a state and useEffect here because Next.js is
-   * complaining about differences between Server/Client
-   * And cause rehydration issues that breaks the layout.
-   */
-  const [displayType, setDisplayType] = useState("grid");
   const databaseDisplayType = useSettingsStore(
     (state) => state.databaseDisplayType,
   );
 
-  useEffect(() => {
-    setDisplayType(databaseDisplayType);
-  }, [databaseDisplayType]);
-
   return (
     <DatabaseLayout
       title="Costumes"
-      hasContainer={displayType === "table" ? false : true}
-      className={classNames(displayType === "table" ? "overflow-x-auto" : "")}
+      hasContainer={databaseDisplayType === "table" ? false : true}
+      className={classNames(databaseDisplayType === "table" ? "overflow-x-auto" : "")}
       aside={
         <>
           <CostumesCharactersFilters characters={characters} />
@@ -337,7 +312,7 @@ export default function CharactersPage({
       <div
         className={classNames(
           "mx-auto",
-          displayType !== "table" ? "w-full" : "",
+          databaseDisplayType !== "table" ? "w-full" : "",
         )}
       >
         {showInventory && ownedCostumes.length === 0 && (
@@ -357,27 +332,82 @@ export default function CharactersPage({
           </div>
         )}
 
-        {displayType === "table" && (
+        {databaseDisplayType === "table" && (
           <CostumesTable
             costumes={filteredCostumes}
             abilitiesLookup={abilitiesLookup}
             charactersLookup={charactersLookup}
-            showUnreleasedContent={showUnreleasedContent}
           />
         )}
 
-        {["grid", "compact"].includes(displayType) && (
+        {["grid", "compact"].includes(databaseDisplayType) && (
           <CostumesGrid
             costumes={filteredCostumes}
             abilitiesLookup={abilitiesLookup}
             charactersLookup={charactersLookup}
-            showUnreleasedContent={showUnreleasedContent}
-            isSmall={displayType === "compact"}
+            isSmall={databaseDisplayType === "compact"}
             isLibrary={order === "library"}
           />
         )}
       </div>
     </DatabaseLayout>
+  );
+}
+
+function GaugeFilterComponent({ columnDef, onFilterChanged }) {
+  const colDef = columnDef as any;
+  const [selectedFilter, setSelectedFilter] = useState(
+    colDef.tableData.filterValue || [],
+  );
+
+  useEffect(() => {
+    const newValue = colDef.tableData.filterValue || [];
+    setSelectedFilter((prev) =>
+      JSON.stringify(prev) === JSON.stringify(newValue) ? prev : newValue,
+    );
+  }, [colDef.tableData.filterValue]);
+
+  return (
+    <FormControl style={{ width: "100%" }}>
+      <InputLabel
+        htmlFor={"select-multiple-checkbox" + colDef.tableData.id}
+        style={{ marginTop: -16 }}
+      ></InputLabel>
+      <Select
+        multiple
+        value={selectedFilter}
+        onClose={() => {
+          if (colDef.filterOnItemSelect !== true) {
+            onFilterChanged(colDef.tableData.id, selectedFilter);
+          }
+        }}
+        onChange={(event) => {
+          setSelectedFilter(event.target.value);
+          if (colDef.filterOnItemSelect === true) {
+            onFilterChanged(
+              colDef.tableData.id,
+              event.target.value,
+            );
+          }
+        }}
+        labelId={"select-multiple-checkbox" + colDef.tableData.id}
+        renderValue={(selectedArr) =>
+          selectedArr
+            .map((selected) => gaugeLookup[selected])
+            .join(", ")
+        }
+        style={{ marginTop: 0 }}
+      >
+        {Object.keys(gaugeLookup).map((key) => (
+          <MenuItem key={key} value={key}>
+            <MuiCheckbox
+              checked={selectedFilter.indexOf(key.toString()) > -1}
+            />
+            <ListItemText primary={gaugeLookup[key]} />
+          </MenuItem>
+        ))}
+      </Select>
+    </FormControl>
   );
 }
 
@@ -388,7 +418,6 @@ export function CostumesTable({
   onRowClick = undefined,
 }: {
   costumes: ICostume[];
-  showUnreleasedContent?: boolean;
   charactersLookup;
   abilitiesLookup;
   onRowClick?;
@@ -683,59 +712,7 @@ export function CostumesTable({
           field: "costume_skill_link[0].costume_skill.cooldown_time",
           title: "CS Gauge",
           type: "numeric",
-          filterComponent: ({ columnDef, onFilterChanged }) => {
-            const colDef = columnDef as any;
-            const [selectedFilter, setSelectedFilter] = useState(
-              colDef.tableData.filterValue || [],
-            );
-
-            useEffect(() => {
-              setSelectedFilter(colDef.tableData.filterValue || []);
-            }, [colDef.tableData.filterValue]);
-
-            return (
-              <FormControl style={{ width: "100%" }}>
-                <InputLabel
-                  htmlFor={"select-multiple-checkbox" + colDef.tableData.id}
-                  style={{ marginTop: -16 }}
-                ></InputLabel>
-                <Select
-                  multiple
-                  value={selectedFilter}
-                  onClose={() => {
-                    if (colDef.filterOnItemSelect !== true) {
-                      onFilterChanged(colDef.tableData.id, selectedFilter);
-                    }
-                  }}
-                  onChange={(event) => {
-                    setSelectedFilter(event.target.value);
-                    if (colDef.filterOnItemSelect === true) {
-                      onFilterChanged(
-                        colDef.tableData.id,
-                        event.target.value,
-                      );
-                    }
-                  }}
-                  labelId={"select-multiple-checkbox" + colDef.tableData.id}
-                  renderValue={(selectedArr) =>
-                    selectedArr
-                      .map((selected) => gaugeLookup[selected])
-                      .join(", ")
-                  }
-                  style={{ marginTop: 0 }}
-                >
-                  {Object.keys(gaugeLookup).map((key) => (
-                    <MenuItem key={key} value={key}>
-                      <MuiCheckbox
-                        checked={selectedFilter.indexOf(key.toString()) > -1}
-                      />
-                      <ListItemText primary={gaugeLookup[key]} />
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-            );
-          },
+          filterComponent: GaugeFilterComponent,
           customFilterAndSearch: (term, costume) => {
             if (term.length === 0) return true;
             return term.includes(
@@ -802,22 +779,34 @@ export function CostumesTable({
 
 export function CostumesGrid({
   costumes,
-  showUnreleasedContent = true,
   isLibrary = false,
   isSmall = false,
 }: {
   costumes: ICostume[];
-  showUnreleasedContent?: boolean;
   isLibrary?: boolean;
   charactersLookup;
   abilitiesLookup;
   onRowClick?;
   isSmall?: boolean;
 }) {
-  const currentDate = useCurrentDate();
   const addCostumePanel = usePanelStore((state) => state.addCostume);
   const ownedCostumes = useInventoryStore((state) => state.costumes);
   const toggleFromInventory = useInventoryStore((state) => state.toggleCostume);
+
+  const ownedCostumesSet = useMemo(
+    () => new Set(ownedCostumes),
+    [ownedCostumes],
+  );
+
+  const visibleCostumes = useMemo(() => {
+    const filtered = [...costumes];
+
+    if (isLibrary) {
+      filtered.sort((a, b) => a.character_id - b.character_id);
+    }
+
+    return filtered;
+  }, [costumes, isLibrary]);
 
   return (
     <div
@@ -828,19 +817,7 @@ export function CostumesGrid({
           : "grid-cols-2 xs:grid-cols-3 place-items-center md:grid-cols-4 lg:grid-cols-6 gap-8",
       )}
     >
-      {costumes
-        .filter((costume) => {
-          if (typeof window === "undefined") return true;
-          if (showUnreleasedContent) return true;
-          return currentDate > new Date(costume.release_time);
-        })
-        .sort((a, b) => {
-          if (isLibrary) {
-            return a.character_id - b.character_id;
-          }
-
-          return;
-        })
+      {visibleCostumes
         .map((cost) => {
           if (!isSmall) {
             return (
@@ -889,11 +866,11 @@ export function CostumesGrid({
                 <div className="bg-grey-dark border border-beige/50 h-12 flex items-center pt-2 justify-center">
                   <Checkbox
                     label={
-                      ownedCostumes.includes(cost.costume_id)
+                      ownedCostumesSet.has(cost.costume_id)
                         ? "Owned"
                         : "Owned?"
                     }
-                    isChecked={ownedCostumes.includes(cost.costume_id)}
+                    isChecked={ownedCostumesSet.has(cost.costume_id)}
                     setState={() => toggleFromInventory(cost.costume_id)}
                   />
                 </div>
@@ -1020,7 +997,7 @@ export function CostumesCharactersFilters({
           <img
             className="h-5 w-auto"
             height="20"
-            src="https://assets.nierrein.guide/ui/actor/ch019001/ch019001_01_actor_icon.png"
+            src="https://cdn.nierrein.guide/ui/actor/ch019001/ch019001_01_actor_icon.png"
             alt="Filter by Character"
           />
         }

@@ -18,8 +18,6 @@ import type {
   companion_stat,
 } from "@generated/prisma-dump/client";
 import DatabaseNavbar from "@components/DatabaseNavbar";
-import { useSettingsStore } from "@store/settings";
-import { useCurrentDate } from "@components/CurrentDateProvider";
 
 interface CompanionsPageProps {
   companions: (companion & {
@@ -48,11 +46,6 @@ export default function CompanionsPage({
   abilitiesLookup,
   skillsLookup,
 }: CompanionsPageProps): JSX.Element {
-  const currentDate = useCurrentDate();
-  const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent,
-  );
-
   return (
     <Layout className="overflow-x-auto">
       <Meta
@@ -65,10 +58,7 @@ export default function CompanionsPage({
         <DatabaseNavbar />
         <MaterialTable
           title={`${companions.length} companions in the database.`}
-          data={companions.filter((companion) => {
-            if (showUnreleasedContent) return true;
-            return currentDate > new Date(companion.release_time);
-          })}
+          data={companions}
           columns={[
             {
               field: "type",

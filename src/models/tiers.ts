@@ -1,5 +1,5 @@
 import prisma from "@libs/prisma";
-import { cachedPrismaRead } from "@libs/cached-prisma";
+import { cachedPrismaRead, normalizeCacheValue } from "@libs/cached-prisma";
 import tierlistSubjugation from "../data/tierlist_subjugation.json";
 import { FEATURED_TIERLISTS } from "@config/constants";
 import { tiers, tiers_items } from "@generated/prisma-nrg/client";
@@ -77,8 +77,12 @@ async function findTierlist(where) {
 async function getTierlistCached(where) {
   // Cache removed — Next.js 16 "use cache" serialization caused
   // RangeError: Maximum call stack size exceeded with Prisma 7 objects.
+  // Normalize raw Prisma 7 results to plain objects in a single pass
+  // (BigInt -> string, class instances -> toJSON) instead of a
+  // JSON.stringify/parse round-trip. Dates stay as Date objects,
+  // which the RSC serializer handles natively.
   const result = await findTierlist(where);
-  return JSON.parse(JSON.stringify(result));
+  return normalizeCacheValue(result) as Awaited<ReturnType<typeof findTierlist>>;
 }
 
 export async function getTierlist(where) {

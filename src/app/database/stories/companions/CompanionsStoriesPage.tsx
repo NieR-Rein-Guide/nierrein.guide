@@ -5,14 +5,12 @@ import Layout from "@components/Layout";
 import Meta from "@components/Meta";
 import { useEffect, useRef, useState } from "react";
 import type { companion } from "@generated/prisma-dump/client";
-import { Autocomplete } from "@mui/material";
+import Autocomplete from "@mui/material/Autocomplete";
 import TextField from "@mui/material/TextField";
 import { useRouter } from "next/navigation";
 import { Box } from "@mui/system";
-import { useSettingsStore } from "@store/settings";
 import CompanionThumbnail from "@components/CompanionThumbnail";
 import StoriesLayout from "@components/Layout/StoriesLayout";
-import { useCurrentDate } from "@components/CurrentDateProvider";
 
 interface DatabaseStoriesCompanionsProps {
   companions: companion[];
@@ -23,13 +21,8 @@ export default function CompanionsStoriesPage({
   companions,
   allCompanions,
 }: DatabaseStoriesCompanionsProps): JSX.Element {
-  const currentDate = useCurrentDate();
   const router = useRouter();
   const firstUpdate = useRef(true);
-
-  const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent,
-  );
 
   const [companionId, setCompanionId] = useState<number | string>("all");
 
@@ -103,10 +96,6 @@ export default function CompanionsStoriesPage({
 
         <div>
           {companions
-            .filter((companion) => {
-              if (showUnreleasedContent) return true;
-              return currentDate > new Date(companion.release_time);
-            })
             .map((companion) => (
               <div
                 key={companion.companion_id}

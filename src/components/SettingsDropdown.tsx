@@ -4,7 +4,7 @@ import { type JSX } from "react";
 import * as Popover from "@radix-ui/react-popover";
 import classNames from "classnames";
 import { FiSettings } from "react-icons/fi";
-import { Switch } from "@mui/material";
+import Switch from "@mui/material/Switch";
 import { useSettingsStore } from "@store/settings";
 import { useReducedMotion } from "@utils/useReducedMotion";
 import { useRegionSync } from "@utils/region-client";
@@ -25,8 +25,6 @@ export default function SettingsDropdown({
 }: SettingsDropdownProps): JSX.Element {
   const reducedMotion = useReducedMotion();
   const { region, changeRegion } = useRegionSync();
-  const showUnreleasedContent = useSettingsStore((s) => s.showUnreleasedContent);
-  const setShowUnreleasedContent = useSettingsStore((s) => s.setShowUnreleasedContent);
   const showInventory = useSettingsStore((s) => s.showInventory);
   const setShowInventory = useSettingsStore((s) => s.setShowInventory);
   const isExalted = useSettingsStore((s) => s.isExalted);
@@ -122,18 +120,6 @@ export default function SettingsDropdown({
             <AwakeningLevelSelect />
             <StoneSlabsSelect />
             <CursedGodSlabsSelect />
-
-            <div className="bg-grey-dark border border-red-300/50 p-2 flex justify-between items-center">
-              <label htmlFor="spoilers" className="text-beige cursor-pointer text-sm">
-                Show spoilers
-              </label>
-              <Switch
-                id="spoilers"
-                size="small"
-                onChange={(e) => setShowUnreleasedContent(e.target.checked)}
-                checked={showUnreleasedContent}
-              />
-            </div>
           </div>
 
           <Popover.Arrow className="fill-beige/30" />

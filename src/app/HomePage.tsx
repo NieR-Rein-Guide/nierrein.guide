@@ -17,7 +17,8 @@ import NewNotices from "@components/NewNotices";
 import { MAMA_INVITE_URL } from "@config/constants";
 import { useSettingsStore } from "@store/settings";
 import classNames from "classnames";
-import { ToggleButton, ToggleButtonGroup } from "@mui/material";
+import ToggleButton from "@mui/material/ToggleButton";
+import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import { MdViewList } from "react-icons/md";
 import { CiViewTimeline } from "react-icons/ci";
 

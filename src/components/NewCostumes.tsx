@@ -1,7 +1,8 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Scrollbar } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/scrollbar";
 import Link from "next/link";
-import { useSettingsStore } from "@store/settings";
 import CostumeArtwork from "./CostumeArtwork";
 import slug from "slugg";
 import classNames from "classnames";
@@ -14,9 +15,6 @@ import { useCurrentDate } from "@components/CurrentDateProvider";
 
 export default function NewCostumes({ costumes }) {
   const currentDate = useCurrentDate();
-  const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent,
-  );
 
   const isMobile = useMedia("(max-width: 1279px)", true);
 
@@ -33,11 +31,6 @@ export default function NewCostumes({ costumes }) {
           className="cursor-move"
         >
           {costumes
-            .filter((costume) => {
-              if (typeof window === "undefined") return true;
-              if (showUnreleasedContent) return true;
-              return currentDate > new Date(costume.release_time);
-            })
             .map((costume, index, costumes) => (
               <SwiperSlide key={costume.costume_id}>
                 <div

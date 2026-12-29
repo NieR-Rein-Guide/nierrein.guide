@@ -14,7 +14,7 @@ import emblemsIcon from "../../public/icons/emblems.png";
 import storiesIcon from "../../public/icons/stories.png";
 import noticesIcon from "../../public/icons/notices.png";
 import eventsIcon from "../../public/icons/events.png";
-import { Button } from "@mui/material";
+import Button from "@mui/material/Button";
 import Checkbox from "./form/Checkbox";
 import { FiFilter } from "react-icons/fi";
 import { useCostumesFilters } from "@store/costumes-filters";

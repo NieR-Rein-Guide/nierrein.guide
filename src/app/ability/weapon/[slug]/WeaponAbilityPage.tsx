@@ -24,7 +24,7 @@ import slug from "slugg";
 import SVG from "react-inlinesvg";
 import Image from "next/image";
 import statsIcons from "@utils/statsIcons";
-import { Chip } from "@mui/material";
+import Chip from "@mui/material/Chip";
 import dynamic from "next/dynamic";
 
 const DisclosureWithNoSSR = dynamic(() => import("@components/Disclosure"), {

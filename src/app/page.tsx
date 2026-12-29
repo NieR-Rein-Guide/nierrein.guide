@@ -10,7 +10,7 @@ export default async function Page() {
 
   try {
     console.time("Homepage props");
-    const [events, recentCostumes, notificationsData, loadouts] =
+    const [events, recentCostumes, notificationsData, loadouts, recentWeapons] =
       await Promise.all([
         getAllEvents({}),
         cachedPrismaRead("dump", "costume", "findMany", {
@@ -35,18 +35,17 @@ export default async function Page() {
             votes: "desc",
           },
         }),
+        cachedPrismaRead("dump", "weapon", "findMany", {
+          take: 6,
+          orderBy: {
+            release_time: "desc",
+          },
+          where: {
+            evolution_order: 2,
+          },
+          distinct: "evolution_group_id",
+        }),
       ]);
-
-    const recentWeapons = await cachedPrismaRead("dump", "weapon", "findMany", {
-      take: 6,
-      orderBy: {
-        release_time: "desc",
-      },
-      where: {
-        evolution_order: 2,
-      },
-      distinct: "evolution_group_id",
-    });
 
     await Promise.all([
       batchAlterCostumesToAddWeapons(recentCostumes),
@@ -67,15 +66,13 @@ export default async function Page() {
 
     console.timeEnd("Homepage props");
 
-    props = JSON.parse(
-      JSON.stringify({
-        events,
-        recentCostumes,
-        notifications,
-        recentWeapons,
-        loadouts,
-      }),
-    );
+    props = {
+      events,
+      recentCostumes,
+      notifications,
+      recentWeapons,
+      loadouts,
+    };
   } catch (error) {
     console.log("Homepage: ", error.message);
   }

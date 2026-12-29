@@ -204,12 +204,6 @@ section {
   background-repeat: repeat;
 }
 
-.event__poll iframe {
-  // This is for strawpoll embed to work properly.
-  height: 100% !important;
-  width: 100% !important;
-}
-
 .text-rarity-4 {
   background: linear-gradient(#b78cff, #5ac3e8);
   background-clip: text;

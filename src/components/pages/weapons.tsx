@@ -36,14 +36,12 @@ import AbilityThumbnail from "@components/AbilityThumbnail";
 import getBaseRarity from "@utils/getBaseRarity";
 import CostumeThumbnail from "@components/CostumeThumbnail";
 import SkillThumbnail from "@components/SkillThumbnail";
-import {
-  Button,
-  FormControl,
-  InputLabel,
-  MenuItem,
-  Modal,
-  Select,
-} from "@mui/material";
+import Button from "@mui/material/Button";
+import FormControl from "@mui/material/FormControl";
+import InputLabel from "@mui/material/InputLabel";
+import MenuItem from "@mui/material/MenuItem";
+import Modal from "@mui/material/Modal";
+import Select from "@mui/material/Select";
 import { MdFilterAlt } from "react-icons/md";
 import { useWeaponsFilters } from "@store/weapons-filters";
 import Stat from "@components/Stat";
@@ -122,7 +120,6 @@ export function filterWeapons(
   {
     ownedWeapons = [],
     showInventory,
-    showUnreleasedContent,
     now,
     skills = [],
     isRefinable = false,
@@ -134,12 +131,6 @@ export function filterWeapons(
   },
 ) {
   let filteredWeapons: IWeapon[] = weapons;
-
-  if (!showUnreleasedContent) {
-    filteredWeapons = filteredWeapons.filter((weapon) => {
-      return now >= new Date(weapon.release_time);
-    });
-  }
 
   if (affinity !== "all") {
     filteredWeapons = filteredWeapons.filter((weapon) => {
@@ -194,9 +185,6 @@ export default function WeaponsPage({
   characters,
 }: CharactersPageProps): JSX.Element {
   const currentDate = useCurrentDate();
-  const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent,
-  );
   const showInventory = useSettingsStore((state) => state.showInventory);
   const ownedWeapons = useInventoryStore((state) => state.weapons);
   const order = useSettingsStore((state) => state.order);
@@ -217,7 +205,6 @@ export default function WeaponsPage({
       filterWeapons(weapons, {
         skills,
         showInventory,
-        showUnreleasedContent,
         ownedWeapons,
         isRefinable,
         isEX,
@@ -231,7 +218,6 @@ export default function WeaponsPage({
       weapons,
       skills,
       showInventory,
-      showUnreleasedContent,
       ownedWeapons,
       isRefinable,
       isEX,
@@ -367,7 +353,6 @@ export default function WeaponsPage({
             weapons={filteredWeapons}
             abilitiesLookup={abilitiesLookup}
             valuedWeaponType={valuedWeaponType}
-            showUnreleasedContent={showUnreleasedContent}
           />
         )}
 
@@ -377,7 +362,6 @@ export default function WeaponsPage({
             weapons={filteredWeapons}
             isSmall={displayType === "compact"}
             isLibrary={order === "library"}
-            showUnreleasedContent={showUnreleasedContent}
           />
         )}
       </div>
@@ -390,17 +374,14 @@ export function WeaponsTable({
   weapons,
   abilitiesLookup,
   onRowClick = undefined,
-  showUnreleasedContent,
   valuedWeaponType = "none",
 }: {
   weapons: IWeapon[];
   abilitiesLookup;
   onRowClick?;
   title?: string;
-  showUnreleasedContent: boolean;
   valuedWeaponType?: string;
 }) {
-  const currentDate = useCurrentDate();
   const refiningAbilitiesLookup = {};
   weapons
     .filter((weapon) => (weapon.weapon_ability_link[3] ? true : false))
@@ -416,11 +397,6 @@ export function WeaponsTable({
     <MaterialTable
       title={title ?? `${weapons.length} weapons in the database.`}
       data={weapons
-        .filter((weapon) => {
-          if (typeof window === "undefined") return true;
-          if (showUnreleasedContent) return true;
-          return currentDate > new Date(weapon.release_time);
-        })
         .map((weap) => ({
           ...weap,
           base_rarity: getBaseRarity({
@@ -946,16 +922,13 @@ export function WeaponsTable({
 
 export function WeaponsGrid({
   weapons,
-  showUnreleasedContent,
   isLibrary,
   isSmall = false,
 }: {
   weapons: IWeapon[];
-  showUnreleasedContent: boolean;
   isLibrary?: boolean;
   isSmall?: boolean;
 }) {
-  const currentDate = useCurrentDate();
   const ownedWeapons = useInventoryStore((state) => state.weapons);
   const toggleFromInventory = useInventoryStore((state) => state.toggleWeapon);
 
@@ -969,11 +942,6 @@ export function WeaponsGrid({
       )}
     >
       {weapons
-        .filter((weapon) => {
-          if (typeof window === "undefined") return true;
-          if (showUnreleasedContent) return true;
-          return currentDate > new Date(weapon.release_time);
-        })
         .sort((a, b) => {
           if (isLibrary) {
             return a.weapon_id - b.weapon_id;
@@ -1152,7 +1120,7 @@ export function WeaponsCharactersFilters({
           <img
             className="h-5 w-auto"
             height="20"
-            src="https://assets.nierrein.guide/ui/actor/ch019001/ch019001_01_actor_icon.png"
+            src="https://cdn.nierrein.guide/ui/actor/ch019001/ch019001_01_actor_icon.png"
             alt="Filter by Character"
           />
         }

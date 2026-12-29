@@ -15,9 +15,6 @@ export function useFilteredWeapons({
   filteredCharacters,
 }: FilteredWeapons) {
   const currentDate = useCurrentDate();
-  const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent,
-  );
   const showInventory = useSettingsStore((state) => state.showInventory);
   const ownedWeapons = useInventoryStore((state) => state.weapons);
 
@@ -25,7 +22,6 @@ export function useFilteredWeapons({
     () =>
       filterWeapons(weapons, {
         ownedWeapons,
-        showUnreleasedContent,
         showInventory,
         filteredCharacters,
         now: currentDate,
@@ -33,7 +29,6 @@ export function useFilteredWeapons({
     [
       weapons,
       ownedWeapons,
-      showUnreleasedContent,
       showInventory,
       filteredCharacters,
       currentDate,

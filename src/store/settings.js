@@ -8,7 +8,6 @@ export const useSettingsStore = create(
       eventsDisplayType: 'listing', // 'timeline' | 'listing'
       databaseDisplayType: "grid", // 'table' | 'grid'
       showCharactersSelection: false,
-      showUnreleasedContent: false,
       showInventory: false,
       order: 'desc', // 'desc' | 'library'
       stoneTowerSlabsPercent: 0, // 0 | 33 | 67 | 100
@@ -17,8 +16,6 @@ export const useSettingsStore = create(
       skillLevel: 14,
       ascendLevel: 4,
       isExalted: false,
-      setShowUnreleasedContent: (showUnreleasedContent) =>
-        set({ showUnreleasedContent }),
       setShowCharactersSelection: (showCharactersSelection) =>
         set({ showCharactersSelection }),
       setDatabaseDisplayType: (databaseDisplayType) =>

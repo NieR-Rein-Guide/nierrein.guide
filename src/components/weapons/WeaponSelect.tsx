@@ -1,6 +1,8 @@
 import type { JSX } from "react";
 import { CDN_URL } from "@config/constants";
-import { Autocomplete, Box, TextField } from "@mui/material";
+import Autocomplete from "@mui/material/Autocomplete";
+import Box from "@mui/material/Box";
+import TextField from "@mui/material/TextField";
 import {
   weapon,
   weapon_ability,
@@ -9,9 +11,7 @@ import {
   weapon_skill_link,
   weapon_stat,
 } from "@generated/prisma-dump/client";
-import { useSettingsStore } from "@store/settings";
 import classNames from "classnames";
-import { useCurrentDate } from "@components/CurrentDateProvider";
 
 type WeaponSelectRow = weapon & {
   weapon_ability_link: (weapon_ability_link & {
@@ -42,20 +42,12 @@ export default function WeaponSelect({
   classes?: string | string[];
   defaultValue?: WeaponSelectRow;
 }): JSX.Element {
-  const currentDate = useCurrentDate();
-  const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent,
-  );
-
   return (
     <Autocomplete
       value={defaultValue}
       onChange={onSelect}
       className={classNames(classes)}
-      options={weapons.filter((weapon) => {
-        if (showUnreleasedContent) return true;
-        return currentDate > new Date(weapon.release_time);
-      })}
+      options={weapons}
       autoHighlight
       groupBy={(weapon) => weapon.weapon_type}
       getOptionLabel={(option) =>

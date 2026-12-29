@@ -19,8 +19,9 @@ import {
 } from "@generated/prisma-dump/client";
 import Radio from "@components/form/Radio";
 import Slider from "rc-slider";
+import "rc-slider/assets/index.css";
 import { Event } from "../../models/types";
-import { Switch } from "@mui/material";
+import Switch from "@mui/material/Switch";
 import { useSettingsStore } from "@store/settings";
 
 interface CharactersPageProps {

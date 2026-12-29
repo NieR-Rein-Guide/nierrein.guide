@@ -16,7 +16,6 @@ import type {
   emblem,
 } from "@generated/prisma-dump/client";
 import Link from "next/link";
-import { useSettingsStore } from "@store/settings";
 import { useCreatedTierlists } from "@store/created-tierlists";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import { Suspense, useEffect, useState } from "react";
@@ -32,16 +31,14 @@ import { CDN_URL } from "@config/constants";
 import RARITY from "@utils/rarity";
 import classNames from "classnames";
 import Image from "next/image";
-import {
-  Autocomplete,
-  FormControl,
-  InputLabel,
-  MenuItem,
-  Modal,
-  TextField,
-  Tooltip,
-  Select,
-} from "@mui/material";
+import Autocomplete from "@mui/material/Autocomplete";
+import FormControl from "@mui/material/FormControl";
+import InputLabel from "@mui/material/InputLabel";
+import MenuItem from "@mui/material/MenuItem";
+import Modal from "@mui/material/Modal";
+import TextField from "@mui/material/TextField";
+import Tooltip from "@mui/material/Tooltip";
+import Select from "@mui/material/Select";
 import { BtnSecondary } from "@components/btn";
 import axios from "axios";
 import Wysiwyg from "@components/Wysiwyg";
@@ -134,10 +131,6 @@ function TierlistBuilder({ costumes }: TierlistBuilderProps): JSX.Element {
   const router = useRouter();
   const searchParams = useSearchParams();
   const editKey = searchParams.get("edit_key");
-
-  const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent,
-  );
 
   const addTierlist = useCreatedTierlists((state) => state.addTierlist);
 
@@ -334,10 +327,6 @@ function TierlistBuilder({ costumes }: TierlistBuilderProps): JSX.Element {
 
   function getCostumesSelection() {
     const filtered = costumes
-      .filter((costume) => {
-        if (showUnreleasedContent) return true;
-        return currentDate > new Date(costume.release_time);
-      })
       .sort((a, b) => -b.character.name.localeCompare(a.character.name))
       .map((costume, index) => ({
         ...costume,

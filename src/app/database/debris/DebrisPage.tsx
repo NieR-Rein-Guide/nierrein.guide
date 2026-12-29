@@ -24,12 +24,10 @@ import type { costumes_link } from "@generated/prisma-nrg/client";
 import { AiOutlinePushpin } from "react-icons/ai";
 import { usePanelStore } from "@store/panels";
 import classNames from "classnames";
-import { useSettingsStore } from "@store/settings";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { CharacterDiamond } from "@components/characters/CharacterRows";
-import { Checkbox } from "@mui/material";
+import Checkbox from "@mui/material/Checkbox";
 import { DEBRIS_RARITY, rarityLookup } from "@components/database/debris";
-import { useCurrentDate } from "@components/CurrentDateProvider";
 
 interface DebrisPageProps {
   debris: (debris & {
@@ -38,8 +36,8 @@ interface DebrisPageProps {
     })[];
     character: character[];
   })[];
-  links: costumes_link[];
-  costumes: (costume & {
+  links?: costumes_link[];
+  costumes?: (costume & {
     costume_ability_link: (costume_ability_link & {
       costume_ability: costume_ability;
     })[];
@@ -52,27 +50,8 @@ interface DebrisPageProps {
 }
 
 export default function DebrisPage({ debris }: DebrisPageProps): JSX.Element {
-  const currentDate = useCurrentDate();
-  const region = useSettingsStore((state) => state.region);
   const addCostumePanel = usePanelStore((state) => state.addCostume);
-  const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent,
-  );
-  const [filteredDebris, setFilteredDebris] = useState(
-    debris.filter((thought) => {
-      if (showUnreleasedContent) return true;
-      return currentDate > new Date(thought.release_time);
-    }),
-  );
-
-  useEffect(() => {
-    setFilteredDebris(
-      debris.filter((thought) => {
-        if (showUnreleasedContent) return true;
-        return new Date() > new Date(thought.release_time);
-      }),
-    );
-  }, [showUnreleasedContent, region]);
+  const [filteredDebris, setFilteredDebris] = useState(debris);
 
   return (
     <Layout className="overflow-x-auto">

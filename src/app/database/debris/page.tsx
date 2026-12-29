@@ -16,7 +16,7 @@ export default async function Page() {
     },
   });
 
-  const props = JSON.parse(JSON.stringify({ debris }));
+  const props = { debris };
 
   return <DebrisPage {...props} />;
 }

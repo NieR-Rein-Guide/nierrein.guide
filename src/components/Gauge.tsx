@@ -1,4 +1,4 @@
-import { Tooltip } from "@mui/material";
+import Tooltip from "@mui/material/Tooltip";
 import getGaugeLevel from "@utils/getGaugeLevel";
 import skillGaugeColors, {
   skillGaugeBorderColors,

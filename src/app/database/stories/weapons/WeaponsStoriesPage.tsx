@@ -11,7 +11,7 @@ import type {
 } from "@generated/prisma-dump/client";
 import { CDN_URL } from "@config/constants";
 import RARITY from "@utils/rarity";
-import { Autocomplete } from "@mui/material";
+import Autocomplete from "@mui/material/Autocomplete";
 import TextField from "@mui/material/TextField";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -20,7 +20,6 @@ import { sub } from "date-fns";
 import { useRouter } from "next/navigation";
 import { Box } from "@mui/system";
 import WeaponThumbnail from "@components/WeaponThumbnail";
-import { useSettingsStore } from "@store/settings";
 import StoriesLayout from "@components/Layout/StoriesLayout";
 import { useCurrentDate } from "@components/CurrentDateProvider";
 
@@ -47,10 +46,6 @@ export default function WeaponsStoriesPage({
   });
   const router = useRouter();
   const firstUpdate = useRef(true);
-
-  const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent,
-  );
 
   const [fromDate, setFromDate] = useState<Date | null>(defaultFromDate);
   const [weaponSlug, setWeaponSlug] = useState("all");
@@ -146,10 +141,6 @@ export default function WeaponsStoriesPage({
 
         <div>
           {weapons
-            .filter((costume) => {
-              if (showUnreleasedContent) return true;
-              return currentDate > new Date(costume.release_time);
-            })
             .map((weapon) => (
               <div
                 key={weapon.weapon_id}

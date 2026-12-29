@@ -1,9 +1,9 @@
 import { CDN_URL } from "@config/constants";
-import { Autocomplete, Box, TextField } from "@mui/material";
+import Autocomplete from "@mui/material/Autocomplete";
+import Box from "@mui/material/Box";
+import TextField from "@mui/material/TextField";
 import { character } from "@generated/prisma-dump/client";
-import { useSettingsStore } from "@store/settings";
 import classNames from "classnames";
-import { useCurrentDate } from "@components/CurrentDateProvider";
 
 import type { JSX } from "react";
 
@@ -32,19 +32,11 @@ export default function CostumeSelect({
   label?: string;
   classes?: string | string[];
 }): JSX.Element {
-  const currentDate = useCurrentDate();
-  const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent,
-  );
-
   return (
     <Autocomplete
       onChange={onSelect}
       className={classNames(classes)}
-      options={costumes.filter((costume) => {
-        if (showUnreleasedContent) return true;
-        return currentDate > new Date(costume.release_time);
-      })}
+      options={costumes}
       autoHighlight
       groupBy={(costume) => costume.character.name}
       getOptionLabel={(option) =>

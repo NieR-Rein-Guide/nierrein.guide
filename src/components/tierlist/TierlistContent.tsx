@@ -16,28 +16,32 @@ import { RANK_THUMBNAILS } from "@utils/rankThumbnails";
 import { useTierlistsVotes } from "@store/tierlist-votes";
 import axios from "axios";
 import { usePathname, useRouter } from "next/navigation";
-import {
-  Button,
-  FormControl,
-  FormControlLabel,
-  InputLabel,
-  MenuItem,
-  Select,
-  Tooltip,
-  Checkbox as MuiCheckbox,
-} from "@mui/material";
+import Button from "@mui/material/Button";
+import FormControl from "@mui/material/FormControl";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import InputLabel from "@mui/material/InputLabel";
+import MenuItem from "@mui/material/MenuItem";
+import Select from "@mui/material/Select";
+import Tooltip from "@mui/material/Tooltip";
+import MuiCheckbox from "@mui/material/Checkbox";
 import { FiArrowDown, FiEdit, FiThumbsUp } from "react-icons/fi";
 import { useCreatedTierlists } from "@store/created-tierlists";
 import Link from "next/link";
 import { useInventoryStore } from "@store/inventory";
 import Checkbox from "@components/form/Checkbox";
-import { memo, useEffect, useRef, useState, startTransition } from "react";
+import {
+  memo,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  startTransition,
+} from "react";
 
 import getBaseRarity from "@utils/getBaseRarity";
 import classNames from "classnames";
 import { AiOutlinePushpin } from "react-icons/ai";
 import { usePanelStore } from "@store/panels";
-import { useSettingsStore } from "@store/settings";
 import Element from "@components/Element";
 import ATTRIBUTES from "@utils/attributes";
 
@@ -91,9 +95,11 @@ export function TierlistContent({
   const createdTierlist = useCreatedTierlists((state) => state.tierlists);
   const ownedCostumes = useInventoryStore((state) => state.costumes);
   const ownedWeapons = useInventoryStore((state) => state.weapons);
-  const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent,
+  const ownedCostumesSet = useMemo(
+    () => new Set(ownedCostumes),
+    [ownedCostumes],
   );
+  const ownedWeaponsSet = useMemo(() => new Set(ownedWeapons), [ownedWeapons]);
 
   const addCostumePanel = usePanelStore((state) => state.addCostume);
 
@@ -108,12 +114,15 @@ export function TierlistContent({
   const wysiwyg = useRef<HTMLDivElement>(null);
 
   // Build O(1) lookup maps instead of O(n) find() inside render loops
-  const costumeMap = new Map<number, any>();
-  const weaponMap = new Map<number, any>();
-  for (const item of items) {
-    if (item.costume_id != null) costumeMap.set(item.costume_id, item);
-    if (item.weapon_id != null) weaponMap.set(item.weapon_id, item);
-  }
+  const { costumeMap, weaponMap } = useMemo(() => {
+    const costumeMap = new Map<number, any>();
+    const weaponMap = new Map<number, any>();
+    for (const item of items) {
+      if (item.costume_id != null) costumeMap.set(item.costume_id, item);
+      if (item.weapon_id != null) weaponMap.set(item.weapon_id, item);
+    }
+    return { costumeMap, weaponMap };
+  }, [items]);
 
   const isOwner = createdTierlist.find(
     (tier) => tier.tierlist_id === tierlist.tierlist_id,
@@ -370,9 +379,11 @@ export function TierlistContent({
         {tierlist.tiers.map((tier) => (
           <div className="tierlist__row" key={tier.tier}>
             <div className="mb-4 md:mb-0">
-              {(RANK_THUMBNAILS[tier.tier] && (
+              {RANK_THUMBNAILS[tier.tier] ? (
                 <Image src={RANK_THUMBNAILS[tier.tier]} alt={tier.tier} />
-              )) || <h2 className="text-2xl">{tier.tier}</h2>}
+              ) : (
+                <h2 className="text-2xl">{tier.tier}</h2>
+              )}
             </div>
 
             <div className="grid grid-cols-3 md:flex md:flex-wrap place-items-center md:justify-start gap-4">
@@ -383,15 +394,11 @@ export function TierlistContent({
 
                     if (!costume) return null;
 
-                    const isSpoiler =
-                      !showUnreleasedContent &&
-                      currentDate < new Date(costume.release_time);
-
                     let isDimmed = false;
 
                     if (
                       showOnlyInventory &&
-                      !ownedCostumes.includes(tierItem.item_id)
+                      !ownedCostumesSet.has(tierItem.item_id)
                     ) {
                       isDimmed = true;
                     }
@@ -414,7 +421,6 @@ export function TierlistContent({
                       <div
                         className={classNames(
                           showNotesInline ? "col-span-3 flex w-full" : "",
-                          isSpoiler ? "hidden" : "",
                           isDimmed && hidingMode === "hide" ? "hidden" : "",
                         )}
                         key={tierItem.id}
@@ -581,7 +587,7 @@ export function TierlistContent({
                           className={classNames(
                             "relative flex flex-col items-center gap-y-2 w-28 font-mono filter transition ease-out-cubic",
                             showOnlyInventory &&
-                              !ownedWeapons.includes(tierItem.item_id)
+                              !ownedWeaponsSet.has(tierItem.item_id)
                               ? "brightness-50"
                               : "",
                           )}

@@ -14,7 +14,7 @@ export default async function Page() {
     };
   }
 
-  const props = JSON.parse(JSON.stringify({ events, groups }));
+  const props = { events, groups };
 
   return <EventsPage {...props} />;
 }

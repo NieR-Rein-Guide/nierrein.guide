@@ -317,7 +317,6 @@ export type Weapon = {
         questType: string;
         sourceType: string;
       }[];
-      spoiler: null | string;
       weapon: string;
       weaponId: string;
     };

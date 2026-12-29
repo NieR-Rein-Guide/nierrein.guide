@@ -33,17 +33,23 @@ export default function EventsTimeline({
   /**
    * Events listing
    */
-  const eventsGroups = GROUPS.reduce((acc, group) => {
-    const list = items
-      .filter((item) => {
-        return item.attributes.title.includes(group);
-      })
-      .reverse()
-      .slice(-2);
+  const eventsGroups: Record<string, Event[]> = items.reduce(
+    (acc, item) => {
+      for (const group of GROUPS) {
+        if (acc[group].length < 2 && item.attributes.title.includes(group)) {
+          acc[group].push(item);
+        }
+      }
+      return acc;
+    },
+    Object.fromEntries(GROUPS.map((group): [string, Event[]] => [group, []])),
+  );
 
-    acc[group] = list;
-    return acc;
-  }, {});
+  // Same output as the previous .filter().reverse().slice(-2) chain:
+  // the first two matches per group, in reverse order.
+  for (const group of GROUPS) {
+    eventsGroups[group].reverse();
+  }
 
   /**
    * Timeline
