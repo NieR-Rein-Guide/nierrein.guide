@@ -454,7 +454,6 @@ function SingleStat({ name, value, icon }): JSX.Element {
     <div className="flex items-center justify-between pl-4 pr-8">
       <div className="flex items-center gap text-beige-light">
         <Image
-          layout="intrinsic"
           src={icon}
           alt={name}
           width={48}

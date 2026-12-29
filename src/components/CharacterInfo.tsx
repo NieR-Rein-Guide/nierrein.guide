@@ -1,4 +1,4 @@
-import Image from "next/legacy/image";
+import Image from "next/image";
 import HR from "./decorations/HR";
 import Star from "./decorations/Star";
 import SVG from "react-inlinesvg";
@@ -270,7 +270,8 @@ function CostumeDetails({
                 </Tooltip>
                 <div className="w-8">
                   <Image
-                    layout="responsive"
+                    width={32}
+                    height={32}
                     src={weaponsIcons[costume.weapon_type]}
                     alt={costume.weapon_type}
                   />
@@ -475,8 +476,9 @@ function CostumeDetails({
                     key={`${CDN_URL}${costume.image_path_base}full${
                       isReplaced ? "_replace" : ""
                     }.png`}
-                    layout="fill"
-                    objectFit="contain"
+                    fill
+                    sizes="(max-width: 576px) 100vw, 576px"
+                    style={{ objectFit: "contain" }}
                     src={`${CDN_URL}${costume.image_path_base}full${
                       isReplaced ? "_replace" : ""
                     }.png`}
@@ -548,7 +550,7 @@ function CostumeDetails({
                   onClick={() => setIsReplaced(!isReplaced)}
                 >
                   <Image
-                    objectFit="contain"
+                    style={{ objectFit: "contain" }}
                     src={switchImg}
                     alt="Switch costume design"
                   />
@@ -946,7 +948,6 @@ function SingleStat({ name, value, type, icon }): JSX.Element {
     <div className="flex items-center justify-between pl-4 pr-8">
       <div className="flex items-center gap text-beige-light">
         <Image
-          layout="intrinsic"
           src={icon}
           alt={name}
           width={48}

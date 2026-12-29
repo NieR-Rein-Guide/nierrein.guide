@@ -763,7 +763,8 @@ export function CostumesTable({
           render: (weapon) => (
             <div className="w-8 mx-auto">
               <Image
-                layout="responsive"
+                width={32}
+                height={32}
                 src={weaponsIcons[weapon.weapon_type]}
                 alt={weapon.weapon_type}
               />
@@ -821,7 +822,7 @@ export function CostumesGrid({
   return (
     <div
       className={classNames(
-        "grid mt-8",
+        "grid mt-8 [&>*]:[content-visibility:auto] [&>*]:[contain-intrinsic-size:auto_300px]",
         isSmall
           ? "grid-cols-3 xs:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 gap-4"
           : "grid-cols-2 xs:grid-cols-3 place-items-center md:grid-cols-4 lg:grid-cols-6 gap-8",

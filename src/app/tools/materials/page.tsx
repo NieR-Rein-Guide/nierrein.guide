@@ -3,7 +3,7 @@
 import type { JSX } from "react";
 import Layout from "@components/Layout";
 import Meta from "@components/Meta";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import { useState } from "react";
 import Link from "next/link";
 import SVG from "react-inlinesvg";
@@ -219,7 +219,6 @@ export default function MaterialsCalculator(): JSX.Element {
             <span>Jewels</span>
             <Image
               src="https://reinguide-assets.s3.eu-central-1.wasabisys.com/material321007_standard_a0f783b80b.png"
-              layout="intrinsic"
               height="80"
               width="80"
               alt=""
@@ -230,7 +229,6 @@ export default function MaterialsCalculator(): JSX.Element {
             <span>Recalling Light</span>
             <Image
               src="https://reinguide-assets.s3.eu-central-1.wasabisys.com/material321101_standard_2e26c66670.png"
-              layout="intrinsic"
               height="80"
               width="80"
               alt=""
@@ -241,7 +239,6 @@ export default function MaterialsCalculator(): JSX.Element {
             <span>Light of Memory</span>
             <Image
               src="https://reinguide-assets.s3.eu-central-1.wasabisys.com/material322001_standard_8180f70356.png"
-              layout="intrinsic"
               height="80"
               width="80"
               alt=""
@@ -252,7 +249,6 @@ export default function MaterialsCalculator(): JSX.Element {
             <span>Zenith's Brilliance</span>
             <Image
               src="https://reinguide-assets.s3.eu-central-1.wasabisys.com/material322002_standard_2f3bf13c63.png"
-              layout="intrinsic"
               height="80"
               width="80"
               alt=""
@@ -274,7 +270,6 @@ export default function MaterialsCalculator(): JSX.Element {
               <Image
                 src="/ui/consumable_item/consumable300001_standard.png"
                 alt="Small pots"
-                layout="fixed"
                 height="48"
                 width="48"
               />{" "}
@@ -284,7 +279,6 @@ export default function MaterialsCalculator(): JSX.Element {
               <Image
                 src="/ui/consumable_item/consumable300002_standard.png"
                 alt="Small pots"
-                layout="fixed"
                 height="48"
                 width="48"
               />{" "}
@@ -294,7 +288,6 @@ export default function MaterialsCalculator(): JSX.Element {
               <Image
                 src="/ui/consumable_item/consumable300003_standard.png"
                 alt="Small pots"
-                layout="fixed"
                 height="48"
                 width="48"
               />{" "}

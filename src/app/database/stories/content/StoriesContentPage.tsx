@@ -5,7 +5,7 @@ import Layout from "@components/Layout";
 import Meta from "@components/Meta";
 import { Story } from "@models/types";
 import Link from "next/link";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import coverStory from "../../../../../public/cover-story.jpg";
 import { StoriesNavbar } from "@components/stories/StoriesNavbar";
 
@@ -37,8 +37,7 @@ export default function StoriesContentPage({
               className="transform transition-transform ease-out-cubic hover:scale-105"
             >
               <Image
-                objectFit="cover"
-                objectPosition="center"
+                style={{ objectFit: "cover", objectPosition: "center" }}
                 src={
                   story.attributes.cover?.data.attributes.formats?.medium
                     ?.url ??

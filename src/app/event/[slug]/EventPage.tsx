@@ -2,7 +2,7 @@
 
 import type { JSX } from "react";
 import SVG from "react-inlinesvg";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import Link from "next/link";
 import Layout from "@components/Layout";
 import Meta from "@components/Meta";
@@ -68,7 +68,7 @@ export default function EventPage({
           </div>
 
           <Image
-            layout="responsive"
+            style={{ width: "100%", height: "auto" }}
             src={
               event.attributes.image.data.attributes?.formats?.large?.url ??
               event.attributes.image.data.attributes?.formats?.medium?.url ??

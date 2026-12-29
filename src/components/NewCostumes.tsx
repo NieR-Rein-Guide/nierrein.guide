@@ -7,7 +7,7 @@ import slug from "slugg";
 import classNames from "classnames";
 import { useMedia } from "react-use";
 import SVG from "react-inlinesvg";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import weaponsIcons from "@utils/weaponsIcons";
 import { formatDistance } from "date-fns";
 import { useCurrentDate } from "@components/CurrentDateProvider";
@@ -51,7 +51,8 @@ export default function NewCostumes({ costumes }) {
                       <div className="flex items-center gap-x-2">
                         <div className="w-8">
                           <Image
-                            layout="responsive"
+                            width={32}
+                            height={32}
                             src={weaponsIcons[costume.weapon_type]}
                             alt={costume.weapon_type}
                           />

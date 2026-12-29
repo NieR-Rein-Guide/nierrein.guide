@@ -32,26 +32,14 @@ import Link from "next/link";
 import { useInventoryStore } from "@store/inventory";
 import Checkbox from "@components/form/Checkbox";
 import { useEffect, useRef, useState } from "react";
+
 import getBaseRarity from "@utils/getBaseRarity";
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  ResponsiveContainer,
-  LabelList,
-} from "recharts";
-import { statsColors } from "@utils/statsColors";
 import classNames from "classnames";
 import { AiOutlinePushpin } from "react-icons/ai";
 import { usePanelStore } from "@store/panels";
 import { useSettingsStore } from "@store/settings";
 import Element from "@components/Element";
 import ATTRIBUTES from "@utils/attributes";
-
-const DEFAULT_COSTUME_STAT_PROPERTIES = ["atk", "vit", "agi", "hp"];
-
-const DEFAULT_WEAPON_STAT_PROPERTIES = ["atk", "vit", "hp"];
 
 export interface TierListProps {
   tierlist: {
@@ -97,12 +85,6 @@ export function TierlistContent({
   const [hasReadMore, setHasReadMore] = useState(false);
   const [showNotesInline, setShowNotesInline] = useState(false);
   const [showOnlyInventory, setShowOnlyInventory] = useState(false);
-  const [shownStats] = useState(
-    tierlist.type === "weapons"
-      ? DEFAULT_WEAPON_STAT_PROPERTIES
-      : DEFAULT_COSTUME_STAT_PROPERTIES,
-  );
-  const [isStatsEnabled, setIsStatsEnabled] = useState(false);
   const [isContentExpanded, setIsContentExpanded] = useState(false);
   const [attribute, setAttribute] = useState("all");
   const [hidingMode, setHidingMode] = useState<"dim" | "hide">("dim");
@@ -110,12 +92,13 @@ export function TierlistContent({
 
   const wysiwyg = useRef<HTMLDivElement>(null);
 
-  const maxStats = {
-    atk: findMaxStat(items, "atk"),
-    vit: findMaxStat(items, "vit"),
-    agi: findMaxStat(items, "agi"),
-    hp: findMaxStat(items, "hp"),
-  };
+  // Build O(1) lookup maps instead of O(n) find() inside render loops
+  const costumeMap = new Map<number, any>();
+  const weaponMap = new Map<number, any>();
+  for (const item of items) {
+    if (item.costume_id != null) costumeMap.set(item.costume_id, item);
+    if (item.weapon_id != null) weaponMap.set(item.weapon_id, item);
+  }
 
   const isOwner = createdTierlist.find(
     (tier) => tier.tierlist_id === tierlist.tierlist_id,
@@ -254,14 +237,6 @@ export function TierlistContent({
               setState={(e) => setShowNotesInline(e.target.checked)}
             />
           </div>
-
-          <div className="block lg:hidden">
-            <Checkbox
-              label="Show stats"
-              isChecked={isStatsEnabled}
-              setState={() => setIsStatsEnabled(!isStatsEnabled)}
-            />
-          </div>
         </div>
 
         <div className="flex justify-center mt-6 lg:hidden">
@@ -356,14 +331,6 @@ export function TierlistContent({
               setState={(e) => setShowNotesInline(e.target.checked)}
             />
           </div>
-
-          <div className="hidden lg:block">
-            <Checkbox
-              label="Show stats"
-              isChecked={isStatsEnabled}
-              setState={() => setIsStatsEnabled(!isStatsEnabled)}
-            />
-          </div>
         </div>
 
         <Button
@@ -393,9 +360,7 @@ export function TierlistContent({
               {tierlist.type === "costumes" && (
                 <>
                   {tier.tiers_items.map((tierItem) => {
-                    const costume = items.find(
-                      (item) => item.costume_id === tierItem.item_id,
-                    );
+                    const costume = costumeMap.get(tierItem.item_id);
 
                     if (!costume) return null;
 
@@ -567,49 +532,6 @@ export function TierlistContent({
                             <AiOutlinePushpin />
                             <span className="text-xs">PIN</span>
                           </button>
-                          {isStatsEnabled && (
-                            <div className="w-28 my-2 text-center bg-grey-dark rounded-xl px-2 py-4">
-                              {shownStats.map((stat) => (
-                                <div key={stat} className="h-6">
-                                  <ResponsiveContainer
-                                    width="100%"
-                                    height="100%"
-                                  >
-                                    <BarChart
-                                      layout="vertical"
-                                      data={[costume.costume_stat[0]]}
-                                    >
-                                      <XAxis
-                                        type="number"
-                                        hide
-                                        domain={[0, maxStats[stat]]}
-                                      />
-                                      <YAxis
-                                        type="category"
-                                        width={1}
-                                        dataKey="name"
-                                      />
-                                      <Bar
-                                        dataKey={stat}
-                                        fill={statsColors[stat]}
-                                      >
-                                        <LabelList
-                                          dataKey={stat}
-                                          position="center"
-                                          className={classNames(
-                                            ["atk", "vit", "agi"].includes(stat)
-                                              ? "fill-white text-shadow"
-                                              : "fill-black",
-                                            "text-xs",
-                                          )}
-                                        />
-                                      </Bar>
-                                    </BarChart>
-                                  </ResponsiveContainer>
-                                </div>
-                              ))}
-                            </div>
-                          )}
                         </div>
 
                         {showNotesInline && (
@@ -629,9 +551,7 @@ export function TierlistContent({
               {tierlist.type === "weapons" && (
                 <>
                   {tier.tiers_items.map((tierItem, index) => {
-                    const weapon = items.find(
-                      (item) => item.weapon_id === tierItem.item_id,
-                    );
+                    const weapon = weaponMap.get(tierItem.item_id);
 
                     if (!weapon) return null;
 
@@ -693,49 +613,6 @@ export function TierlistContent({
                               {weapon.name}
                             </span>
                           </p>
-                          {isStatsEnabled && (
-                            <div className="w-28 my-2 text-center bg-grey-dark rounded-xl px-2 py-4">
-                              {shownStats.map((stat) => (
-                                <div key={stat} className="h-6">
-                                  <ResponsiveContainer
-                                    width="100%"
-                                    height="100%"
-                                  >
-                                    <BarChart
-                                      layout="vertical"
-                                      data={[weapon.weapon_stat[0]]}
-                                    >
-                                      <XAxis
-                                        type="number"
-                                        hide
-                                        domain={[0, maxStats[stat]]}
-                                      />
-                                      <YAxis
-                                        type="category"
-                                        width={1}
-                                        dataKey="name"
-                                      />
-                                      <Bar
-                                        dataKey={stat}
-                                        fill={statsColors[stat]}
-                                      >
-                                        <LabelList
-                                          dataKey={stat}
-                                          position="center"
-                                          className={classNames(
-                                            ["atk", "vit", "agi"].includes(stat)
-                                              ? "fill-white text-shadow"
-                                              : "fill-black",
-                                            "text-xs",
-                                          )}
-                                        />
-                                      </Bar>
-                                    </BarChart>
-                                  </ResponsiveContainer>
-                                </div>
-                              ))}
-                            </div>
-                          )}
                         </div>
 
                         {showNotesInline && (
@@ -772,21 +649,4 @@ export function TierlistContent({
       </div>
     </>
   );
-}
-
-function findMaxStat(items, property: "agi" | "atk" | "hp" | "vit") {
-  return items.reduce((acc, item) => {
-    const itemStatProperty = item.costume_stat ?? item.weapon_stat;
-    const stat = itemStatProperty[0][property];
-
-    if (!stat) {
-      return 0;
-    }
-
-    if (acc >= stat) {
-      return acc;
-    }
-
-    return stat;
-  }, 0);
 }

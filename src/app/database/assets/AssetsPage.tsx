@@ -5,7 +5,7 @@ import Layout from "@components/Layout";
 import Meta from "@components/Meta";
 import Link from "next/link";
 import SVG from "react-inlinesvg";
-import Image from "next/legacy/image";
+import Image from "next/image";
 
 interface AssetsPageProps {
   uiFolders: string[];
@@ -44,8 +44,7 @@ export default function AssetsPage({
               className="bg-grey-foreground px-6 py-6 transform transition-transform ease-out-cubic hover:scale-105">
 
               <Image
-                objectFit="cover"
-                objectPosition="center"
+                style={{ objectFit: "cover", objectPosition: "center" }}
                 src={`/ui/${folder}/${uiFiles[index][0]}`}
                 alt={`${folder} preview`}
                 height={64}

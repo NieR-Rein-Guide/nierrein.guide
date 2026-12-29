@@ -1,5 +1,5 @@
 import { DISCORD_URL } from "@config/constants";
-import Image from "next/legacy/image";
+import Image from "next/image";
 
 import type { JSX } from "react";
 
@@ -25,8 +25,9 @@ function JoinUs(): JSX.Element {
       <div className="pointer-events-none">
         <Image
           className="opacity-10 filter blur-xs"
-          layout="fill"
-          objectFit="cover"
+          fill
+          sizes="(max-width: 1024px) 100vw, 1024px"
+          style={{ objectFit: "cover" }}
           src="/launched.jpg"
           alt=""
         />

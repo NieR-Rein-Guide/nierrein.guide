@@ -5,7 +5,7 @@ import Layout from "@components/Layout";
 import Meta from "@components/Meta";
 import Link from "next/link";
 import SVG from "react-inlinesvg";
-import Image from "next/legacy/image";
+import Image from "next/image";
 
 interface AssetsFolderPageProps {
   files: string[];
@@ -40,9 +40,9 @@ export default function AssetsFolderPage({
           {files.map((file) => (
             <div className="h-40 w-auto relative" key={file}>
               <Image
-                layout="fill"
-                objectFit="contain"
-                objectPosition="center"
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                style={{ objectFit: "contain", objectPosition: "center" }}
                 src={`/ui/${folder}/${file}`}
                 alt={`${file}`}
               />

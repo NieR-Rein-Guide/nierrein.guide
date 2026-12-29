@@ -1,7 +1,7 @@
 import type { JSX } from "react";
 import Layout from "@components/Layout";
 import Meta from "@components/Meta";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import Link from "next/link";
 
 import storiesImg from "../../../public/database/stories.jpg";
@@ -29,10 +29,9 @@ export default function Database(): JSX.Element {
           className="flex justify-center items-center px-4 py-2 h-24 md:h-52 relative z-10 border-2 border-beige-text/60 transform transition-transform ease-out-cubic hover:scale-105">
 
           <Image
-            height={350}
-            width={200}
-            layout="fill"
-            objectFit="cover"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            style={{ objectFit: "cover" }}
             className="-z-1 filter brightness-50"
             src={abilitiesImg}
             alt="Abilties thumbnail"
@@ -48,10 +47,9 @@ export default function Database(): JSX.Element {
           className="flex justify-center items-center px-4 py-2 h-24 md:h-52 relative z-10 border-2 border-beige-text/60 transform transition-transform ease-out-cubic hover:scale-105">
 
           <Image
-            height={350}
-            width={200}
-            layout="fill"
-            objectFit="cover"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            style={{ objectFit: "cover" }}
             className="-z-1 filter brightness-50"
             src={memoirsImg}
             alt="Memoirs thumbnail"
@@ -67,10 +65,9 @@ export default function Database(): JSX.Element {
           className="flex justify-center items-center px-4 py-2 h-24 md:h-52 relative z-10 border-2 border-beige-text/60 transform transition-transform ease-out-cubic hover:scale-105">
 
           <Image
-            height={350}
-            width={200}
-            layout="fill"
-            objectFit="cover"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            style={{ objectFit: "cover" }}
             className="-z-1 filter brightness-50"
             src={companionsImg}
             alt="Companions thumbnail"
@@ -86,10 +83,9 @@ export default function Database(): JSX.Element {
           className="flex justify-center items-center px-4 py-2 h-24 md:h-52 relative z-10 border-2 border-beige-text/60 transform transition-transform ease-out-cubic hover:scale-105">
 
           <Image
-            height={350}
-            width={200}
-            layout="fill"
-            objectFit="cover"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            style={{ objectFit: "cover" }}
             className="-z-1 filter brightness-50"
             src={debrisImg}
             alt="Debris thumbnail"
@@ -105,10 +101,9 @@ export default function Database(): JSX.Element {
           className="flex justify-center items-center px-4 py-2 h-24 md:h-52 relative z-10 border-2 border-beige-text/60 transform transition-transform ease-out-cubic hover:scale-105">
 
           <Image
-            height={350}
-            width={200}
-            layout="fill"
-            objectFit="cover"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            style={{ objectFit: "cover" }}
             className="-z-1 filter brightness-50"
             src={noticesImg}
             alt="Notices thumbnail"
@@ -124,10 +119,9 @@ export default function Database(): JSX.Element {
           className="flex justify-center items-center px-4 py-2 h-24 md:h-52 relative z-10 border-2 border-beige-text/60 transform transition-transform ease-out-cubic hover:scale-105">
 
           <Image
-            height={350}
-            width={200}
-            layout="fill"
-            objectFit="cover"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            style={{ objectFit: "cover" }}
             className="-z-1 filter brightness-50"
             src={eventsImg}
             alt="Events thumbnail"
@@ -143,10 +137,9 @@ export default function Database(): JSX.Element {
           className="flex justify-center items-center px-4 py-2 h-24 md:h-52 relative z-10 border-2 border-beige-text/60 transform transition-transform ease-out-cubic hover:scale-105">
 
           <Image
-            height={350}
-            width={200}
-            layout="fill"
-            objectFit="cover"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            style={{ objectFit: "cover" }}
             className="-z-1 filter brightness-50"
             src={storiesImg}
             alt="Stories thumbnail"
@@ -162,10 +155,9 @@ export default function Database(): JSX.Element {
           className="flex justify-center items-center px-4 py-2 h-24 md:h-52 relative z-10 border-2 border-beige-text/60 transform transition-transform ease-out-cubic hover:scale-105">
 
           <Image
-            height={350}
-            width={200}
-            layout="fill"
-            objectFit="cover"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            style={{ objectFit: "cover" }}
             className="-z-1 filter brightness-50"
             src={assetsImg}
             alt="Assets thumbnail"
@@ -181,10 +173,9 @@ export default function Database(): JSX.Element {
           className="flex justify-center items-center px-4 py-2 h-24 md:h-52 relative z-10 border-2 border-beige-text/60 transform transition-transform ease-out-cubic hover:scale-105">
 
           <Image
-            height={350}
-            width={200}
-            layout="fill"
-            objectFit="cover"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            style={{ objectFit: "cover" }}
             className="-z-1 filter brightness-50"
             src={emblemsImg}
             alt="Emblems thumbnail"

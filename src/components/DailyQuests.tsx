@@ -1,7 +1,7 @@
 import { GAME_TIMEZONE } from "@config/constants";
 import { toZonedTime } from "date-fns-tz";
 import React, { type JSX } from "react";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import Disclosure from "@components/Disclosure";
 
 // used for listing all daily types

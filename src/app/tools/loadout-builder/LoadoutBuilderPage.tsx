@@ -675,7 +675,6 @@ const CostumeSlot = memo(function CostumeSlot({ index }: CostumeSlotProps) {
         {Object.entries(stats).map(([key, value]) => (
           <p key={key}>
             <Image
-              layout="intrinsic"
               src={statsIcons[key]}
               alt={key}
               width={48}

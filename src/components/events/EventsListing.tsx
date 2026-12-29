@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/legacy/image";
+import Image from "next/image";
 import Link from "next/link";
 import type { Event } from "@models/types";
 import { differenceInDays, formatDistance } from "date-fns";
@@ -48,7 +48,12 @@ export function EventsListing({
         )}
       </div>
 
-      <div className={classNames(cardContainerClasses)}>
+      <div
+        className={classNames(
+          cardContainerClasses,
+          "[&>*]:[content-visibility:auto] [&>*]:[contain-intrinsic-size:auto_400px]",
+        )}
+      >
         {events.map((event) => (
           <EventItem key={event.id} {...event} cardClasses={cardClasses} />
         ))}
@@ -156,7 +161,7 @@ export function EventItem({
 
         {attributes?.image && (
           <Image
-            layout="responsive"
+            style={{ width: "100%", height: "auto" }}
             src={
               attributes.image?.data?.attributes?.formats?.large?.url ??
               attributes.image?.data?.attributes?.formats?.medium?.url ??

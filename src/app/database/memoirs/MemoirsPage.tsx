@@ -3,7 +3,7 @@
 import type { JSX } from "react";
 import Layout from "@components/Layout";
 import Meta from "@components/Meta";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import { CDN_URL } from "@config/constants";
 import * as Tabs from "@radix-ui/react-tabs";
 import TierListTab from "@components/tierlist/TierListTab";
@@ -97,9 +97,9 @@ export default function MemoirsPage({
                 <div className="flex flex-col justify-center items-center">
                   <Image
                     src={dungeon.image_path}
-                    layout="intrinsic"
                     height={424}
                     width={348}
+                    alt={dungeon.name}
                   />
 
                   <h3 className="text-3xl mt-2 mb-6">{dungeon.name}</h3>
@@ -142,7 +142,7 @@ export default function MemoirsPage({
                           <div className="relative" key={memoir.memoir_id}>
                             <div className="mx-auto h-16 w-16 md:h-24 md:w-24">
                               <Image
-                                layout="responsive"
+                                style={{ width: "100%", height: "auto" }}
                                 width={96}
                                 height={96}
                                 src={`${CDN_URL}${memoir.image_path_base}full.png`}
@@ -204,7 +204,7 @@ export default function MemoirsPage({
                         <div className="relative" key={memoir.memoir_id}>
                           <div className="mx-auto h-16 w-16 md:h-24 md:w-24">
                             <Image
-                              layout="responsive"
+                              style={{ width: "100%", height: "auto" }}
                               width={96}
                               height={96}
                               src={`${CDN_URL}${memoir.image_path_base}full.png`}
@@ -261,7 +261,7 @@ export default function MemoirsPage({
                         <div className="relative" key={memoir.memoir_id}>
                           <div className="mx-auto h-16 w-16 md:h-24 md:w-24">
                             <Image
-                              layout="responsive"
+                              style={{ width: "100%", height: "auto" }}
                               width={96}
                               height={96}
                               src={`${CDN_URL}${memoir.image_path_base}full.png`}
@@ -290,7 +290,7 @@ export default function MemoirsPage({
                         <div className="relative" key={mem.memoir_id}>
                           <div className="mx-auto h-16 w-16 md:h-24 md:w-24">
                             <Image
-                              layout="responsive"
+                              style={{ width: "100%", height: "auto" }}
                               width={96}
                               height={96}
                               src={`${CDN_URL}${mem.image_path_base}full.png`}

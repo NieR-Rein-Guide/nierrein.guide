@@ -1,6 +1,6 @@
 import type { JSX } from "react";
 import Meta from "@components/Meta";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import Link from "next/link";
 import Layout from "@components/Layout";
 import classNames from "classnames";
@@ -42,10 +42,9 @@ function ListingItem({ href, src, label }) {
       )}>
 
       <Image
-        height={350}
-        width={200}
-        layout="fill"
-        objectFit="cover"
+        fill
+        sizes="(max-width: 768px) 100vw, 50vw"
+        style={{ objectFit: "cover" }}
         className="-z-1 filter brightness-50"
         src={src}
         alt={label}

@@ -1,5 +1,5 @@
 import localforage from "localforage";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import { memo, useEffect, useState, type JSX } from "react";
 import staminaImg from "../../../public/ui/consumable_item/consumable300003_standard.png";
 
@@ -74,7 +74,7 @@ function StaminaCalculator(): JSX.Element {
       </div>
       <div className="bg-grey-dark border border-beige-inactive p-2">
         <div className="flex my-2">
-          <Image layout="fixed" src={staminaImg} alt="Stamina" />
+          <Image src={staminaImg} alt="Stamina" />
           <div className="flex flex-1 flex-col">
             <div className="mt-6 mb-4">
               <input

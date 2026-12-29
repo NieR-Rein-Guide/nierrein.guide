@@ -56,8 +56,8 @@ export default async function Page({
     notFound();
   }
 
-  const otherAbilities = (
-    await cachedPrismaRead("dump", "weapon_ability", "findMany", {
+  const [otherAbilitiesResult, tempAbilityLinks] = await Promise.all([
+    cachedPrismaRead("dump", "weapon_ability", "findMany", {
       where: {
         name: ability.name,
         ability_id: {
@@ -69,14 +69,8 @@ export default async function Page({
         description: "desc",
       },
       distinct: ["description"],
-    })
-  ).sort((a, b) => b.description.length - a.description.length);
-
-  const tempAbilityLinks = await cachedPrismaRead(
-    "dump",
-    "weapon_ability",
-    "findMany",
-    {
+    }),
+    cachedPrismaRead("dump", "weapon_ability", "findMany", {
       where: {
         description: ability.description,
         ability_level: 15,
@@ -119,7 +113,11 @@ export default async function Page({
           },
         },
       },
-    },
+    }),
+  ]);
+
+  const otherAbilities = otherAbilitiesResult.sort(
+    (a, b) => b.description.length - a.description.length,
   );
 
   const abilityLinks = tempAbilityLinks

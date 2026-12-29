@@ -45,6 +45,7 @@ export default function CostumeArtwork({
           )) || (
             <Image
               fill
+              sizes="(max-width: 576px) 100vw, 576px"
               style={{ objectFit: "cover" }}
               loading="lazy"
               onLoad={() => setIsImageLoaded(true)}

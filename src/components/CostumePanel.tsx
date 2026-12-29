@@ -15,7 +15,7 @@ import {
   weapon,
 } from "@generated/prisma-dump/client";
 import type { Event } from "@models/types";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import weaponsIcons from "@utils/weaponsIcons";
 import classNames from "classnames";
 import { CDN_URL } from "@config/constants";
@@ -121,7 +121,8 @@ export function CostumePanel({ costumeId }) {
               <span className="inline-flex items-center gap-x-2">
                 <span className="inline-block w-8">
                   <Image
-                    layout="responsive"
+                    width={32}
+                    height={32}
                     src={weaponsIcons[costume.weapon_type]}
                     alt={costume.weapon_type}
                   />
@@ -158,7 +159,6 @@ export function CostumePanel({ costumeId }) {
                 <SVG src="/decorations/frame.svg" className="h-16 w-16" />
                 <div className="h-8 w-8 absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
                   <Image
-                    layout="fixed"
                     width={32}
                     height={32}
                     alt=""

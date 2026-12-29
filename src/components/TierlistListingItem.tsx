@@ -11,7 +11,7 @@ import Tooltip from "@mui/material/Tooltip";
 import { useTierlistsVotes } from "@store/tierlist-votes";
 import { formatDistance } from "date-fns";
 import { useCurrentDate } from "@components/CurrentDateProvider";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import { CDN_URL } from "@config/constants";
 
 export default function TierlistListingItem({

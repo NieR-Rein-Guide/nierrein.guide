@@ -1,6 +1,6 @@
 import { CDN_URL } from "@config/constants";
 import classNames from "classnames";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import SVG from "react-inlinesvg";
 import { Gauge } from "./Gauge";
 
@@ -55,11 +55,10 @@ export default function Skill({
           </div>
           <div className="h-16 w-16 absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
             <Image
-              layout="fixed"
               width={64}
               height={64}
               alt=""
-              objectFit="contain"
+              style={{ objectFit: "contain" }}
               src={`${CDN_URL}${imagePathBase}`}
             />
             <div className="absolute -top-1 right-1">
@@ -68,7 +67,6 @@ export default function Skill({
                   "transform transition-transform ease-out-cubic",
                   isMaxAscended ? "scale-100" : "scale-0"
                 )}
-                layout="fixed"
                 width={24}
                 height={24}
                 alt=""

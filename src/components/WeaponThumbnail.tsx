@@ -109,6 +109,7 @@ export default function WeaponThumbnail({
         >
           <Image
             fill
+            sizes="156px"
             style={{ objectFit: "contain" }}
             className={classNames(
               "z-0 transition-opacity duration-500 ease-out",
@@ -150,6 +151,7 @@ export default function WeaponThumbnail({
         <Image
           className="z-10"
           fill
+          sizes="80px"
           src={`/decorations/corners_rarity_${weaponRarity}.png`}
           alt={alt}
         />
@@ -193,6 +195,7 @@ export default function WeaponThumbnail({
 
       <Image
         fill
+        sizes="80px"
         style={{ objectFit: "contain" }}
         className={classNames("z-0 absolute top-0", imgClasses)}
         src={

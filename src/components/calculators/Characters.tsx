@@ -1,6 +1,6 @@
 import CostumeThumbnail from "@components/CostumeThumbnail";
 import { memo, useEffect, useState, type JSX } from "react";
-import Image from "next/legacy/image";
+import Image from "next/image";
 
 class Material {
   name: string;

@@ -1,4 +1,4 @@
-import Image from "next/legacy/image";
+import Image from "next/image";
 import SVG from "react-inlinesvg";
 import getModelPath from "@utils/getModelPath";
 import dynamic from "next/dynamic";
@@ -58,7 +58,8 @@ export default function CompanionThumbnail({
         {companion?.name && (
           <Image
             className="z-10"
-            layout="fill"
+            fill
+            sizes="80px"
             src={`/decorations/corners_rarity_2.png`}
             alt=""
           />

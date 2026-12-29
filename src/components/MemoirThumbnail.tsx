@@ -1,6 +1,6 @@
 import RARITY from "@utils/rarity";
 import classNames from "classnames";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import { CDN_URL } from "@config/constants";
 import { memoir } from "@generated/prisma-dump/client";
 
@@ -36,7 +36,8 @@ export default function MemoirThumbnail({
       {image_path_base && (
         <Image
           className="z-10"
-          layout="fill"
+          fill
+          sizes="80px"
           src={`/decorations/corners_rarity_${memoirRarity}.png`}
           alt=""
         />

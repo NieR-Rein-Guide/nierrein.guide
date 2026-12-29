@@ -24,7 +24,7 @@ import slug from "slugg";
 import CostumeThumbnail from "@components/CostumeThumbnail";
 import RARITY from "@utils/rarity";
 import SVG from "react-inlinesvg";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import statsIcons from "@utils/statsIcons";
 import { Chip } from "@mui/material";
 import dynamic from "next/dynamic";
@@ -73,7 +73,7 @@ export default function CostumeAbilityPage({
   return (
     <Layout>
       <Meta
-        title={`${ability.name} - Weapon Ability - Database`}
+        title={`${ability.name} - Costume Ability - Database`}
         description={ability.description}
         cover={`${CDN_URL}${ability.image_path_base}standard.png`}
       />
@@ -187,7 +187,6 @@ export default function CostumeAbilityPage({
                     <ul className="flex gap-x-4 text-sm">
                       <li className="flex items-center gap-x-1">
                         <Image
-                          layout="intrinsic"
                           src={statsIcons.largeHp}
                           alt="HP"
                           width={24}
@@ -197,7 +196,6 @@ export default function CostumeAbilityPage({
                       </li>
                       <li className="flex items-center gap-x-1 text-red-300">
                         <Image
-                          layout="intrinsic"
                           src={statsIcons.largeAtk}
                           alt="HP"
                           width={24}
@@ -207,7 +205,6 @@ export default function CostumeAbilityPage({
                       </li>
                       <li className="flex items-center gap-x-1 text-blue-300">
                         <Image
-                          layout="intrinsic"
                           src={statsIcons.largeDef}
                           alt="HP"
                           width={24}

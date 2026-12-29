@@ -6,7 +6,7 @@ import Layout from "@components/Layout";
 import Article from "@components/Article";
 import { Guide } from "@models/types";
 import Link from "next/link";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import { RECOMMENDED_YOUTUBE_CHANNELS } from "@config/constants";
 import classNames from "classnames";
 import { RiYoutubeFill } from "react-icons/ri";

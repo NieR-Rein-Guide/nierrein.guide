@@ -112,6 +112,7 @@ export default function CostumeThumbnail({
         >
           <Image
             fill
+            sizes="156px"
             style={{ objectFit: "cover", objectPosition: "top" }}
             className={classNames(
               "z-0 transition-opacity duration-500 ease-out",
@@ -147,6 +148,7 @@ export default function CostumeThumbnail({
         <Image
           className="z-10"
           fill
+          sizes="80px"
           src={`/decorations/corners_rarity_${costumeRarity}.png`}
           alt=""
         />
@@ -159,7 +161,7 @@ export default function CostumeThumbnail({
             left: "1px",
           }}
         >
-          <Image fill src={weaponsIcons[weaponType]} alt={alt} />
+          <Image fill sizes="24px" src={weaponsIcons[weaponType]} alt={alt} />
         </div>
       )}
       {attribute && (
@@ -177,6 +179,7 @@ export default function CostumeThumbnail({
       <Image
         className={classNames("z-0 absolute top-0", imgClasses)}
         fill
+        sizes="80px"
         style={{ objectFit: "contain" }}
         src={src ?? emptyBackground}
         alt={alt}
