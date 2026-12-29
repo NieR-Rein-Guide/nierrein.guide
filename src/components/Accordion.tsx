@@ -1,5 +1,5 @@
 import * as Collapsible from "@radix-ui/react-collapsible";
-import { useState } from "react";
+import { useState, type JSX } from "react";
 import SVG from "react-inlinesvg";
 
 interface AccordionProps {

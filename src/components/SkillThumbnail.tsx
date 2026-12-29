@@ -1,15 +1,15 @@
 import { CDN_URL } from "@config/constants";
 import { Tooltip } from "@mui/material";
-import { weapon_skill, costume_skill } from "@prisma/client";
+import { weapon_skill, costume_skill } from "@generated/prisma-dump/client";
 import SVG from "react-inlinesvg";
+
+import type { JSX } from "react";
 
 export default function SkillThumbnail({
   skill,
-  hasTooltip = true,
   children,
 }: {
   skill: weapon_skill | costume_skill;
-  hasTooltip?: boolean;
   children?: JSX.Element;
 }) {
   return (

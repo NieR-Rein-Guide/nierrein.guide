@@ -1,13 +1,14 @@
+import type { JSX } from "react";
 import RARITY from "@utils/rarity";
 import classNames from "classnames";
 import Image from "next/legacy/image";
 import Element from "@components/Element";
-import { ElementTypes, WeaponType } from "@models/types";
+import type { ElementTypes, WeaponType } from "@models/types";
 import weaponsIcons from "@utils/weaponsIcons";
 import SVG from "react-inlinesvg";
 import { CDN_URL } from "@config/constants";
 import Link from "next/link";
-import { costume } from "@prisma/client";
+import { costume } from "@generated/prisma-dump/client";
 import CostumeThumbnail from "./CostumeThumbnail";
 
 interface WeaponThumbnailProps {

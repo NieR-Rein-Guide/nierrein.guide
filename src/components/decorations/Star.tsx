@@ -5,6 +5,8 @@ import four from "../../../public/icons/stars/4_star_single.svg";
 import five from "../../../public/icons/stars/5_star_single.svg";
 import Image from "next/legacy/image";
 
+import type { JSX } from "react";
+
 const STAR_RARITY = {
   1: one,
   2: two,

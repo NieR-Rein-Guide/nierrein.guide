@@ -1,6 +1,6 @@
 import { GAME_TIMEZONE } from "@config/constants";
-import { utcToZonedTime } from "date-fns-tz";
-import React from "react";
+import { toZonedTime } from "date-fns-tz";
+import React, { type JSX } from "react";
 import Image from "next/legacy/image";
 import Disclosure from "@components/Disclosure";
 
@@ -181,7 +181,7 @@ function DailyRow({ dayOfWeek }: DailyRowProps): JSX.Element {
 function DailyInfo(): JSX.Element {
   const daysOfWeek = DAYS_OF_WEEK.map((day) => {
     let currentDate = new Date();
-    currentDate = utcToZonedTime(
+    currentDate = toZonedTime(
       currentDate.setDate(currentDate.getDate() + day),
       GAME_TIMEZONE
     );

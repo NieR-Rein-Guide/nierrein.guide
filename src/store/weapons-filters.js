@@ -1,4 +1,4 @@
-import produce from 'immer';
+import { produce } from 'immer';
 import { create } from 'zustand';
 
 export const useWeaponsFilters = create((set, get) => ({

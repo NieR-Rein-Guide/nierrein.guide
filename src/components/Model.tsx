@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React, { Suspense, type JSX } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import {
   useFBX,

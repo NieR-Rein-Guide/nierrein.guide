@@ -2,7 +2,7 @@
   @apply grid gap-4 place-items-center;
   grid-template-columns: 1fr;
 
-  @screen md {
+  @media (min-width: theme(--breakpoint-md)) {
     @apply place-items-start;
     grid-template-columns: 128px 1fr;
   }

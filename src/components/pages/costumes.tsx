@@ -1,6 +1,8 @@
+"use client";
+
 /* eslint-disable react-hooks/rules-of-hooks */
 import Meta from "@components/Meta";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type JSX } from "react";
 import {
   character,
   costume,
@@ -10,14 +12,14 @@ import {
   costume_skill_link,
   costume_stat,
   emblem,
-} from "@prisma/client";
-import { costumes_link } from "@prisma/client-nrg";
+} from "@generated/prisma-dump/client";
+import { costumes_link } from "@generated/prisma-nrg/client";
 import { CDN_URL, SKILLS_TYPES } from "@config/constants";
 import CostumeThumbnail from "@components/CostumeThumbnail";
 import RARITY from "@utils/rarity";
 import Image from "next/legacy/image";
 import SVG from "react-inlinesvg";
-import MaterialTable from "@material-table/core";
+import MaterialTable from "@components/MaterialTable";
 import weaponsIcons from "@utils/weaponsIcons";
 import Star from "@components/decorations/Star";
 import { useSettingsStore } from "../../store/settings";
@@ -51,6 +53,7 @@ import { Gauge } from "@components/Gauge";
 import DatabaseLayout from "@components/Layout/Database";
 import ATTRIBUTES from "@utils/attributes";
 import Element from "@components/Element";
+import { useCurrentDate } from "@components/CurrentDateProvider";
 
 export type ICostume = costume & {
   costume_ability_link: (costume_ability_link & {
@@ -130,6 +133,7 @@ export function filterCostumes(
     ownedCostumes = [],
     showInventory,
     showUnreleasedContent,
+    now,
     rod,
     affinity,
   },
@@ -149,7 +153,7 @@ export function filterCostumes(
 
   if (!showUnreleasedContent) {
     filteredCostumes = filteredCostumes.filter((costume) => {
-      return new Date() >= new Date(costume.release_time);
+      return now >= new Date(costume.release_time);
     });
   }
 
@@ -203,6 +207,7 @@ export default function CharactersPage({
   charactersLookup,
   characters,
 }: CharactersPageProps): JSX.Element {
+  const currentDate = useCurrentDate();
   const showUnreleasedContent = useSettingsStore(
     (state) => state.showUnreleasedContent,
   );
@@ -234,6 +239,7 @@ export default function CharactersPage({
         showUnreleasedContent,
         rod,
         affinity,
+        now: currentDate,
       }),
     [
       costumes,
@@ -248,6 +254,7 @@ export default function CharactersPage({
       showUnreleasedContent,
       rod,
       affinity,
+      currentDate,
     ],
   );
 
@@ -332,7 +339,7 @@ export default function CharactersPage({
         )}
       >
         {showInventory && ownedCostumes.length === 0 && (
-          <div className="bg-grey-dark text-beige transition-colors w-full border-b border-beige-inactive border-opacity-50 p-8 text-center rounded-lg">
+          <div className="bg-grey-dark text-beige transition-colors w-full border-b border-beige-inactive/50 p-8 text-center rounded-lg">
             <img
               className="inline-block"
               src="/decorations/fio-confused.png"
@@ -403,13 +410,13 @@ export function CostumesTable({
             <div className="flex items-center gap-x-2">
               <button
                 onClick={() => addCostumePanel(costume.costume_id)}
-                className="flex gap-x-1 rounded-full bg-brown px-2 py-1 transition hover:bg-opacity-80 z-40 umami--click--pin-costume-button"
+                className="flex gap-x-1 rounded-full bg-brown px-2 py-1 transition hover:bg-brown/80 z-40 umami--click--pin-costume-button"
               >
                 <span className="text-xs">PIN</span>
                 <AiOutlinePushpin />
               </button>
 
-              <div className="flex items-center gap-x-4 w-80 relative bg-white bg-opacity-5 rounded-lg hover:bg-opacity-20 focus-within:bg-opacity-20 transition">
+              <div className="flex items-center gap-x-4 w-80 relative bg-white/5 rounded-lg hover:bg-white/20 focus-within:bg-white/20 transition">
                 <CostumeThumbnail
                   src={`${CDN_URL}${costume.image_path_base}battle.png`}
                   alt={`${costume.title} thumbnail`}
@@ -808,6 +815,7 @@ export function CostumesGrid({
   onRowClick?;
   isSmall?: boolean;
 }) {
+  const currentDate = useCurrentDate();
   const addCostumePanel = usePanelStore((state) => state.addCostume);
   const ownedCostumes = useInventoryStore((state) => state.costumes);
   const toggleFromInventory = useInventoryStore((state) => state.toggleCostume);
@@ -825,7 +833,7 @@ export function CostumesGrid({
         .filter((costume) => {
           if (typeof window === "undefined") return true;
           if (showUnreleasedContent) return true;
-          return new Date() > new Date(costume.release_time);
+          return currentDate > new Date(costume.release_time);
         })
         .sort((a, b) => {
           if (isLibrary) {
@@ -858,7 +866,7 @@ export function CostumesGrid({
                   </span>
                   <button
                     onClick={() => addCostumePanel(cost.costume_id)}
-                    className="absolute bottom-1 flex gap-x-1 rounded-full bg-brown px-2 py-1 transition hover:bg-opacity-80 ease-out-cubic translate-y-3 opacity-0 group-hover:opacity-100 group-hover:translate-y-2 umami--click--pin-costume-button"
+                    className="absolute bottom-1 flex gap-x-1 rounded-full bg-brown px-2 py-1 transition hover:bg-brown/80 ease-out-cubic translate-y-3 opacity-0 group-hover:opacity-100 group-hover:translate-y-2 umami--click--pin-costume-button"
                   >
                     <AiOutlinePushpin />
                     <span className="text-xs">PIN</span>
@@ -884,7 +892,7 @@ export function CostumesGrid({
                     <span className="sr-only">See more about {cost.title}</span>
                   </Link>
                 </CostumeThumbnail>
-                <div className="bg-grey-dark border border-beige border-opacity-50 h-12 flex items-center pt-2 justify-center">
+                <div className="bg-grey-dark border border-beige/50 h-12 flex items-center pt-2 justify-center">
                   <Checkbox
                     label={
                       ownedCostumes.includes(cost.costume_id)
@@ -929,7 +937,7 @@ export function CostumesGrid({
               </span>
               <button
                 onClick={() => addCostumePanel(cost.costume_id)}
-                className="absolute bottom-0 flex gap-x-1 rounded-full bg-brown px-2 py-1 transition hover:bg-opacity-80 ease-out-cubic translate-y-3 opacity-0 group-hover:opacity-100 group-hover:translate-y-2 umami--click--pin-costume-button"
+                className="absolute bottom-0 flex gap-x-1 rounded-full bg-brown px-2 py-1 transition hover:bg-brown/80 ease-out-cubic translate-y-3 opacity-0 group-hover:opacity-100 group-hover:translate-y-2 umami--click--pin-costume-button"
               >
                 <AiOutlinePushpin />
                 <span className="text-xs">PIN</span>

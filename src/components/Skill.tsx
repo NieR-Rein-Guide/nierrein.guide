@@ -1,13 +1,10 @@
 import { CDN_URL } from "@config/constants";
-import { Tooltip } from "@mui/material";
-import getGaugeLevel from "@utils/getGaugeLevel";
-import skillGaugeColors, {
-  skillGaugeBorderColors,
-} from "@utils/skillGaugeColors";
 import classNames from "classnames";
 import Image from "next/legacy/image";
 import SVG from "react-inlinesvg";
 import { Gauge } from "./Gauge";
+
+import type { JSX } from "react";
 
 interface SkillProps {
   name: string;

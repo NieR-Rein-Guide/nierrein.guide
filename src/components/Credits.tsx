@@ -5,6 +5,8 @@ import mamaImg from "../../public/mama.png";
 import slugify from "slugify";
 import classNames from "classnames";
 
+import type { JSX } from "react";
+
 export default function Credits(): JSX.Element {
   return (
     <section className="flex flex-col flex-wrap w-full credits">
@@ -25,7 +27,7 @@ export default function Credits(): JSX.Element {
   );
 }
 
-function Contributor({ credit, children }): JSX.Element {
+function Contributor({ credit }): JSX.Element {
   function Content({ children }: { children?: JSX.Element }) {
     return (
       <li className="flex items-center gap-x-6 hover-bg w-full p-2">

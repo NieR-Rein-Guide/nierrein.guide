@@ -1,11 +1,13 @@
+"use client";
+
 import classNames from "classnames";
-import { useRouter } from "next/router";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/legacy/image";
 import dynamic from "next/dynamic";
 import { NAVIGATION } from "config/constants";
 import logoData from "../../lottie/logo.json";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type JSX } from "react";
 import SVG from "react-inlinesvg";
 // import SettingsModal from "@components/Settings";
 import { ITEMS } from "@components/DatabaseNavbar";
@@ -16,7 +18,7 @@ const Lottie = dynamic(() => import("react-lottie-player"), {
 
 export default function Header(): JSX.Element {
   const [isNavOpened, setIsNavOpened] = useState(false);
-  const router = useRouter();
+  const pathname = usePathname();
   const defaultAnimationPosition = 18;
   const [isAnimating, setIsAnimating] = useState(false);
   const [animationPosition] = useState(defaultAnimationPosition);
@@ -30,17 +32,28 @@ export default function Header(): JSX.Element {
   }
 
   useEffect(() => {
-    router.events.on("routeChangeStart", start);
-    router.events.on("routeChangeComplete", done);
-    router.events.on("routeChangeError", done);
+    const handleNavigation = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return;
+      const anchor = event.target.closest("a");
+      if (!anchor || anchor.target === "_blank") return;
 
-    return () => {
-      router.events.off("routeChangeStart", start);
-      router.events.off("routeChangeComplete", done);
-      router.events.off("routeChangeError", done);
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.origin === window.location.origin &&
+        (url.pathname !== window.location.pathname ||
+          url.search !== window.location.search)
+      ) {
+        start();
+      }
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
+    document.addEventListener("click", handleNavigation);
+    return () => document.removeEventListener("click", handleNavigation);
   }, []);
+
+  useEffect(() => {
+    done();
+  }, [pathname]);
 
   function handleNavToggle() {
     setIsNavOpened(!isNavOpened);
@@ -49,7 +62,7 @@ export default function Header(): JSX.Element {
   return (
     <>
       <div className="absolute xl:fixed right-0 left-0 top-0 mx-auto z-menu">
-        <div className="relative flex gap-y-2 justify-start md:justify-center items-center px-4 py-2 bg-grey-lighter text-beige transition-colors w-full border-b border-beige-inactive border-opacity-50 divide-x divide-beige-inactive whitespace-nowrap">
+        <div className="relative flex gap-y-2 justify-start md:justify-center items-center px-4 py-2 bg-grey-lighter text-beige transition-colors w-full border-b border-beige-inactive/50 divide-x divide-beige-inactive whitespace-nowrap">
           <a
             href="https://nier.fandom.com/wiki/NieR_Reincarnation"
             className="text-xs md:text-base px-2 hover:underline"
@@ -131,8 +144,8 @@ export default function Header(): JSX.Element {
                       passHref={true}
                       className={classNames(
                         "flex flex-col items-center justify-center",
-                        router.asPath === nav.href ? "active" : null,
-                        router.asPath !== nav.href ? "inactive" : null,
+                        pathname === nav.href ? "active" : null,
+                        pathname !== nav.href ? "inactive" : null,
                       )}
                     >
                       <div className="h-16 w-16 md:h-20 md:w-20 lg:h-24 lg:w-24 xl:h-16 xl:w-16">
@@ -170,7 +183,7 @@ export default function Header(): JSX.Element {
 
       <nav
         className={classNames(
-          "xl:flex flex-col gap-y-3 xl:flex-row justify-center gap-x-6 w-full relative bg-grey-dark border-y py-4 border-beige border-opacity-50 -mt-8 xl:mt-0 mb-16 transition ease-out-cubic transform origin-top xl:scale-y-100 xl:max-h-full px-4 xl:px-0",
+          "xl:flex flex-col gap-y-3 xl:flex-row justify-center gap-x-6 w-full relative bg-grey-dark border-y py-4 border-beige/50 -mt-8 xl:mt-0 mb-16 transition ease-out-cubic transform origin-top xl:scale-y-100 xl:max-h-full px-4 xl:px-0",
           isNavOpened ? "flex" : "hidden",
         )}
       >
@@ -181,7 +194,7 @@ export default function Header(): JSX.Element {
               href={item.href}
               className={classNames(
                 "group flex gap-x-2 items-center transition ease-out-cubic hover:text-white",
-                router.asPath === item.href
+                pathname === item.href
                   ? "text-white pointer-events-none"
                   : "text-beige",
               )}
@@ -189,7 +202,7 @@ export default function Header(): JSX.Element {
               <Image
                 className={classNames(
                   "transition ease-out-cubic group-hover:opacity-100",
-                  router.asPath === item.href ? "opacity-100" : "opacity-50",
+                  pathname === item.href ? "opacity-100" : "opacity-50",
                 )}
                 height={32}
                 width={32}
@@ -203,7 +216,7 @@ export default function Header(): JSX.Element {
             </Link>
           ))}
         </div>
-        <div className="xl:hidden mt-4 pt-2 border-t border-beige border-opacity-50">
+        <div className="xl:hidden mt-4 pt-2 border-t border-beige/50">
           <h3 className="text-beige text-xl text-center">Database</h3>
         </div>
         {ITEMS.map((item) => (
@@ -212,7 +225,7 @@ export default function Header(): JSX.Element {
             href={item.href}
             className={classNames(
               "group flex gap-x-2 items-center transition ease-out-cubic hover:text-white",
-              router.asPath === item.href
+              pathname === item.href
                 ? "text-white pointer-events-none"
                 : "text-beige",
             )}
@@ -220,7 +233,7 @@ export default function Header(): JSX.Element {
             <Image
               className={classNames(
                 "transition ease-out-cubic group-hover:opacity-100",
-                router.asPath === item.href ? "opacity-100" : "opacity-50",
+                pathname === item.href ? "opacity-100" : "opacity-50",
               )}
               height={28}
               width={28}

@@ -1,5 +1,6 @@
 import prisma from "@libs/prisma";
 import alterCostumeToAddWeapon from "@utils/alterCostumeToAddWeapon";
+import { cachedPrismaRead } from "@libs/cached-prisma";
 
 export async function getAllCostumes({
   orderBy = {
@@ -8,7 +9,7 @@ export async function getAllCostumes({
 }: {
   orderBy?;
 }) {
-  const costumes = await prisma.dump.costume.findMany({
+  const costumes = await cachedPrismaRead("dump", "costume", "findMany", {
     orderBy,
     include: {
       character: true,
@@ -58,8 +59,6 @@ export async function getAllCostumes({
   });
 
   for (const costume of costumes) {
-    await alterCostumeToAddWeapon(costume);
-
     const link = await prisma.nrg.costumes_link.findUnique({
       where: {
         costume_id: costume.costume_id,
@@ -67,31 +66,43 @@ export async function getAllCostumes({
     });
 
     costume.link = link;
+    await alterCostumeToAddWeapon(costume, link);
   }
 
-  const abilitiesLookupData = await prisma.dump.costume_ability.findMany({
-    orderBy: {
-      name: "asc",
+  const abilitiesLookupData = await cachedPrismaRead(
+    "dump",
+    "costume_ability",
+    "findMany",
+    {
+      orderBy: {
+        name: "asc",
+      },
+      select: {
+        name: true,
+      },
+      distinct: ["name"],
     },
-    select: {
-      name: true,
-    },
-    distinct: ["name"],
-  });
+  );
 
   const abilitiesLookup = abilitiesLookupData.reduce((acc, current) => {
     acc[current.name] = current.name;
     return acc;
   }, {});
 
-  const charactersLookupData = await prisma.dump.character.findMany({
-    select: {
-      name: true,
+  const charactersLookupData = await cachedPrismaRead(
+    "dump",
+    "character",
+    "findMany",
+    {
+      select: {
+        name: true,
+      },
+      orderBy: {
+        name: "asc",
+      },
     },
-    orderBy: {
-      name: "asc",
-    },
-  });
+  );
+
   const charactersLookup = charactersLookupData.reduce((acc, current) => {
     acc[current.name] = current.name;
     return acc;
@@ -105,7 +116,7 @@ export async function getAllCostumes({
 }
 
 export async function getCostume(costumeId: number) {
-  const costume = await prisma.dump.costume.findUnique({
+  const costume = await cachedPrismaRead("dump", "costume", "findUnique", {
     where: {
       costume_id: costumeId,
     },

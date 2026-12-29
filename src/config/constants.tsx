@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import homeIcon from "../../public/icons/home.png";
 import guidesIcon from "../../public/icons/guides.png";
 import loadoutsIcon from "../../public/icons/loadout.png";

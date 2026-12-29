@@ -2,7 +2,9 @@ import RARITY from "@utils/rarity";
 import classNames from "classnames";
 import Image from "next/legacy/image";
 import { CDN_URL } from "@config/constants";
-import { memoir } from "@prisma/client";
+import { memoir } from "@generated/prisma-dump/client";
+
+import type { JSX } from "react";
 
 interface MemoirThumbnailProps extends memoir {
   onClick?: () => void | undefined;

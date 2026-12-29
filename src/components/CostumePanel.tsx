@@ -13,8 +13,8 @@ import {
   debris,
   emblem,
   weapon,
-} from "@prisma/client";
-import { Event } from "@models/types";
+} from "@generated/prisma-dump/client";
+import type { Event } from "@models/types";
 import Image from "next/legacy/image";
 import weaponsIcons from "@utils/weaponsIcons";
 import classNames from "classnames";
@@ -81,7 +81,7 @@ export function CostumePanel({ costumeId }) {
   return (
     <div
       className={classNames(
-        "costume-panel relative h-full bg-grey-dark border border-beige border-opacity-50 rounded-tl-3xl rounded-tr-3xl p-4 max-w-sm overflow-y-auto",
+        "costume-panel relative h-full bg-grey-dark border border-beige/50 rounded-tl-3xl rounded-tr-3xl p-4 max-w-sm overflow-y-auto",
         isCollapsed ? "max-h-24" : "max-h-[550px]"
       )}
     >

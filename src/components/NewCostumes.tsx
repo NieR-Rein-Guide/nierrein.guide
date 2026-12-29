@@ -1,5 +1,5 @@
 import { Swiper, SwiperSlide } from "swiper/react";
-import { A11y, Scrollbar } from "swiper";
+import { A11y, Scrollbar } from "swiper/modules";
 import Link from "next/link";
 import { useSettingsStore } from "@store/settings";
 import CostumeArtwork from "./CostumeArtwork";
@@ -9,11 +9,13 @@ import { useMedia } from "react-use";
 import SVG from "react-inlinesvg";
 import Image from "next/legacy/image";
 import weaponsIcons from "@utils/weaponsIcons";
-import { formatDistanceToNow } from "date-fns";
+import { formatDistance } from "date-fns";
+import { useCurrentDate } from "@components/CurrentDateProvider";
 
 export default function NewCostumes({ costumes }) {
+  const currentDate = useCurrentDate();
   const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent
+    (state) => state.showUnreleasedContent,
   );
 
   const isMobile = useMedia("(max-width: 1279px)", true);
@@ -34,14 +36,14 @@ export default function NewCostumes({ costumes }) {
             .filter((costume) => {
               if (typeof window === "undefined") return true;
               if (showUnreleasedContent) return true;
-              return new Date() > new Date(costume.release_time);
+              return currentDate > new Date(costume.release_time);
             })
             .map((costume, index, costumes) => (
               <SwiperSlide key={costume.costume_id}>
                 <div
                   className={classNames(
                     "relative",
-                    costumes.length - 1 === index ? "col-span-2" : ""
+                    costumes.length - 1 === index ? "col-span-2" : "",
                   )}
                 >
                   <div className="flex flex-col md:flex-row items-center justify-between gap-x-2 text-xl mb-2">
@@ -64,21 +66,24 @@ export default function NewCostumes({ costumes }) {
                     </div>
                     <span className="text-sm text-beige-text">
                       Added{" "}
-                      {formatDistanceToNow(new Date(costume.release_time), {
-                        addSuffix: true,
-                      })}
+                      {formatDistance(
+                        new Date(costume.release_time),
+                        currentDate,
+                        {
+                          addSuffix: true,
+                        },
+                      )}
                     </span>
                   </div>
                   <CostumeArtwork costume={costume} />
                   <Link
                     href={`/characters/${slug(costume.character.name)}/${slug(
-                      costume.title
+                      costume.title,
                     )}`}
                     passHref
-                    className="btn absolute z-50 -bottom-2 transform -translate-x-1/2 left-1/2">
-                    
-                      See costume
-                    
+                    className="btn absolute z-50 -bottom-2 transform -translate-x-1/2 left-1/2"
+                  >
+                    See costume
                   </Link>
                 </div>
               </SwiperSlide>
@@ -87,10 +92,8 @@ export default function NewCostumes({ costumes }) {
       </div>
       <div className="absolute left-1/2 transform -translate-x-1/2 md:left-auto md:translate-x-0 mt-11">
         <Link href="/characters" passHref className="btn">
-
           <span>See all costumes</span>
           <SVG src="/decorations/arrow-right.svg" className="h-6" />
-
         </Link>
       </div>
     </div>

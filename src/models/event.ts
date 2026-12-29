@@ -1,4 +1,4 @@
-import axios from "axios";
+import { cachedAxiosGetData } from "@libs/cached-axios";
 import { env } from "../env";
 import { Event } from "./types";
 
@@ -7,12 +7,12 @@ async function getAllEvents({
 }: {
   includesDraft?: boolean;
 }): Promise<Event[]> {
-  const { data } = await axios.get(
+  const data = await cachedAxiosGetData(
     `${
       env.NEXT_PUBLIC_STRAPI_REST_API_ENDPOINT
     }/events?sort[0]=start_date:desc&populate=*${
       includesDraft ? "&publicationState=preview" : ""
-    }`
+    }`,
   );
 
   const events: Event[] = data.data;
@@ -21,8 +21,8 @@ async function getAllEvents({
 }
 
 async function getEventBySlug(slug: string): Promise<Event> {
-  const { data } = await axios.get(
-    `${env.NEXT_PUBLIC_STRAPI_REST_API_ENDPOINT}/events?filters[slug][$eqi]=${slug}&populate=*`
+  const data = await cachedAxiosGetData(
+    `${env.NEXT_PUBLIC_STRAPI_REST_API_ENDPOINT}/events?filters[slug][$eqi]=${slug}&populate=*`,
   );
 
   const event = data.data?.[0];
@@ -31,8 +31,8 @@ async function getEventBySlug(slug: string): Promise<Event> {
 }
 
 async function getEventById(id: number): Promise<Event> {
-  const { data } = await axios.get(
-    `${env.NEXT_PUBLIC_STRAPI_REST_API_ENDPOINT}/events/${id}?populate=*`
+  const data = await cachedAxiosGetData(
+    `${env.NEXT_PUBLIC_STRAPI_REST_API_ENDPOINT}/events/${id}?populate=*`,
   );
 
   const event = data.data;

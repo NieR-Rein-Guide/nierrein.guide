@@ -1,3 +1,4 @@
+import "server-only";
 import { envsafe, str, url } from "envsafe";
 
 export const env = envsafe({
@@ -17,6 +18,9 @@ export const env = envsafe({
   }),
   S3_ENDPOINT: str({
     default: "s3.eu-central-1.wasabisys.com",
+  }),
+  S3_REGION: str({
+    default: "eu-central-1",
   }),
 
   /**

@@ -1,5 +1,5 @@
 import { gsap } from "gsap";
-import { createRef, useEffect } from "react";
+import { createRef, useEffect, type JSX } from "react";
 
 /**
  * Original code by B0und
@@ -223,7 +223,6 @@ export default function LoadingIcon({ ...props }): JSX.Element {
     return () => {
       master.kill();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

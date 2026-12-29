@@ -1,7 +1,8 @@
-/* eslint-disable react-hooks/rules-of-hooks */
+"use client";
+
 import Meta from "@components/Meta";
-import React, { useEffect, useMemo, useState } from "react";
-import MaterialTable from "@material-table/core";
+import React, { useEffect, useMemo, useState, type JSX } from "react";
+import MaterialTable from "@components/MaterialTable";
 import Element from "@components/Element";
 import WeaponThumbnail from "@components/WeaponThumbnail";
 import Image from "next/legacy/image";
@@ -17,7 +18,7 @@ import {
   weapon_skill,
   weapon_skill_link,
   weapon_stat,
-} from "@prisma/client";
+} from "@generated/prisma-dump/client";
 import { useSettingsStore } from "@store/settings";
 import Link from "next/link";
 import { useInventoryStore } from "@store/inventory";
@@ -47,6 +48,7 @@ import { useWeaponsFilters } from "@store/weapons-filters";
 import Stat from "@components/Stat";
 import { CostumesCharactersFilters } from "@components/pages/costumes";
 import DatabaseLayout from "@components/Layout/Database";
+import { useCurrentDate } from "@components/CurrentDateProvider";
 
 export type IWeapon = weapon & {
   weapon_ability_link: (weapon_ability_link & {
@@ -119,7 +121,7 @@ export function filterWeapons(
     ownedWeapons = [],
     showInventory,
     showUnreleasedContent,
-    region = "GLOBAL",
+    now,
     skills = [],
     isRefinable,
     isEX,
@@ -131,7 +133,6 @@ export function filterWeapons(
   let filteredWeapons: IWeapon[] = weapons;
 
   if (!showUnreleasedContent) {
-    const now = new Date();
     filteredWeapons = filteredWeapons.filter((weapon) => {
       return now >= new Date(weapon.release_time);
     });
@@ -183,10 +184,10 @@ export default function WeaponsPage({
   abilitiesLookup,
   characters,
 }: CharactersPageProps): JSX.Element {
+  const currentDate = useCurrentDate();
   const showUnreleasedContent = useSettingsStore(
     (state) => state.showUnreleasedContent,
   );
-  const region = useSettingsStore((state) => state.region);
   const showInventory = useSettingsStore((state) => state.showInventory);
   const ownedWeapons = useInventoryStore((state) => state.weapons);
   const order = useSettingsStore((state) => state.order);
@@ -206,24 +207,24 @@ export default function WeaponsPage({
         skills,
         showInventory,
         showUnreleasedContent,
-        region,
         ownedWeapons,
         isRefinable,
         isEX,
         isRD,
         isSubjugation,
+        now: currentDate,
       }),
     [
       weapons,
       skills,
       showInventory,
       showUnreleasedContent,
-      region,
       ownedWeapons,
       isRefinable,
       isEX,
       isRD,
       isSubjugation,
+      currentDate,
     ],
   );
 
@@ -310,7 +311,7 @@ export default function WeaponsPage({
         )}
       >
         {showInventory && ownedWeapons.length === 0 && (
-          <div className="bg-grey-dark text-beige transition-colors w-full border-b border-beige-inactive border-opacity-50 p-8 text-center rounded-lg">
+          <div className="bg-grey-dark text-beige transition-colors w-full border-b border-beige-inactive/50 p-8 text-center rounded-lg">
             <img
               className="inline-block"
               src="/decorations/fio-confused.png"
@@ -371,6 +372,7 @@ export function WeaponsTable({
   showUnreleasedContent: boolean;
   valuedWeaponType?: string;
 }) {
+  const currentDate = useCurrentDate();
   const refiningAbilitiesLookup = {};
   weapons
     .filter((weapon) => (weapon.weapon_ability_link[3] ? true : false))
@@ -389,7 +391,7 @@ export function WeaponsTable({
         .filter((weapon) => {
           if (typeof window === "undefined") return true;
           if (showUnreleasedContent) return true;
-          return new Date() > new Date(weapon.release_time);
+          return currentDate > new Date(weapon.release_time);
         })
         .map((weap) => ({
           ...weap,
@@ -406,7 +408,7 @@ export function WeaponsTable({
           type: "string",
           filterPlaceholder: "Search name...",
           render: (weapon) => (
-            <div className="flex items-center gap-x-4 w-80 relative bg-white bg-opacity-5 rounded-lg hover:bg-opacity-20 focus-within:bg-opacity-20 transition">
+            <div className="flex items-center gap-x-4 w-80 relative bg-white/5 rounded-lg hover:bg-white/20 focus-within:bg-white/20 transition">
               <WeaponThumbnail
                 element={weapon.attribute}
                 rarity={weapon.base_rarity}
@@ -932,6 +934,7 @@ export function WeaponsGrid({
   isLibrary?: boolean;
   isSmall?: boolean;
 }) {
+  const currentDate = useCurrentDate();
   const ownedWeapons = useInventoryStore((state) => state.weapons);
   const toggleFromInventory = useInventoryStore((state) => state.toggleWeapon);
 
@@ -948,7 +951,7 @@ export function WeaponsGrid({
         .filter((weapon) => {
           if (typeof window === "undefined") return true;
           if (showUnreleasedContent) return true;
-          return new Date() > new Date(weapon.release_time);
+          return currentDate > new Date(weapon.release_time);
         })
         .sort((a, b) => {
           if (isLibrary) {
@@ -1008,7 +1011,7 @@ export function WeaponsGrid({
                       </span>
                     </Link>
                   </div>
-                  <div className="bg-grey-dark border border-beige border-opacity-50 h-12 flex items-center pt-2 justify-center">
+                  <div className="bg-grey-dark border border-beige/50 h-12 flex items-center pt-2 justify-center">
                     <Checkbox
                       label={
                         ownedWeapons.includes(weap.weapon_id)

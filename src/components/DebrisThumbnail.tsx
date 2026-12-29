@@ -1,7 +1,9 @@
 import classNames from "classnames";
 import Image from "next/legacy/image";
 import { CDN_URL } from "@config/constants";
-import { debris } from "@prisma/client";
+import { debris } from "@generated/prisma-dump/client";
+
+import type { JSX } from "react";
 
 interface DebrisThumbnailProps extends debris {
   className?: string | string[];

@@ -1,8 +1,9 @@
 import { filterWeapons } from "@components/pages/weapons";
-import { character } from "@prisma/client";
+import { character } from "@generated/prisma-dump/client";
 import { useInventoryStore } from "@store/inventory";
 import { useSettingsStore } from "@store/settings";
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
+import { useCurrentDate } from "@components/CurrentDateProvider";
 
 interface FilteredWeapons {
   weapons;
@@ -13,37 +14,31 @@ export function useFilteredWeapons({
   weapons,
   filteredCharacters,
 }: FilteredWeapons) {
-  const region = useSettingsStore((state) => state.region);
-  const [filteredWeapons, setFilteredWeapons] = useState(
-    weapons.filter((weapon) => {
-      return new Date() >= new Date(weapon.release_time);
-    })
-  );
-
+  const currentDate = useCurrentDate();
   const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent
+    (state) => state.showUnreleasedContent,
   );
-
   const showInventory = useSettingsStore((state) => state.showInventory);
   const ownedWeapons = useInventoryStore((state) => state.weapons);
 
-  useEffect(() => {
-    setFilteredWeapons(
+  const filteredWeapons = useMemo(
+    () =>
       filterWeapons(weapons, {
         ownedWeapons,
         showUnreleasedContent,
         showInventory,
-        region,
         filteredCharacters,
-      })
-    );
-  }, [
-    ownedWeapons,
-    showUnreleasedContent,
-    showInventory,
-    region,
-    filteredCharacters,
-  ]);
+        now: currentDate,
+      }),
+    [
+      weapons,
+      ownedWeapons,
+      showUnreleasedContent,
+      showInventory,
+      filteredCharacters,
+      currentDate,
+    ],
+  );
 
   return {
     filteredWeapons,

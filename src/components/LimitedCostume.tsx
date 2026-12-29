@@ -45,7 +45,7 @@ export function LimitedCostume({
           alt="Limited"
         />
       )) || (
-        <div className="inline-flex rounded-full bg-white bg-opacity-10 px-2 py-1 cursor-help">
+        <div className="inline-flex rounded-full bg-white/10 px-2 py-1 cursor-help">
           <div className="flex items-center gap-x-1 px-2">
             <img
               loading="lazy"

@@ -1,10 +1,12 @@
 import Link from 'next/link'
 import SVG from 'react-inlinesvg'
 import { AiOutlineUser } from 'react-icons/ai'
-import { StrapiImageFormats } from '@models/types'
-import format from 'date-fns/format'
+import type { StrapiImageFormats } from '@models/types'
+import { format } from 'date-fns'
 import GuideImage from './decorations/GuideImage'
 import { ShadowRoot } from '@components/ShadowRoot'
+
+import type { JSX } from "react";
 
 interface ArticleProps {
   title: string

@@ -3,6 +3,8 @@ import classNames from "classnames";
 import Link from "next/link";
 import SVG from "react-inlinesvg";
 
+import type { JSX } from "react";
+
 interface AbilityProps {
   name: string;
   description: string;

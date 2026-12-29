@@ -16,7 +16,7 @@ export default class ErrorBoundary extends React.Component {
 
   render(): React.ReactNode {
     if (this.state.hasError) {
-      console.log(this.state.error);
+      console.error("Error in ErrorBoundary:", this.state.error);
 
       return (
         <div className="flex flex-col items-center justify-center mt-12 text-center">

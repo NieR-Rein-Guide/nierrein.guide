@@ -1,12 +1,12 @@
-/* eslint-disable react/no-render-return-value */
-import { Event } from "@models/types";
+"use client";
+
+import type { Event } from "@models/types";
 import { useEffect, useRef } from "react";
 import { Timeline } from "vis-timeline/standalone";
-import sub from "date-fns/sub";
 import Link from "next/link";
 import { BtnSecondary } from "./btn";
 import { useMedia } from "react-use";
-import { EventsListing } from "pages/events";
+import { EventsListing } from "@components/events/EventsListing";
 import { useSettingsStore } from "@store/settings";
 import { eventsTypes } from "@utils/eventsTypes";
 

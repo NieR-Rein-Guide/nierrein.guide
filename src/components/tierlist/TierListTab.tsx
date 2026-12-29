@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import * as Tabs from "@radix-ui/react-tabs";
 import classNames from "classnames";
 

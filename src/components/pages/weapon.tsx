@@ -1,7 +1,8 @@
-/* eslint-disable react-hooks/rules-of-hooks */
+"use client";
+
 import Meta from "@components/Meta";
 import Layout from "@components/Layout";
-import React, { useState } from "react";
+import React, { useState, type JSX } from "react";
 import { CDN_URL } from "@config/constants";
 import WeaponInfo from "@components/WeaponInfo";
 import Link from "next/link";
@@ -15,7 +16,7 @@ import {
   weapon_stat,
   weapon_story,
   weapon_story_link,
-} from "@prisma/client";
+} from "@generated/prisma-dump/client";
 import Radio from "@components/form/Radio";
 import Slider from "rc-slider";
 import { Event } from "../../models/types";

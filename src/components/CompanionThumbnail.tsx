@@ -2,7 +2,7 @@ import Image from "next/legacy/image";
 import SVG from "react-inlinesvg";
 import getModelPath from "@utils/getModelPath";
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useState, type JSX } from "react";
 import Element from "@components/Element";
 import { CDN_URL } from "@config/constants";
 import classNames from "classnames";
@@ -13,7 +13,7 @@ import {
   companion_skill,
   companion_skill_link,
   companion_stat,
-} from "@prisma/client";
+} from "@generated/prisma-dump/client";
 const ModelWithNoSSR = dynamic(() => import("@components/Model"), {
   ssr: false,
 });

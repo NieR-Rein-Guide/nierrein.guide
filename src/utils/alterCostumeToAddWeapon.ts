@@ -1,20 +1,28 @@
 import prisma from "@libs/prisma";
+import type { costumes_link } from "@generated/prisma-nrg/client";
+import { cachedPrismaRead } from "@libs/cached-prisma";
 
-export default async function alterCostumeToAddWeapon(costume) {
-  const link = await prisma.nrg.costumes_link.findUnique({
-    where: {
-      costume_id: costume.costume_id,
-    },
-  });
+export default async function alterCostumeToAddWeapon(
+  costume,
+  link?: costumes_link | null,
+) {
+  const costumeLink =
+    link === undefined
+      ? await prisma.nrg.costumes_link.findUnique({
+          where: {
+            costume_id: costume.costume_id,
+          },
+        })
+      : link;
 
-  if (!link) {
+  if (!costumeLink) {
     costume.weapon = null;
     return;
   }
 
-  const weapon = await prisma.dump.weapon.findUnique({
+  const weapon = await cachedPrismaRead("dump", "weapon", "findUnique", {
     where: {
-      weapon_id: link.weapon_id,
+      weapon_id: costumeLink.weapon_id,
     },
     include: {
       weapon_stat: {

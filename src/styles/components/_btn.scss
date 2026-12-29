@@ -63,7 +63,7 @@ button, a {
 
 .bordered {
   &::before {
-    @apply block absolute border border-beige-active border-opacity-50 pointer-events-none transition-transform transform ease-out-cubic;
+    @apply block absolute border border-beige-active/50 pointer-events-none transition-transform transform ease-out-cubic;
     content: "";
     top: 4px;
     left: 4px;
@@ -95,7 +95,7 @@ button, a {
   @extend .btn-tertiary;
   margin: 8px 0 !important;
 
-  @screen md {
+  @media (min-width: theme(--breakpoint-md)) {
     margin: 0 !important;
   }
 }

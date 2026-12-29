@@ -1,3 +1,6 @@
+@import "tailwindcss/index.css";
+@config "../../tailwind.config.js";
+
 @import "nprogress.scss";
 @import "components";
 @import "dist";
@@ -8,7 +11,7 @@ body {
   background-image: url(/decorations/pattern.png);
   background-repeat: repeat;
 
-  @screen sm {
+  @media (min-width: theme(--breakpoint-sm)) {
     @apply text-base;
   }
 }
@@ -53,7 +56,7 @@ svg {
     // @apply grid gap-y-8;
     // grid-template-columns: repeat(1, 1fr);
 
-    // @screen sm {
+    // @media (min-width: theme(--breakpoint-sm)) {
     //   grid-template-columns: repeat(2, 1fr);
     // }
 
@@ -117,7 +120,7 @@ svg {
   border: 2px solid;
   border-color: theme("colors.beige.darker");
   &.active {
-    border-color: theme("colors.beige.DEFAULT");
+    border-color: theme("colors.beige");
   }
   background-color: theme("colors.beige.darker");
   width: 56px;
@@ -158,7 +161,7 @@ section {
 
 .sidenav {
   ul {
-    @apply rounded-md border border-beige-dark border-opacity-30;
+    @apply rounded-md border border-beige-dark/30;
 
     > a,
     > li {
@@ -172,7 +175,7 @@ section {
 
       &:hover,
       &:focus {
-        @apply bg-opacity-80;
+        @apply bg-beige-darker/80;
 
         svg {
           @apply translate-x-0;
@@ -182,7 +185,7 @@ section {
   }
 }
 
-.underline-dotted {
+@utility underline-dotted {
   text-decoration: underline dotted;
 }
 
@@ -307,7 +310,7 @@ canvas {
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-  background: theme("colors.beige.DEFAULT");
+  background: theme("colors.beige");
 }
 
 /* Handle on hover */
@@ -321,7 +324,7 @@ canvas {
 
 .tiptap__menubar {
   button {
-    @apply rounded-lg border border-beige border-opacity-50 px-2;
+    @apply rounded-lg border border-beige/50 px-2;
 
     &.is-active {
       @apply bg-beige;
@@ -333,7 +336,7 @@ canvas {
   @apply border border-beige px-2 py-2 mt-2;
 
   .ProseMirror:focus {
-    @apply outline-none;
+    @apply outline-hidden;
   }
 
   .ProseMirror {
@@ -350,11 +353,11 @@ canvas {
   max-height: 33vh;
   overflow-y: auto;
   max-width: 500px;
-  border: 1px solid theme("colors.beige.DEFAULT");
+  border: 1px solid theme("colors.beige");
 }
 
 .vis-timeline {
-  border: 1px solid theme("colors.beige.DEFAULT") !important;
+  border: 1px solid theme("colors.beige") !important;
 }
 
 .vis-grid.vis-vertical {
@@ -367,7 +370,7 @@ canvas {
 
 .vis-text,
 .vis-label {
-  color: theme("colors.beige.DEFAULT") !important;
+  color: theme("colors.beige") !important;
 }
 
 .vis-item {
@@ -406,12 +409,12 @@ canvas {
   @apply z-50;
 
   .recharts-default-tooltip {
-    background: theme("colors.black.DEFAULT") !important;
+    background: theme("colors.black") !important;
   }
 }
 
 .costume-panel {
-  scrollbar-color: theme("colors.beige.DEFAULT") theme("colors.grey.dark");
+  scrollbar-color: theme("colors.beige") theme("colors.grey.dark");
   scrollbar-width: thin;
 }
 

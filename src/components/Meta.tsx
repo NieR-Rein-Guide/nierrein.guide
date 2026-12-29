@@ -1,6 +1,8 @@
-import Head from "next/head";
+"use client";
+
+import { usePathname } from "next/navigation";
+import { useEffect, useState, type JSX } from "react";
 import { meta as defaultMeta, SITE_URL } from "@config/constants";
-import { useRouter } from "next/router";
 
 interface MetaProps {
   title?: string;
@@ -9,21 +11,22 @@ interface MetaProps {
   cover?: string;
 }
 
-export default function Meta({
+interface MetaTagsProps extends MetaProps {
+  currentUrl: string;
+}
+
+function MetaTags({
   title,
   description,
-  url,
+  currentUrl,
   cover,
-}: MetaProps): JSX.Element {
-  const router = useRouter();
-
+}: MetaTagsProps): JSX.Element {
   const metaTitle = title || defaultMeta.title;
   const metaDescription = description || defaultMeta.description;
-  const metaUrl = url || `${SITE_URL}${router.asPath}`;
   const metaImage = cover || defaultMeta.cover;
 
   return (
-    <Head>
+    <>
       <title>
         {title ? `${metaTitle} - ${defaultMeta.title}` : defaultMeta.title}
       </title>
@@ -33,18 +36,35 @@ export default function Meta({
       <meta property="og:type" content="website" />
       {metaImage && <meta property="og:image" content={metaImage} />}
       <meta property="og:title" content={metaTitle} />
-      <meta property="og:url" content={metaUrl} />
+      <meta property="og:url" content={currentUrl} />
       <meta property="og:description" content={metaDescription} />
 
       {/* Twitter */}
-      <meta property="twitter:url" content={metaUrl} />
+      <meta property="twitter:url" content={currentUrl} />
       <meta property="twitter:title" content={metaTitle} />
       <meta property="twitter:description" content={metaDescription} />
-      <meta property="twitter:image" content={metaImage}></meta>
+      <meta property="twitter:image" content={metaImage} />
       <meta
         name="twitter:card"
         content={metaImage ? "summary_large_image" : "summary"}
       />
-    </Head>
+    </>
   );
+}
+
+export default function Meta(props: MetaProps): JSX.Element {
+  const pathname = usePathname();
+  const fallbackUrl = props.url || `${SITE_URL}${pathname}`;
+  const [currentUrl, setCurrentUrl] = useState(fallbackUrl);
+
+  // Search params are only known in the browser on prerendered routes. Keep the
+  // metadata itself in the static HTML, then refine its URL after hydration.
+  useEffect(() => {
+    const query = window.location.search;
+    setCurrentUrl(
+      props.url || `${SITE_URL}${window.location.pathname}${query}`
+    );
+  });
+
+  return <MetaTags {...props} currentUrl={currentUrl} />;
 }

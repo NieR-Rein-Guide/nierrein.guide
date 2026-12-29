@@ -1,19 +1,16 @@
-import { tierlists } from "@prisma/client-nrg";
+"use client";
+
+import { tierlists } from "@generated/prisma-nrg/client";
 import TierlistListingItem from "@components/TierlistListingItem";
 import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
 import ATTRIBUTES from "@utils/attributes";
-import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/router";
-import { sub } from "date-fns";
+import { useEffect, useRef, useState, type JSX } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 interface LoadoutProps {
   tierlists: tierlists[];
 }
-
-export const defaultFromDate = sub(new Date(), {
-  months: 12,
-});
 
 export default function ListingLoadout({
   tierlists = [],
@@ -47,7 +44,7 @@ export default function ListingLoadout({
 
   return (
     <>
-      <div className="flex flex-col items-center md:flex-row gap-y-4 gap-x-4 bg-grey-dark border border-beige border-opacity-50 p-4 mb-8">
+      <div className="flex flex-col items-center md:flex-row gap-y-4 gap-x-4 bg-grey-dark border border-beige/50 p-4 mb-8">
         <FormControl className="mt-8 md:mt-0">
           <InputLabel id="sort-select-label">Sort by</InputLabel>
           <Select
@@ -103,7 +100,7 @@ export default function ListingLoadout({
       )}
 
       {tierlists.length === 0 && (
-        <div className="bg-grey-dark text-beige transition-colors w-full border-b border-beige-inactive border-opacity-50 p-8 text-center rounded-lg">
+        <div className="bg-grey-dark text-beige transition-colors w-full border-b border-beige-inactive/50 p-8 text-center rounded-lg">
           <img
             className="inline-block"
             src="/decorations/fio-confused.png"

@@ -1,9 +1,11 @@
 import { DISCORD_URL } from "@config/constants";
 import Image from "next/legacy/image";
 
+import type { JSX } from "react";
+
 function JoinUs(): JSX.Element {
   return (
-    <section className="relative bg-grey-dark border-opacity-50 p-8 md:max-w-5xl md:mx-auto">
+    <section className="relative bg-grey-dark border-beige-inactive/50 p-8 md:max-w-5xl md:mx-auto">
       <div className="flex flex-col items-center">
         <p className="mb-4 leading-loose text-center">
           We are building this website in the open
@@ -22,7 +24,7 @@ function JoinUs(): JSX.Element {
       </div>
       <div className="pointer-events-none">
         <Image
-          className="opacity-10 filter blur-sm"
+          className="opacity-10 filter blur-xs"
           layout="fill"
           objectFit="cover"
           src="/launched.jpg"

@@ -7,7 +7,7 @@ import weaponsIcons from "@utils/weaponsIcons";
 import statsIcons from "@utils/statsIcons";
 import Lines from "./decorations/Lines";
 import classNames from "classnames";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type JSX } from "react";
 import Skill from "@components/Skill";
 import Ability from "@components/Ability";
 import Ascend from "@components/decorations/Ascend";
@@ -19,7 +19,8 @@ import {
   REPLACE_COSTUME_IDS,
   STONE_TOWER_MONUMENT_SLABS,
 } from "@config/constants";
-import { format, formatDistanceToNow } from "date-fns";
+import { format, formatDistance, formatDistanceToNow } from "date-fns";
+import { useCurrentDate } from "@components/CurrentDateProvider";
 import {
   character,
   character_rank_bonus,
@@ -38,8 +39,8 @@ import {
   weapon_skill,
   weapon_skill_link,
   weapon_stat,
-} from "@prisma/client";
-import { costumes_link } from "@prisma/client-nrg";
+} from "@generated/prisma-dump/client";
+import { costumes_link } from "@generated/prisma-nrg/client";
 import { Chip, Switch, Tooltip } from "@mui/material";
 import CostumeThumbnail from "./CostumeThumbnail";
 import getEmblemPath from "@utils/getEmblemPath";
@@ -51,7 +52,7 @@ import StoneSlabsSelect from "./StoneSlabsSelect";
 import CursedGodSlabsSelect from "./CursedGodSlabsSelect";
 import AwakeningLevelSelect from "./AwakeningLevelSelect";
 import { useSettingsStore } from "@store/settings";
-import { tiers_items, tiers, tierlists } from "@prisma/client-nrg";
+import { tiers_items, tiers, tierlists } from "@generated/prisma-nrg/client";
 import WeaponThumbnail from "./WeaponThumbnail";
 import getBaseRarity from "@utils/getBaseRarity";
 import clamp from "@utils/clamp";
@@ -59,7 +60,7 @@ import DebrisThumbnail from "./DebrisThumbnail";
 import TierLogo from "./tierlist/TierLogo";
 import Link from "next/link";
 import { Event } from "../models/types/index";
-import { EventItem } from "pages/events";
+import { EventItem } from "@components/events/EventsListing";
 import StatDisplay from "./StatDisplay";
 import getCostumeLevelsByRarity from "@utils/getCostumeLevelsByRarity";
 import switchImg from "../../public/icons/switch.png";
@@ -127,17 +128,18 @@ function CostumeDetails({
   ascendLevel: number;
   skillLevel: number;
 }): JSX.Element {
+  const currentDate = useCurrentDate();
   const hasReplace = REPLACE_COSTUME_IDS.includes(costume.costume_id);
 
   const [isSpoiler, setIsSpoiler] = useState(
-    new Date() < new Date(costume.release_time)
+    currentDate < new Date(costume.release_time),
   );
   const [isReplaced, setIsReplaced] = useState(false);
   const [isShowingModel, setIsShowingModel] = useState(false);
   const [dateRelative, setDateRelative] = useState(
-    formatDistanceToNow(new Date(costume.release_time), {
+    formatDistance(new Date(costume.release_time), currentDate, {
       addSuffix: true,
-    })
+    }),
   );
   const region = useSettingsStore((state) => state.region);
   const awakeningLevel = useSettingsStore((state) => state.awakeningLevel);
@@ -145,16 +147,16 @@ function CostumeDetails({
   const ownedCostumes = useInventoryStore((state) => state.costumes);
   const toggleFromInventory = useInventoryStore((state) => state.toggleCostume);
   const cursedGodSlabsPercent = useSettingsStore(
-    (state) => state.cursedGodSlabsPercent
+    (state) => state.cursedGodSlabsPercent,
   );
   const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent
+    (state) => state.showUnreleasedContent,
   );
   const setShowUnreleasedContent = useSettingsStore(
-    (state) => state.setShowUnreleasedContent
+    (state) => state.setShowUnreleasedContent,
   );
   const stoneTowerSlabsPercent = useSettingsStore(
-    (state) => state.stoneTowerSlabsPercent
+    (state) => state.stoneTowerSlabsPercent,
   );
   const isExalted = useSettingsStore((state) => state.isExalted);
 
@@ -162,13 +164,13 @@ function CostumeDetails({
     setDateRelative(
       formatDistanceToNow(new Date(costume.release_time), {
         addSuffix: true,
-      })
+      }),
     );
   }, [costume]);
 
   useEffect(() => {
     setIsSpoiler(
-      !showUnreleasedContent && new Date() < new Date(costume.release_time)
+      !showUnreleasedContent && new Date() < new Date(costume.release_time),
     );
   }, [showUnreleasedContent, region, costume]);
 
@@ -207,7 +209,7 @@ function CostumeDetails({
   return (
     <div>
       {isSpoiler && (
-        <div className="p-8 bg-grey-dark border border-red-300 border-opacity-50 flex flex-col sm:flex-row mb-8">
+        <div className="p-8 bg-grey-dark border border-red-300/50 flex flex-col sm:flex-row mb-8">
           <label htmlFor="spoilers" className="text-beige cursor-pointer pr-4">
             Show spoilers/unreleased items
           </label>
@@ -220,8 +222,8 @@ function CostumeDetails({
         </div>
       )}
 
-      {new Date(costume.release_time) > new Date() && (
-        <p className="text-2xl font-display text-center p-8 bg-grey-dark border border-red-300 border-opacity-50 mt-4 md:mt-0 mb-4">
+      {new Date(costume.release_time) > currentDate && (
+        <p className="text-2xl font-display text-center p-8 bg-grey-dark border border-red-300/50 mt-4 md:mt-0 mb-4">
           As a courtesy to other fans, please refrain from sharing unreleased
           costumes on public platforms.
         </p>
@@ -282,14 +284,14 @@ function CostumeDetails({
                 <LimitedCostume isLogoOnly events={costume.link.events} />
               )}
               {costume.link?.is_collab && (
-                <div className="inline-flex rounded-full bg-white bg-opacity-10 px-2 py-1">
+                <div className="inline-flex rounded-full bg-white/10 px-2 py-1">
                   <p className="font-display text-lg font-semibold text-rarity-collab leading-none">
                     Collab
                   </p>
                 </div>
               )}
             </div>
-            <p className="text-white text-opacity-60 mt-1 text-sm">
+            <p className="text-white/60 mt-1 text-sm">
               Added {format(new Date(costume.release_time), "MM/dd/yyyy")} (
               {dateRelative})
             </p>
@@ -357,11 +359,11 @@ function CostumeDetails({
                     return (
                       <Ability
                         href={`/ability/costume/${slug(
-                          ability?.[3]?.costume_ability.name
+                          ability?.[3]?.costume_ability.name,
                         )}-${ability?.[3]?.costume_ability.ability_id}`}
                         className={classNames(
                           "flex-1 transition-opacity",
-                          ascendLevel === 0 && index > 0 ? "opacity-50" : ""
+                          ascendLevel === 0 && index > 0 ? "opacity-50" : "",
                         )}
                         key={`${costume.costume_id}ability${index}`}
                         name={ability?.[abilityLevel]?.costume_ability.name}
@@ -437,7 +439,7 @@ function CostumeDetails({
                   className="opacity-30 absolute inset-0 h-full object-cover"
                   src={`${getEmblemPath(
                     costume.emblem.emblem_id.toString(),
-                    "background"
+                    "background",
                   )}`}
                   alt=""
                 />
@@ -450,7 +452,7 @@ function CostumeDetails({
                 >
                   {isShowingModel && (
                     <ModelWithNoSSR
-                      path={`${CDN_URL}3d/actor/${costume.asset_id}/mesh/dc_${costume.asset_id}/dc_${costume.asset_id}.fbx`}
+                      path={`https://cdn.nierrein.guide/3d/actor/dc_${costume.asset_id}/dc_${costume.asset_id}.fbx`}
                     />
                   )}
                 </div>
@@ -499,7 +501,7 @@ function CostumeDetails({
                   <div className="w-8 h-8" key={index}>
                     <Star rarity={RARITY[costume.rarity]} />
                   </div>
-                )
+                ),
               )}
             </span>
             {costume?.weapon && (
@@ -566,7 +568,7 @@ function CostumeDetails({
                 .filter((item) => item.tooltip)
                 .map((item) => {
                   const isPvp = FEATURED_TIERLISTS.pvp.includes(
-                    item.tiers.tierslists.tierlist_id
+                    item.tiers.tierslists.tierlist_id,
                   );
 
                   return (
@@ -602,7 +604,7 @@ function CostumeDetails({
                 .filter((item) => !item.tooltip)
                 .map((item) => {
                   const isPvp = FEATURED_TIERLISTS.pvp.includes(
-                    item.tiers.tierslists.tierlist_id
+                    item.tiers.tierslists.tierlist_id,
                   );
 
                   return (
@@ -795,7 +797,7 @@ function CostumeDetails({
 
                 <div className="grid overflow-x-auto grid-cols-1 md:grid-cols-3 mt-8 gap-6">
                   {costume.costume_karma_slot
-                    .sort((a, b) => a.order - b.order)
+                    .toSorted((a, b) => a.order - b.order)
                     .map((slot) => (
                       <div
                         key={`karma-slot-${slot.order}`}
@@ -804,8 +806,8 @@ function CostumeDetails({
                         <h4 className="mb-4 text-xl">Slot n°{slot.order}</h4>
                         <ul className="flex flex-col gap-2 relative bordered p-4">
                           {slot.karma_items
-                            .sort((a, b) => a.order - b.order)
-                            .map((item, index) => (
+                            .toSorted((a, b) => a.order - b.order)
+                            .map((item) => (
                               <li
                                 key={`karma-ability-${item.order}`}
                                 className="flex items-center gap-4"

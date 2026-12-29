@@ -1,22 +1,21 @@
+"use client";
+
 import classNames from "classnames";
 import Header from "./Header";
 import Footer from "./Footer";
-import { Panel, PanelGroup } from "react-resizable-panels";
+import { Panel } from "react-resizable-panels";
+import PanelGroup from "@components/PanelGroup";
 import { usePanelStore } from "@store/panels";
 import { CostumePanel } from "@components/CostumePanel";
 import ErrorBoundary from "@components/Error";
 import Settings from "@components/Settings";
 import {
   Button,
-  FormControl,
-  InputLabel,
-  MenuItem,
-  Select,
   ToggleButton,
   ToggleButtonGroup,
 } from "@mui/material";
 import { FiFilter } from "react-icons/fi";
-import { useState } from "react";
+import { useState, type JSX } from "react";
 import { MdFilterAlt, MdViewColumn, MdViewComfy } from "react-icons/md";
 import { useSettingsStore } from "@store/settings";
 
@@ -66,7 +65,7 @@ function DatabaseLayout({
             isFiltersOpen
               ? "border-l-0 rounded-tr-md rounded-br-md"
               : "opacity-0 pointer-events-none xl:opacity-100 xl:pointer-events-auto",
-            "fixed mt-12 flex flex-col gap-y-4 px-4 xl:sticky xl:top-8 xl:flex xl:col-span-2 xl:self-start z-50 transition-all ease-out-cubic bg-grey-dark py-2 border border-beige border-opacity-20 max-h-[70vh] overflow-y-auto",
+            "fixed mt-12 flex flex-col gap-y-4 px-4 xl:sticky xl:top-8 xl:flex xl:col-span-2 xl:self-start z-50 transition-all ease-out-cubic bg-grey-dark py-2 border border-beige/20 max-h-[70vh] overflow-y-auto",
           )}
         >
           {aside}
@@ -121,7 +120,7 @@ function DatabaseLayout({
           className="gap-x-6 items-end"
         >
           {panelCostumes.map((costumeId) => (
-            <Panel key={costumeId} id={costumeId}>
+            <Panel key={costumeId} id={costumeId} minSize="10%">
               <CostumePanel costumeId={costumeId} />
             </Panel>
           ))}

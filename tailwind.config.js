@@ -98,16 +98,7 @@ module.exports = {
       ...defaultTheme.screens,
     },
   },
-  variants: {
-    extend: {
-      scale: ["group-hover"],
-      translate: ["group-hover"],
-      brightness: ["hover"],
-    },
-  },
   plugins: [
     require("tailwindcss-easing"),
-    require("@tailwindcss/line-clamp"),
-    require("@tailwindcss/aspect-ratio"),
   ],
 };

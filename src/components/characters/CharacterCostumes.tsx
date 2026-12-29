@@ -1,9 +1,9 @@
-import React, { Dispatch, SetStateAction } from "react";
+import React, { Dispatch, SetStateAction, type JSX } from "react";
 import CostumeThumbnail from "@components/CostumeThumbnail";
 import classNames from "classnames";
 import RARITY from "@utils/rarity";
 import { CDN_URL } from "@config/constants";
-import { character, costume } from "@prisma/client";
+import { character, costume } from "@generated/prisma-dump/client";
 import { AiOutlinePushpin } from "react-icons/ai";
 import { usePanelStore } from "@store/panels";
 
@@ -19,7 +19,7 @@ export default function CharacterCostumes({
   costumes: costume[];
 }): JSX.Element {
   const addCostumePanel = usePanelStore((state) => state.addCostume);
-  const selectedCharacterCostumes = costumes.sort(
+  const selectedCharacterCostumes = costumes.toSorted(
     (a, b) => RARITY[a.rarity] - RARITY[b.rarity]
   );
 
@@ -54,7 +54,7 @@ export default function CharacterCostumes({
             </span>
             <button
               onClick={() => addCostumePanel(costume.costume_id)}
-              className="absolute bottom-4 flex gap-x-1 rounded-full bg-brown px-2 py-1 transition hover:bg-opacity-80 ease-out-cubic translate-y-3 opacity-0 group-hover:opacity-100 group-hover:translate-y-2 umami--click--pin-costume-button"
+              className="absolute bottom-4 flex gap-x-1 rounded-full bg-brown px-2 py-1 transition hover:bg-brown/80 ease-out-cubic translate-y-3 opacity-0 group-hover:opacity-100 group-hover:translate-y-2 umami--click--pin-costume-button"
             >
               <AiOutlinePushpin />
               <span className="text-xs">PIN</span>

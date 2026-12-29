@@ -1,9 +1,9 @@
 import { Swiper, SwiperSlide } from "swiper/react";
-import { A11y, Pagination, Navigation } from "swiper";
+import { A11y, Pagination, Navigation } from "swiper/modules";
 import Link from "next/link";
 import useBreakpoint from "@hooks/useBreakpoint";
 import classNames from "classnames";
-import { notification } from "@prisma/client";
+import { notification } from "@generated/prisma-dump/client";
 
 const SLIDER_BREAKPOINTS = ["lg", "xl", "2xl"];
 
@@ -42,7 +42,7 @@ export default function NewNotices({ notifications }) {
           >
             {notifications.map((notification) => (
               <SwiperSlide key={notification.notification_id}>
-                <div className="relative flex items-center justify-center h-28 w-52 bg-grey-dark border border-beige border-opacity-50">
+                <div className="relative flex items-center justify-center h-28 w-52 bg-grey-dark border border-beige/50">
                   {(notification.thumbnail_path && (
                     <img
                       className="object-contain mt-4 mb-2 md:mt-0 md:mb-0"
@@ -77,7 +77,7 @@ export default function NewNotices({ notifications }) {
               "relative flex items-center justify-center bg-grey-dark",
               notification.thumbnail_path
                 ? ""
-                : "border border-beige border-opacity-50",
+                : "border border-beige/50",
             )}
           >
             {(notification.thumbnail_path && (

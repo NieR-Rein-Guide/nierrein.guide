@@ -1,10 +1,15 @@
+"use client";
+
 import classNames from "classnames";
 import Header from "./Header";
 import Footer from "./Footer";
-import { Panel, PanelGroup } from "react-resizable-panels";
+import { Panel } from "react-resizable-panels";
+import PanelGroup from "@components/PanelGroup";
 import { usePanelStore } from "@store/panels";
 import { CostumePanel } from "@components/CostumePanel";
 import ErrorBoundary from "@components/Error";
+
+import type { JSX } from "react";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -44,7 +49,7 @@ function Layout({
           className="gap-x-6 items-end"
         >
           {panelCostumes.map((costumeId) => (
-            <Panel key={costumeId} id={costumeId}>
+            <Panel key={costumeId} id={costumeId} minSize="10%">
               <CostumePanel costumeId={costumeId} />
             </Panel>
           ))}

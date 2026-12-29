@@ -285,7 +285,7 @@
   .table {
     @apply block overflow-auto max-h-96;
 
-    @screen xl {
+    @media (min-width: theme(--breakpoint-xl)) {
       @apply max-h-full;
     }
   }

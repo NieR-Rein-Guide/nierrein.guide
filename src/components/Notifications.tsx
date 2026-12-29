@@ -1,7 +1,9 @@
 import Notice from "@components/Notice";
-import { notification } from "@prisma/client";
+import { notification } from "@generated/prisma-dump/client";
 import Link from "next/link";
 import { BtnSecondary } from "./btn";
+
+import type { JSX } from "react";
 
 export default function Notifications({
   notifications,

@@ -1,11 +1,10 @@
 generator client {
-  provider = "prisma-client-js"
-  output   = "../../../node_modules/@prisma/client-nrg"
+  provider = "prisma-client"
+  output   = "../../../src/generated/prisma-nrg"
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("NIERREINGUIDE_DATABASE_URL")
 }
 
 model loadout_slots {

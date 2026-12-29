@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import Image from "next/legacy/image";
 import weaponsIcons from "@utils/weaponsIcons";
 import RARITY from "@utils/rarity";
@@ -6,7 +7,7 @@ import Lines from "@components/decorations/Lines";
 import Element from "@components/Element";
 import Skill from "@components/Skill";
 import Ability from "@components/Ability";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import SVG from "react-inlinesvg";
 import { CDN_URL } from "@config/constants";
 import statsIcons from "@utils/statsIcons";
@@ -21,14 +22,14 @@ import {
   weapon_stat,
   weapon_story,
   weapon_story_link,
-} from "@prisma/client";
+} from "@generated/prisma-dump/client";
 import slug from "slugg";
 import Checkbox from "./form/Checkbox";
 import { useInventoryStore } from "@store/inventory";
 import dynamic from "next/dynamic";
 import StatDisplay from "./StatDisplay";
 import { Event } from "../models/types";
-import { EventItem } from "pages/events";
+import { EventItem } from "@components/events/EventsListing";
 import CostumeThumbnail from "./CostumeThumbnail";
 import { useSettingsStore } from "@store/settings";
 const ModelWithNoSSR = dynamic(() => import("@components/Model"), {
@@ -65,11 +66,7 @@ export default function WeaponInfo({
   events,
 }: WeaponInfoProps): JSX.Element {
   const [isShowingModel, setIsShowingModel] = useState(false);
-  const [selectedWeapon, setSelectedWeapon] = useState(weapons[evolutionStage]);
-
-  useEffect(() => {
-    setSelectedWeapon(weapons[evolutionStage]);
-  }, [evolutionStage, weapons]);
+  const selectedWeapon = weapons[evolutionStage];
 
   return (
     <div className="weapon-info">
@@ -371,8 +368,8 @@ export function SingleWeapon({
         </Lines>
 
         {weapon.weapon_skill_link
-          .sort((a, b) => a.slot_number - b.slot_number)
           .filter((skill) => skill.skill_level === skillLevel)
+          .toSorted((a, b) => a.slot_number - b.slot_number)
           .map((skill) => (
             <Skill
               key={skill.weapon_skill.skill_id}
@@ -395,8 +392,8 @@ export function SingleWeapon({
         </Lines>
 
         {weapon.weapon_ability_link
-          .sort((a, b) => a.slot_number - b.slot_number)
           .filter((ability) => ability.ability_level === abilityLevel)
+          .toSorted((a, b) => a.slot_number - b.slot_number)
           .slice(0, 3)
           .map((ability) => (
             <Ability
@@ -412,9 +409,7 @@ export function SingleWeapon({
             />
           ))}
 
-        {weapon.weapon_ability_link
-          .filter((a) => a.slot_number === 4)
-          .sort((a, b) => a.slot_number - b.slot_number).length > 0 && (
+        {weapon.weapon_ability_link.some((a) => a.slot_number === 4) && (
           <Lines
             className="mb-2 mt-8"
             containerClass="justify-center"
@@ -425,7 +420,7 @@ export function SingleWeapon({
         )}
         {weapon.weapon_ability_link
           .filter((a) => a.slot_number === 4)
-          .sort((a, b) => a.slot_number - b.slot_number)
+          .toSorted((a, b) => a.slot_number - b.slot_number)
           .map((ability) => (
             <Ability
               key={ability.ability_id}

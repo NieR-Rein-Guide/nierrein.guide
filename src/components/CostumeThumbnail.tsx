@@ -6,9 +6,11 @@ import SVG from "react-inlinesvg";
 import Link from "next/link";
 import WeaponThumbnail from "./WeaponThumbnail";
 import getBaseRarity from "@utils/getBaseRarity";
-import { weapon } from "@prisma/client";
+import { weapon } from "@generated/prisma-dump/client";
 import Element from "@components/Element";
-import { ElementTypes } from "@models/types";
+import type { ElementTypes } from "@models/types";
+
+import type { JSX } from "react";
 
 type WeaponType = "SWORD" | "BIG_SWORD" | "SPEAR" | "FIST" | "STAFF" | "GUN";
 

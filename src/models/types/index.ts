@@ -1,4 +1,4 @@
-import { character, costume } from "@prisma/client";
+import type { character, costume } from "@generated/prisma-dump/client";
 
 export interface StrapiImageFormats {
   large?: StrapiImage;
@@ -261,7 +261,7 @@ export type Story = {
     slug: string;
     createdAt: Date;
     updatedAt: Date;
-    locale: Locale;
+    locale: string;
     cover: Cover;
     localizations: Localizations;
   };

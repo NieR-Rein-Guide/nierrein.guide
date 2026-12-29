@@ -1,12 +1,13 @@
-/* eslint-disable react-hooks/rules-of-hooks */
+"use client";
+
 import Meta from "@components/Meta";
 import Layout from "@components/Layout";
+import Link from "next/link";
 import CostumeDetails from "@components/CharacterInfo";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type JSX } from "react";
 import CharacterCostumes from "@components/characters/CharacterCostumes";
 import CostumeSelect from "@components/characters/CostumeSelect";
 import slug from "slugg";
-import { useRouter } from "next/router";
 import { CDN_URL } from "@config/constants";
 import SVG from "react-inlinesvg";
 import {
@@ -19,7 +20,7 @@ import {
   costume_skill_link,
   costume_stat,
   emblem,
-} from "@prisma/client";
+} from "@generated/prisma-dump/client";
 import { useSettingsStore } from "store/settings";
 import Slider from "rc-slider";
 import * as Tabs from "@radix-ui/react-tabs";
@@ -28,11 +29,10 @@ import TierlistTab from "@components/tierlist/TierListTab";
 import Lines from "@components/decorations/Lines";
 import DebrisThumbnail from "@components/DebrisThumbnail";
 import { Chip } from "@mui/material";
-import { CharacterStory } from "pages/database/stories/characters";
-import { ExCharacterStory } from "pages/database/stories/ex-characters";
-import { RodCharacterStory } from "pages/database/stories/rod-characters";
-import { CharacterHiddenStory } from "pages/database/stories/hidden-stories";
-import HR from "@components/decorations/HR";
+import { CharacterStory } from "@components/stories/CharacterStory";
+import { ExCharacterStory } from "@components/stories/ExCharacterStory";
+import { RodCharacterStory } from "@components/stories/RodCharacterStory";
+import { CharacterHiddenStory } from "@components/stories/CharacterHiddenStory";
 
 type Costume = costume & {
   costume_ability_link: (costume_ability_link & {
@@ -51,7 +51,6 @@ type Costume = costume & {
 interface CharactersPageProps {
   currentCharacter: character;
   selectedCostume: costume;
-  characters: character[];
   costumes: Costume[];
   abilities;
   skills;
@@ -67,10 +66,7 @@ export default function CostumePage({
   skills,
   stats,
   rankBonus,
-  characters,
 }: CharactersPageProps): JSX.Element {
-  const router = useRouter();
-
   const [currentCostume, setCurrentCostume] = useState<
     Costume | costume | null
   >(selectedCostume || costumes[0]);
@@ -86,17 +82,15 @@ export default function CostumePage({
     setCurrentCostume(costumes[0]);
   }, [costumes, currentCharacter]);
 
-  // Update current route
+  // Update current route without refetching the page or resetting local state.
   useEffect(() => {
     if (currentCharacter && currentCostume) {
-      router.push(
+      window.history.pushState(
+        null,
+        "",
         `/characters/${slug(currentCharacter.name)}/${slug(
           currentCostume.title
-        )}`,
-        undefined,
-        {
-          shallow: true,
-        }
+        )}`
       );
     }
   }, [currentCostume]);
@@ -112,10 +106,10 @@ export default function CostumePage({
       />
 
       <nav className="flex flex-col items-start md:items-center gap-y-4 md:flex-row justify-between">
-        <a href="/characters" className="btn">
+        <Link href="/characters" className="btn">
           <SVG src="/decorations/arrow-left.svg" className="h-6" />
           <span>Return to Characters</span>
-        </a>
+        </Link>
 
         <div className="flex flex-col-reverse sm:flex-row items-center gap-x-4 w-full md:w-auto">
           <div className="flex items-center sm:items-start sm:flex-col h-9">
@@ -150,7 +144,7 @@ export default function CostumePage({
             />
           </div>
           <CostumeSelect
-            costumes={costumes.sort(
+            costumes={costumes.toSorted(
               (a, b) => -b.character.name.localeCompare(a.character.name)
             )}
           />
@@ -173,7 +167,7 @@ export default function CostumePage({
               <CharacterCostumes
                 currentCharacter={currentCharacter}
                 costumes={costumes.filter(
-                  (costume) =>
+                  () =>
                     currentCostume.character_id ===
                     currentCharacter.character_id
                 )}
@@ -188,7 +182,7 @@ export default function CostumePage({
                 character={currentCharacter}
                 costume={currentCostume}
                 abilities={
-                  abilities?.[currentCostume.costume_id]?.sort(
+                  abilities?.[currentCostume.costume_id]?.toSorted(
                     (a, b) => a[0].ability_slot - b[0].ability_slot
                   ) || []
                 }

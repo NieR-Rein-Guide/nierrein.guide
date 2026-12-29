@@ -1,6 +1,5 @@
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
-import produce from "immer";
+import { produce } from "immer";
 
 export const usePanelStore = create(
   (set) => ({
