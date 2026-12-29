@@ -3,7 +3,7 @@
 import classNames from "classnames";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import dynamic from "next/dynamic";
 import { NAVIGATION } from "config/constants";
 import logoData from "../../lottie/logo.json";
@@ -152,7 +152,6 @@ export default function Header(): JSX.Element {
                         <Image
                           height={94}
                           width={94}
-                          placeholder="blur"
                           src={nav.icon}
                           alt={`${nav.label} icon`}
                         />
@@ -206,7 +205,6 @@ export default function Header(): JSX.Element {
                 )}
                 height={32}
                 width={32}
-                placeholder="blur"
                 src={item.icon}
                 alt={`${item.label} icon`}
               />
@@ -237,7 +235,6 @@ export default function Header(): JSX.Element {
               )}
               height={28}
               width={28}
-              placeholder="blur"
               src={item.icon}
               alt={`${item.label} icon`}
             />

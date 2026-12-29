@@ -130,7 +130,10 @@ function TierlistBuilder({ weapons }: TierlistBuilderProps): JSX.Element {
   const router = useRouter();
   const searchParams = useSearchParams();
   const editKey = searchParams.get("edit_key");
-  const { filteredWeapons } = useFilteredWeapons({ weapons });
+  const { filteredWeapons } = useFilteredWeapons({
+    weapons,
+    filteredCharacters: [],
+  });
 
   const showUnreleasedContent = useSettingsStore(
     (state) => state.showUnreleasedContent,

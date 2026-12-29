@@ -3,11 +3,11 @@ import RARITY from "@utils/rarity";
 import Star from "./decorations/Star";
 import SVG from "react-inlinesvg";
 import getBaseRarity from "@utils/getBaseRarity";
-import { costume, weapon } from "@generated/prisma-dump/client";
+import { character, costume, weapon } from "@generated/prisma-dump/client";
 import CostumeThumbnail from "./CostumeThumbnail";
 
 type Weapon = weapon & {
-  costume: costume;
+  costume?: (costume & { character: character }) | null;
 };
 
 export default function WeaponArtwork({ weapon }: { weapon: Weapon }) {

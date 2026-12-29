@@ -35,7 +35,7 @@ interface MemoirByVariationInterface {
 }
 
 interface DatabaseMemoirsProps {
-  memoirs: memoir[];
+  memoirs: (memoir_series & { memoir: memoir[] })[];
   memoirsByDungeons: MemoirByDungeonsInterface[];
   memoirsByVariations: MemoirByVariationInterface[];
 }
@@ -79,7 +79,9 @@ export default function MemoirsPage({
         <Tabs.Root
           className="mt-4"
           defaultValue={TABS[0].slug}
-          onChange={(index) => setTabIndex(index)}
+          onChange={(e) =>
+            setTabIndex(Number((e.target as unknown as HTMLInputElement).value))
+          }
         >
           <Tabs.List className="grid md:grid-cols-3 gap-8 mb-8">
             {TABS.map((tab) => (
@@ -227,7 +229,7 @@ export default function MemoirsPage({
             <div className="grid grid-cols-1 md:grid-cols-2 place-items-center text-center gap-8">
               {memoirs.map((memoir) => (
                 <div
-                  key={memoir.series_id}
+                  key={memoir.memoir_series_id}
                   className="bg-grey-dark border border-beige/50 p-4 w-full"
                 >
                   <h3 className="text-beige text-3xl">{memoir.name}</h3>
@@ -296,7 +298,7 @@ export default function MemoirsPage({
                             />
                           </div>
                           <a
-                            href={`/database/stories/memoirs?memoir_series_id=${mem.memoir_series_id}`}
+                            href={`/database/stories/memoirs?memoir_series_id=${mem.series_id}`}
                             className="hidden text-xs font-mono z-10 text-shadow text-beige md:inline-block md:w-28 text-center hover:underline"
                           >
                             {mem.name}

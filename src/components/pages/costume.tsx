@@ -4,7 +4,7 @@ import Meta from "@components/Meta";
 import Layout from "@components/Layout";
 import Link from "next/link";
 import CostumeDetails from "@components/CharacterInfo";
-import { useEffect, useState, type JSX } from "react";
+import { useEffect, useState, type ComponentProps, type JSX } from "react";
 import CharacterCostumes from "@components/characters/CharacterCostumes";
 import CostumeSelect from "@components/characters/CostumeSelect";
 import slug from "slugg";
@@ -19,6 +19,7 @@ import {
   costume_skill,
   costume_skill_link,
   costume_stat,
+  debris,
   emblem,
 } from "@generated/prisma-dump/client";
 import { useSettingsStore } from "store/settings";
@@ -67,9 +68,9 @@ export default function CostumePage({
   stats,
   rankBonus,
 }: CharactersPageProps): JSX.Element {
-  const [currentCostume, setCurrentCostume] = useState<
-    Costume | costume | null
-  >(selectedCostume || costumes[0]);
+  const [currentCostume, setCurrentCostume] = useState<Costume | null>(
+    (selectedCostume as Costume) || costumes[0],
+  );
   const [skillLevel, setSkillLevel] = useState(14);
   const [ascendLevel, setAscendLevel] = useState(4);
 
@@ -130,7 +131,7 @@ export default function CostumePage({
               className="mt-2 xl:mt-0 max-w-lg"
               min={0}
               max={14}
-              onChange={(value) => setSkillLevel(value)}
+              onChange={(value) => setSkillLevel(value as number)}
             />
           </div>
           <div className="hidden md:block mr-4 w-32">
@@ -140,7 +141,7 @@ export default function CostumePage({
               className="mt-2 xl:mt-0 max-w-lg"
               min={0}
               max={4}
-              onChange={(value) => setAscendLevel(value)}
+              onChange={(value) => setAscendLevel(value as number)}
             />
           </div>
           <CostumeSelect
@@ -180,7 +181,7 @@ export default function CostumePage({
               <CostumeDetails
                 key="details"
                 character={currentCharacter}
-                costume={currentCostume}
+                costume={currentCostume as ComponentProps<typeof CostumeDetails>["costume"]}
                 abilities={
                   abilities?.[currentCostume.costume_id]?.toSorted(
                     (a, b) => a[0].ability_slot - b[0].ability_slot

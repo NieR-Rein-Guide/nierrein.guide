@@ -5,13 +5,21 @@ import { useSettingsStore } from "@store/settings";
 import slug from "slugg";
 import { useMedia } from "react-use";
 import WeaponArtwork from "./WeaponArtwork";
-import { weapon } from "@generated/prisma-dump/client";
+import { character, costume, weapon } from "@generated/prisma-dump/client";
 import Element from "./Element";
 import { formatDistance } from "date-fns";
 import { useCurrentDate } from "@components/CurrentDateProvider";
 import SVG from "react-inlinesvg";
 
-export default function NewWeapons({ weapons }: { weapons: weapon[] }) {
+type WeaponWithCostume = weapon & {
+  costume?: (costume & { character: character }) | null;
+};
+
+export default function NewWeapons({
+  weapons,
+}: {
+  weapons: WeaponWithCostume[];
+}) {
   const currentDate = useCurrentDate();
   const showUnreleasedContent = useSettingsStore(
     (state) => state.showUnreleasedContent,

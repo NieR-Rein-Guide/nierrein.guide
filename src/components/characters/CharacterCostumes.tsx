@@ -15,7 +15,7 @@ export default function CharacterCostumes({
 }: {
   currentCharacter: character;
   currentCostume: costume;
-  setCostume: Dispatch<SetStateAction<costume>>;
+  setCostume: Dispatch<SetStateAction<costume | null>>;
   costumes: costume[];
 }): JSX.Element {
   const addCostumePanel = usePanelStore((state) => state.addCostume);

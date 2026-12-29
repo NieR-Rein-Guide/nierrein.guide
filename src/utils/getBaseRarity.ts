@@ -28,5 +28,5 @@ export default function getBaseRarity({
   }
 
 
-  return rarity;
+  return rarity as Rarity;
 }

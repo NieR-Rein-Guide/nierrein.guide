@@ -1,5 +1,4 @@
 import prisma from "@libs/prisma";
-import { cacheLife } from "next/cache";
 import { cachedPrismaRead } from "@libs/cached-prisma";
 import tierlistSubjugation from "../data/tierlist_subjugation.json";
 import { FEATURED_TIERLISTS } from "@config/constants";
@@ -18,6 +17,8 @@ async function findTierlist(where) {
       slug: true,
       attribute: true,
       votes: true,
+      edit_key: true,
+      is_unlisted: true,
       tiers: {
         include: {
           tiers_items: true,
@@ -74,15 +75,14 @@ async function findTierlist(where) {
 }
 
 async function getTierlistCached(where) {
-  "use cache";
-  cacheLife("default");
-
-  return findTierlist(where);
+  // Cache removed — Next.js 16 "use cache" serialization caused
+  // RangeError: Maximum call stack size exceeded with Prisma 7 objects.
+  const result = await findTierlist(where);
+  return JSON.parse(JSON.stringify(result));
 }
 
 export async function getTierlist(where) {
-  const result = await getTierlistCached(where);
-  return structuredClone(result);
+  return getTierlistCached(where);
 }
 
 // The builder/edit endpoint must always read current nrg data and edit keys.

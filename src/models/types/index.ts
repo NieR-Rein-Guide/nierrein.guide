@@ -20,8 +20,8 @@ export type StrapiImage = {
   height: number;
   formats: FluffyFormats;
   hash: string;
-  ext: EXT;
-  mime: MIME;
+  ext: string;
+  mime: string;
   size: number;
   url: string;
   previewUrl: null;
@@ -78,7 +78,7 @@ export interface EventAttributes {
   start_date: Date;
   end_date: Date;
   slug: string;
-  Type: null;
+  type: string;
   gems: null;
   locale: string;
   image: Image;
@@ -173,8 +173,8 @@ export interface PurpleAttributes {
   height: number;
   formats: PurpleFormats;
   hash: string;
-  ext: EXT;
-  mime: MIME;
+  ext: string;
+  mime: string;
   size: number;
   url: string;
   previewUrl: null;
@@ -184,37 +184,11 @@ export interface PurpleAttributes {
   updatedAt: Date;
 }
 
-export enum EXT {
-  Jpg = ".jpg",
-  PNG = ".png",
-}
-
 export interface PurpleFormats {
   large: Large;
   small: Large;
   medium: Large;
   thumbnail: Large;
-}
-
-export interface Large {
-  ext: EXT;
-  url: string;
-  hash: string;
-  mime: MIME;
-  name: string;
-  path: null;
-  size: number;
-  width: number;
-  height: number;
-}
-
-export enum MIME {
-  ImageJPEG = "image/jpeg",
-  ImagePNG = "image/png",
-}
-
-export interface Localizations {
-  data: any[];
 }
 
 export interface Thumbnail {
@@ -234,8 +208,8 @@ export interface FluffyAttributes {
   height: number;
   formats: FluffyFormats;
   hash: string;
-  ext: EXT;
-  mime: MIME;
+  ext: string;
+  mime: string;
   size: number;
   url: string;
   previewUrl: null;

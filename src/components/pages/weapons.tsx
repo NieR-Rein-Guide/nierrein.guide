@@ -5,13 +5,14 @@ import React, { useEffect, useMemo, useState, type JSX } from "react";
 import MaterialTable from "@components/MaterialTable";
 import Element from "@components/Element";
 import WeaponThumbnail from "@components/WeaponThumbnail";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import weaponsIcons from "@utils/weaponsIcons";
 import SVG from "react-inlinesvg";
 import Star from "@components/decorations/Star";
 import RARITY from "@utils/rarity";
 import {
   character,
+  costume,
   weapon,
   weapon_ability,
   weapon_ability_link,
@@ -58,6 +59,7 @@ export type IWeapon = weapon & {
     weapon_skill: weapon_skill;
   })[];
   weapon_stat: weapon_stat[];
+  costume?: (costume & { character: character }) | null;
 };
 
 interface CharactersPageProps {
@@ -123,11 +125,11 @@ export function filterWeapons(
     showUnreleasedContent,
     now,
     skills = [],
-    isRefinable,
-    isEX,
-    isRD,
-    isSubjugation,
-    filteredCharacters,
+    isRefinable = false,
+    isEX = false,
+    isRD = false,
+    isSubjugation = false,
+    filteredCharacters = [],
   },
 ) {
   let filteredWeapons: IWeapon[] = weapons;
@@ -333,6 +335,7 @@ export default function WeaponsPage({
             weapons={filteredWeapons}
             abilitiesLookup={abilitiesLookup}
             valuedWeaponType={valuedWeaponType}
+            showUnreleasedContent={showUnreleasedContent}
           />
         )}
 
@@ -342,6 +345,7 @@ export default function WeaponsPage({
             weapons={filteredWeapons}
             isSmall={displayType === "compact"}
             isLibrary={order === "library"}
+            showUnreleasedContent={showUnreleasedContent}
           />
         )}
       </div>
@@ -357,15 +361,7 @@ export function WeaponsTable({
   showUnreleasedContent,
   valuedWeaponType = "none",
 }: {
-  weapons: (weapon & {
-    weapon_ability_link: (weapon_ability_link & {
-      weapon_ability: weapon_ability;
-    })[];
-    weapon_skill_link: (weapon_skill_link & {
-      weapon_skill: weapon_skill;
-    })[];
-    weapon_stat: weapon_stat[];
-  })[];
+  weapons: IWeapon[];
   abilitiesLookup;
   onRowClick?;
   title?: string;
@@ -921,15 +917,7 @@ export function WeaponsGrid({
   isLibrary,
   isSmall = false,
 }: {
-  weapons: (weapon & {
-    weapon_ability_link: (weapon_ability_link & {
-      weapon_ability: weapon_ability;
-    })[];
-    weapon_skill_link: (weapon_skill_link & {
-      weapon_skill: weapon_skill;
-    })[];
-    weapon_stat: weapon_stat[];
-  })[];
+  weapons: IWeapon[];
   showUnreleasedContent: boolean;
   isLibrary?: boolean;
   isSmall?: boolean;

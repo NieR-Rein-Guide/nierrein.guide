@@ -1,4 +1,4 @@
-import Image from "next/legacy/image";
+import Image from "next/image";
 import SVG from "react-inlinesvg";
 import getModelPath from "@utils/getModelPath";
 import Star from "@components/decorations/Star";
@@ -7,10 +7,11 @@ import RARITY from "@utils/rarity";
 import dynamic from "next/dynamic";
 import { useState, type JSX } from "react";
 import { CDN_URL } from "@config/constants";
-import { character, costume, weapon } from "@generated/prisma-dump/client";
+import { character, costume, emblem, weapon } from "@generated/prisma-dump/client";
 import WeaponThumbnail from "./WeaponThumbnail";
 import getBaseRarity from "@utils/getBaseRarity";
 import getEmblemPath from "@utils/getEmblemPath";
+import classNames from "classnames";
 const ModelWithNoSSR = dynamic(() => import("@components/Model"), {
   ssr: false,
 });
@@ -18,6 +19,7 @@ const ModelWithNoSSR = dynamic(() => import("@components/Model"), {
 type Costume = costume & {
   character: character;
   weapon: weapon;
+  emblem?: emblem | null;
 };
 
 interface CostumeArtworkProps {
@@ -30,6 +32,7 @@ export default function CostumeArtwork({
   ascendLevel = 4,
 }: CostumeArtworkProps): JSX.Element {
   const [isShowingModel] = useState(false);
+  const [isImageLoaded, setIsImageLoaded] = useState(false);
 
   return (
     <div className="relative overflow-hidden max-w-xl mx-auto order-1 xl:order-2 w-full h-[700px] select-none">
@@ -41,11 +44,14 @@ export default function CostumeArtwork({
             />
           )) || (
             <Image
-              layout="fill"
-              objectFit="cover"
-              placeholder="blur"
+              fill
+              style={{ objectFit: "cover" }}
               loading="lazy"
-              blurDataURL="/decorations/corners_rarity_4.png"
+              onLoad={() => setIsImageLoaded(true)}
+              className={classNames(
+                "transition-opacity duration-500 ease-out",
+                isImageLoaded ? "opacity-100" : "opacity-0",
+              )}
               src={`${CDN_URL}${costume.image_path_base}full.png`}
               alt={`${costume.title} (${costume.title}) illustration`}
             />

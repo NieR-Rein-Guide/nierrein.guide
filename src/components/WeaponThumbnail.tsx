@@ -1,14 +1,14 @@
-import type { JSX } from "react";
+import { useState, type JSX } from "react";
 import RARITY from "@utils/rarity";
 import classNames from "classnames";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import Element from "@components/Element";
 import type { ElementTypes, WeaponType } from "@models/types";
 import weaponsIcons from "@utils/weaponsIcons";
 import SVG from "react-inlinesvg";
 import { CDN_URL } from "@config/constants";
 import Link from "next/link";
-import { costume } from "@generated/prisma-dump/client";
+import { costume, character } from "@generated/prisma-dump/client";
 import CostumeThumbnail from "./CostumeThumbnail";
 
 interface WeaponThumbnailProps {
@@ -25,7 +25,7 @@ interface WeaponThumbnailProps {
   children?: JSX.Element;
   href?: string;
   sizeClasses?: string;
-  costume?: costume;
+  costume?: costume & { character: character };
 }
 
 export default function WeaponThumbnail({
@@ -44,6 +44,7 @@ export default function WeaponThumbnail({
   sizeClasses = "h-20 w-20",
   costume,
 }: WeaponThumbnailProps): JSX.Element {
+  const [isImageLoaded, setIsImageLoaded] = useState(false);
   let weaponRarity = typeof rarity === "number" ? rarity : RARITY[rarity];
   if (rarity === "LEGEND") {
     weaponRarity = 4;
@@ -63,7 +64,6 @@ export default function WeaponThumbnail({
         <div className="mt-1 ml-1">
           <Image
             className="z-10"
-            layout="fixed"
             width={148}
             height={328}
             src={`/decorations/corners_rarity_${weaponRarity}_large.png`}
@@ -108,15 +108,21 @@ export default function WeaponThumbnail({
           }}
         >
           <Image
-            layout="fill"
-            objectFit="contain"
-            className={classNames("z-0", imgClasses)}
+            fill
+            style={{ objectFit: "contain" }}
+            className={classNames(
+              "z-0 transition-opacity duration-500 ease-out",
+              isImageLoaded ? "opacity-100" : "opacity-0",
+              imgClasses,
+            )}
             src={
               image_path
                 ? `${CDN_URL}${image_path}full.png`
                 : "/decorations/weapon_empty_standard.png"
             }
             alt={alt}
+            loading="lazy"
+            onLoad={() => setIsImageLoaded(true)}
           />
         </div>
       </div>
@@ -143,7 +149,7 @@ export default function WeaponThumbnail({
       {image_path && (
         <Image
           className="z-10"
-          layout="fill"
+          fill
           src={`/decorations/corners_rarity_${weaponRarity}.png`}
           alt={alt}
         />
@@ -186,8 +192,8 @@ export default function WeaponThumbnail({
       )}
 
       <Image
-        layout="fill"
-        objectFit="contain"
+        fill
+        style={{ objectFit: "contain" }}
         className={classNames("z-0 absolute top-0", imgClasses)}
         src={
           image_path

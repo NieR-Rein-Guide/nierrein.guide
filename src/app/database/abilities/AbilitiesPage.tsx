@@ -164,12 +164,11 @@ export default function AbilitiesPage({
                               fragments.push("iv");
                               const weaponSlug = fragments.join("-");
 
-                              // @ts-expect-error location
-                              window.location = `/weapons/${weaponSlug}`;
+                              window.location.href = `/weapons/${weaponSlug}`;
                               return;
                             }
 
-                            window.location = `/weapons/${weapon.weapon.slug}`;
+                            window.location.href = `/weapons/${weapon.weapon.slug}`;
                           }}
                           options={options}
                           autoHighlight

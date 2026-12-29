@@ -12,12 +12,13 @@ import {
   costume_skill_link,
   costume_stat,
   emblem,
+  weapon,
 } from "@generated/prisma-dump/client";
 import { costumes_link } from "@generated/prisma-nrg/client";
 import { CDN_URL, SKILLS_TYPES } from "@config/constants";
 import CostumeThumbnail from "@components/CostumeThumbnail";
 import RARITY from "@utils/rarity";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import SVG from "react-inlinesvg";
 import MaterialTable from "@components/MaterialTable";
 import weaponsIcons from "@utils/weaponsIcons";
@@ -66,6 +67,7 @@ export type ICostume = costume & {
   character: character;
   emblem: emblem;
   link: costumes_link;
+  weapon?: weapon | null;
 };
 
 interface CharactersPageProps {
@@ -432,7 +434,10 @@ export function CostumesTable({
                     )}
                     <span>{costume.character.name}</span>
                     {costume?.link?.is_limited && (
-                      <LimitedCostume isSmall events={costume.link.events} />
+                      <LimitedCostume
+                        isSmall
+                        events={(costume.link.events ?? []) as number[]}
+                      />
                     )}
                   </span>
                   <span className="text-sm inline-block pr-12 line-clamp-2">
@@ -457,6 +462,8 @@ export function CostumesTable({
                       rarity={getBaseRarity(costume?.weapon)}
                       alt={costume?.weapon.name}
                       image_path={costume?.weapon.image_path}
+                      type={costume?.weapon.weapon_type}
+                      element={costume?.weapon.attribute}
                       sizeClasses="w-10 h-10"
                     />
                   </div>
@@ -677,38 +684,39 @@ export function CostumesTable({
           title: "CS Gauge",
           type: "numeric",
           filterComponent: ({ columnDef, onFilterChanged }) => {
+            const colDef = columnDef as any;
             const [selectedFilter, setSelectedFilter] = useState(
-              columnDef.tableData.filterValue || [],
+              colDef.tableData.filterValue || [],
             );
 
             useEffect(() => {
-              setSelectedFilter(columnDef.tableData.filterValue || []);
-            }, [columnDef.tableData.filterValue]);
+              setSelectedFilter(colDef.tableData.filterValue || []);
+            }, [colDef.tableData.filterValue]);
 
             return (
               <FormControl style={{ width: "100%" }}>
                 <InputLabel
-                  htmlFor={"select-multiple-checkbox" + columnDef.tableData.id}
+                  htmlFor={"select-multiple-checkbox" + colDef.tableData.id}
                   style={{ marginTop: -16 }}
                 ></InputLabel>
                 <Select
                   multiple
                   value={selectedFilter}
                   onClose={() => {
-                    if (columnDef.filterOnItemSelect !== true) {
-                      onFilterChanged(columnDef.tableData.id, selectedFilter);
+                    if (colDef.filterOnItemSelect !== true) {
+                      onFilterChanged(colDef.tableData.id, selectedFilter);
                     }
                   }}
                   onChange={(event) => {
                     setSelectedFilter(event.target.value);
-                    if (columnDef.filterOnItemSelect === true) {
+                    if (colDef.filterOnItemSelect === true) {
                       onFilterChanged(
-                        columnDef.tableData.id,
+                        colDef.tableData.id,
                         event.target.value,
                       );
                     }
                   }}
-                  labelId={"select-multiple-checkbox" + columnDef.tableData.id}
+                  labelId={"select-multiple-checkbox" + colDef.tableData.id}
                   renderValue={(selectedArr) =>
                     selectedArr
                       .map((selected) => gaugeLookup[selected])
@@ -797,17 +805,7 @@ export function CostumesGrid({
   isLibrary = false,
   isSmall = false,
 }: {
-  costumes: (costume & {
-    costume_ability_link: (costume_ability_link & {
-      costume_ability: costume_ability;
-    })[];
-    costume_skill_link: (costume_skill_link & {
-      costume_skill: costume_skill;
-    })[];
-    costume_stat: costume_stat[];
-    character: character;
-    emblem: emblem;
-  })[];
+  costumes: ICostume[];
   showUnreleasedContent?: boolean;
   isLibrary?: boolean;
   charactersLookup;

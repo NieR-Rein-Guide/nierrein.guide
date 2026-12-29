@@ -40,4 +40,20 @@ async function getEventById(id: number): Promise<Event> {
   return event;
 }
 
-export { getAllEvents, getEventById, getEventBySlug };
+async function getEventsByIds(ids: number[]): Promise<Event[]> {
+  if (ids.length === 0) return [];
+
+  const filters = ids
+    .map((id, i) => `filters[id][$in][${i}]=${id}`)
+    .join("&");
+
+  const data = await cachedAxiosGetData(
+    `${env.NEXT_PUBLIC_STRAPI_REST_API_ENDPOINT}/events?${filters}&populate=*`,
+  );
+
+  const events: Event[] = data.data;
+
+  return events;
+}
+
+export { getAllEvents, getEventById, getEventBySlug, getEventsByIds };

@@ -34,7 +34,7 @@ type Costume = costume & {
 };
 
 type Weapon = weapon & {
-  costume: costume;
+  costume?: (costume & { character: character }) | null;
 };
 
 interface HomeProps {

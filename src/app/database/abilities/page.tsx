@@ -1,16 +1,9 @@
 import AbilitiesPage from "./AbilitiesPage";
-import type {
-  costume_ability,
-  weapon_ability,
-} from "@generated/prisma-dump/client";
 import { cachedPrismaRead } from "@libs/cached-prisma";
 
 export default async function Page() {
-  const weaponAbilities = await cachedPrismaRead(
-    "dump",
-    "weapon_ability",
-    "findMany",
-    {
+  const [weaponAbilities, costumeAbilities] = await Promise.all([
+    cachedPrismaRead("dump", "weapon_ability", "findMany", {
       where: {
         ability_level: 15,
       },
@@ -18,19 +11,8 @@ export default async function Page() {
       orderBy: {
         name: "asc",
       },
-    },
-  );
-
-  for (const ability of weaponAbilities) {
-    const links = await getWeaponsLinks(ability);
-    ability["links"] = links;
-  }
-
-  const costumeAbilities = await cachedPrismaRead(
-    "dump",
-    "costume_ability",
-    "findMany",
-    {
+    }),
+    cachedPrismaRead("dump", "costume_ability", "findMany", {
       where: {
         ability_level: 4,
       },
@@ -38,32 +20,13 @@ export default async function Page() {
       orderBy: {
         name: "asc",
       },
-    },
-  );
-
-  for (const ability of costumeAbilities) {
-    const links = await getCostumesLinks(ability);
-    ability["links"] = links;
-  }
-
-  const props = JSON.parse(
-    JSON.stringify({
-      weaponAbilities,
-      costumeAbilities,
     }),
-  );
+  ]);
 
-  return <AbilitiesPage {...props} />;
-}
-
-async function getWeaponsLinks(ability: weapon_ability) {
-  const tempAbilityLinks = await cachedPrismaRead(
-    "dump",
-    "weapon_ability",
-    "findMany",
-    {
+  // Batch-fetch all links in 2 queries instead of N+1 per ability.
+  const [allWeaponAbilityRows, allCostumeAbilityRows] = await Promise.all([
+    cachedPrismaRead("dump", "weapon_ability", "findMany", {
       where: {
-        description: ability.description,
         ability_level: 15,
       },
       include: {
@@ -73,25 +36,8 @@ async function getWeaponsLinks(ability: weapon_ability) {
           },
         },
       },
-    },
-  );
-
-  const abilityLinks = tempAbilityLinks
-    .map((links) => links.weapon_ability_link)
-    .flat();
-
-  return abilityLinks;
-}
-
-async function getCostumesLinks(ability: costume_ability) {
-  const tempAbilityLinks = await cachedPrismaRead(
-    "dump",
-    "costume_ability",
-    "findMany",
-    {
-      where: {
-        description: ability.description,
-      },
+    }),
+    cachedPrismaRead("dump", "costume_ability", "findMany", {
       include: {
         costume_ability_link: {
           include: {
@@ -103,12 +49,41 @@ async function getCostumesLinks(ability: costume_ability) {
           },
         },
       },
-    },
+    }),
+  ]);
+
+  // Group weapon links by ability description
+  const weaponLinksByDescription = new Map<string, any[]>();
+  for (const row of allWeaponAbilityRows as any[]) {
+    const links = row.weapon_ability_link ?? [];
+    const list = weaponLinksByDescription.get(row.description) ?? [];
+    list.push(...links);
+    weaponLinksByDescription.set(row.description, list);
+  }
+
+  // Group costume links by ability description
+  const costumeLinksByDescription = new Map<string, any[]>();
+  for (const row of allCostumeAbilityRows as any[]) {
+    const links = row.costume_ability_link ?? [];
+    const list = costumeLinksByDescription.get(row.description) ?? [];
+    list.push(...links);
+    costumeLinksByDescription.set(row.description, list);
+  }
+
+  for (const ability of weaponAbilities as any[]) {
+    ability["links"] = weaponLinksByDescription.get(ability.description) ?? [];
+  }
+
+  for (const ability of costumeAbilities as any[]) {
+    ability["links"] = costumeLinksByDescription.get(ability.description) ?? [];
+  }
+
+  const props = JSON.parse(
+    JSON.stringify({
+      weaponAbilities,
+      costumeAbilities,
+    }),
   );
 
-  const abilityLinks = tempAbilityLinks
-    .map((links) => links.costume_ability_link)
-    .flat();
-
-  return abilityLinks;
+  return <AbilitiesPage {...props} />;
 }

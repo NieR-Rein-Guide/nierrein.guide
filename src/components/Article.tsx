@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import SVG from 'react-inlinesvg'
 import { AiOutlineUser } from 'react-icons/ai'
-import type { StrapiImageFormats } from '@models/types'
+import type { StrapiImageFormats, FluffyFormats } from '@models/types'
 import { format } from 'date-fns'
 import GuideImage from './decorations/GuideImage'
 import { ShadowRoot } from '@components/ShadowRoot'
@@ -12,9 +12,9 @@ interface ArticleProps {
   title: string
   excerpt: string
   author: string
-  date: string
+  date: string | Date
   slug: string
-  image: StrapiImageFormats
+  image: StrapiImageFormats | FluffyFormats
 }
 
 export default function Article({

@@ -1,10 +1,11 @@
 import EventsPage from "./EventsPage";
 import { getAllEvents } from "@models/event";
 import { eventsTypes } from "@utils/eventsTypes";
+import type { Event } from "@models/types";
 
 export default async function Page() {
   const events = await getAllEvents({});
-  const groups = {};
+  const groups: Record<string, { events: Event[]; label: string }> = {};
 
   for (const [type, value] of Object.entries(eventsTypes)) {
     groups[type] = {

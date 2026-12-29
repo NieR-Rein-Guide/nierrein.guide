@@ -1,5 +1,4 @@
-import prisma from "@libs/prisma";
-import alterCostumeToAddWeapon from "@utils/alterCostumeToAddWeapon";
+import { batchAlterCostumesToAddWeapons } from "@utils/alterCostumeToAddWeapon";
 import { cachedPrismaRead } from "@libs/cached-prisma";
 
 export async function getAllCostumes({
@@ -58,16 +57,7 @@ export async function getAllCostumes({
     },
   });
 
-  for (const costume of costumes) {
-    const link = await prisma.nrg.costumes_link.findUnique({
-      where: {
-        costume_id: costume.costume_id,
-      },
-    });
-
-    costume.link = link;
-    await alterCostumeToAddWeapon(costume, link);
-  }
+  await batchAlterCostumesToAddWeapons(costumes);
 
   const abilitiesLookupData = await cachedPrismaRead(
     "dump",

@@ -1,4 +1,4 @@
-import Image from "next/legacy/image";
+import Image from "next/image";
 import type { ElementTypes } from "@models/types";
 import type { JSX } from "react";
 // import { ElementTypes } from "@models/types";

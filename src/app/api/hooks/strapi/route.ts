@@ -55,7 +55,7 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!event.model === "event") {
+    if (event.model !== "event") {
       console.warn("STRAPI: unsupported event type", event);
       return Response.json(
         { error: "Unsupported event type" },

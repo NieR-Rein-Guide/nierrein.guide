@@ -9,12 +9,15 @@ import TierlistTab from "@components/tierlist/TierListTab";
 import { EventsListing } from "@components/events/EventsListing";
 import { useCurrentTimestamp } from "@components/CurrentDateProvider";
 
-interface GuidesProps {
+interface EventsPageProps {
   events: Event[];
-  groups: any;
+  groups: Record<string, { events: Event[]; label: string }>;
 }
 
-export default function Events({ events, groups }: GuidesProps): JSX.Element {
+export default function Events({
+  events,
+  groups,
+}: EventsPageProps): JSX.Element {
   const currentTimestamp = useCurrentTimestamp();
   const GROUPS = Object.entries(groups);
 

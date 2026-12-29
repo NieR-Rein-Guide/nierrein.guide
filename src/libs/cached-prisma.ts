@@ -1,5 +1,4 @@
 import "server-only";
-import { cacheLife } from "next/cache";
 import prisma from "./prisma";
 
 type Database = keyof typeof prisma;
@@ -35,25 +34,11 @@ function normalizeCacheValue(value: unknown): unknown {
   );
 }
 
-async function readPrismaCached(
-  database: Database,
-  model: string,
-  operation: ReadOperation,
-  args?: unknown,
-): Promise<unknown> {
-  "use cache";
-  cacheLife("default");
-
-  const client = prisma[database] as any;
-  const result = await client[model][operation](args);
-  return normalizeCacheValue(result);
-}
-
 /**
- * Cache one Prisma read using its database, model, operation, and arguments as
- * the cache key. Mutations and explicitly uncached reads must keep using the
- * raw client from @libs/prisma. The clone keeps caller-side mutations from
- * changing shared cached objects.
+ * Read from Prisma without Next.js cache. The "use cache" directive was
+ * removed because Next.js 16 cache serialization cannot handle Prisma 7
+ * result objects (caused RangeError: Maximum call stack size exceeded).
+ * TODO: re-introduce caching once queries are optimized (batched, selected).
  */
 export async function cachedPrismaRead<T = any>(
   database: Database,
@@ -61,6 +46,7 @@ export async function cachedPrismaRead<T = any>(
   operation: ReadOperation,
   args?: unknown,
 ): Promise<T> {
-  const result = await readPrismaCached(database, model, operation, args);
-  return structuredClone(result) as T;
+  const client = prisma[database] as any;
+  const result = await client[model][operation](args);
+  return normalizeCacheValue(result) as T;
 }

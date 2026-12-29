@@ -1,12 +1,11 @@
 "use client";
 
-import Image from "next/legacy/image";
+import Image from "next/image";
 import { formatDistance, differenceInDays } from "date-fns";
 import { useCurrentDate } from "@components/CurrentDateProvider";
 import type {
   tiers,
   tiers_items,
-  tierlists,
 } from "@generated/prisma-nrg/client";
 import type { character, costume } from "@generated/prisma-dump/client";
 import CostumeThumbnail from "@components/CostumeThumbnail";
@@ -44,7 +43,6 @@ import {
 } from "recharts";
 import { statsColors } from "@utils/statsColors";
 import classNames from "classnames";
-import Lines from "@components/decorations/Lines";
 import { AiOutlinePushpin } from "react-icons/ai";
 import { usePanelStore } from "@store/panels";
 import { useSettingsStore } from "@store/settings";
@@ -56,14 +54,23 @@ const DEFAULT_COSTUME_STAT_PROPERTIES = ["atk", "vit", "agi", "hp"];
 const DEFAULT_WEAPON_STAT_PROPERTIES = ["atk", "vit", "hp"];
 
 export interface TierListProps {
-  tierlist: tierlists & {
+  tierlist: {
+    tierlist_id: number;
+    title: string;
+    description: string;
+    type: string;
+    updated_at: Date;
+    created_at: Date;
+    slug: string;
+    attribute: string;
+    votes: number;
+    edit_key?: string;
+    is_unlisted?: boolean;
     tiers: (tiers & {
       tiers_items: tiers_items[];
     })[];
   };
-  items: (costume & {
-    character: character;
-  })[];
+  items: any[];
   characters: character[];
 }
 
@@ -326,7 +333,9 @@ export function TierlistContent({
             <FormControlLabel
               value={showOnlyInventory}
               checked={showOnlyInventory}
-              onChange={(e) => setShowOnlyInventory(e.target.checked)}
+              onChange={(e) =>
+                setShowOnlyInventory((e.target as HTMLInputElement).checked)
+              }
               control={<MuiCheckbox />}
               label="Inventory"
               labelPlacement="bottom"
@@ -388,6 +397,8 @@ export function TierlistContent({
                       (item) => item.costume_id === tierItem.item_id,
                     );
 
+                    if (!costume) return null;
+
                     const isSpoiler =
                       !showUnreleasedContent &&
                       currentDate < new Date(costume.release_time);
@@ -422,7 +433,7 @@ export function TierlistContent({
                           isSpoiler ? "hidden" : "",
                           isDimmed && hidingMode === "hide" ? "hidden" : "",
                         )}
-                        key={costume.costume_id}
+                        key={tierItem.id}
                       >
                         <div
                           id={`${tierItem.id}-${costume.costume_id}`}
@@ -622,10 +633,12 @@ export function TierlistContent({
                       (item) => item.weapon_id === tierItem.item_id,
                     );
 
+                    if (!weapon) return null;
+
                     return (
                       <div
                         className={showNotesInline ? "flex w-full" : ""}
-                        key={weapon.weapon_id}
+                        key={tierItem.id}
                       >
                         <div
                           className={classNames(
@@ -757,47 +770,7 @@ export function TierlistContent({
           </div>
         ))}
       </div>
-
-      <div className="p-4">
-        <Lines
-          className="mb-8"
-          containerClass="justify-center"
-          svgClass="w-96 xl:w-42"
-        >
-          <h2 className="text-2xl">Comments</h2>
-        </Lines>
-
-        <CusdisComments
-          pageId={tierlist.tierlist_id}
-          pageTitle={tierlist.title}
-        />
-      </div>
     </>
-  );
-}
-
-function CusdisComments({ pageId, pageTitle }) {
-  const threadEl = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (threadEl.current) {
-      const iframe = window.CUSDIS?.renderTo(threadEl.current);
-
-      if (iframe) {
-        threadEl.current.append(iframe);
-      }
-    }
-  }, [threadEl]);
-
-  return (
-    <div
-      ref={threadEl}
-      data-host="https://cusdis.com"
-      data-app-id="0a1806c7-9423-4b59-b034-071c617018ce"
-      data-page-id={pageId}
-      data-page-url="{{ PAGE_URL }}"
-      data-page-title={pageTitle}
-    />
   );
 }
 

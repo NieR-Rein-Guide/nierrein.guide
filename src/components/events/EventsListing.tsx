@@ -63,7 +63,7 @@ export function EventItem({
   id,
   attributes,
   cardClasses,
-}: Event & { cardClasses?: string[] }) {
+}: Event & { cardClasses?: string | string[] }) {
   const currentDate = useCurrentDate();
   const currentTimestamp = useCurrentTimestamp();
   const endDate = new Date(attributes.end_date);

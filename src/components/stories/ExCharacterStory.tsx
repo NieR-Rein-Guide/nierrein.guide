@@ -4,14 +4,18 @@ import type { JSX } from "react";
 import type { character } from "@generated/prisma-dump/client";
 import { CDN_URL } from "@config/constants";
 
+type StoryEntry = { story: string; image_path: string };
+
 export function ExCharacterStory({
   character,
 }: {
   character: character;
 }): JSX.Element {
+  const stories = (character.ex_stories ?? []) as StoryEntry[];
+
   return (
     <div>
-      {character.ex_stories.map(({ story, image_path }, index) => (
+      {stories.map(({ story, image_path }, index) => (
         <div key={index} className="my-4">
           <img
             className="mb-4"

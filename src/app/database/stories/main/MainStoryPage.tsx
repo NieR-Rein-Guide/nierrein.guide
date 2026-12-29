@@ -187,7 +187,7 @@ export default function MainStoryPage({
                                 </h2>
                               </div>
 
-                              {chapter.stories?.map(
+                              {((chapter.stories ?? []) as { story: string; image_path: string }[]).map(
                                 ({ story, image_path }, index) => (
                                   <div key={index} className="my-4">
                                     <img

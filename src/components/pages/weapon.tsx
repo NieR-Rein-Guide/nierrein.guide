@@ -84,7 +84,7 @@ export default function WeaponPage({
               className="mt-2 xl:mt-0 max-w-lg"
               min={1}
               max={15}
-              onChange={(value) => setSkillLevel(value)}
+              onChange={(value) => setSkillLevel(value as number)}
             />
           </div>
 

@@ -72,7 +72,8 @@ export default function EventsStoriesPage({ events }: Props): JSX.Element {
               .filter((event) => event.id === eventIndex)
               .map((event) => (
                 <div key={event.id}>
-                  {event.stories.map(({ story, image_path }, index) => (
+                  {((event.stories ?? []) as { story: string; image_path: string }[]).map(
+                    ({ story, image_path }, index) => (
                     <div key={index} className="my-4">
                       <img
                         className="mb-4"

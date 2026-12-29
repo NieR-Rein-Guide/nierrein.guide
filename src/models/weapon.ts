@@ -1,4 +1,4 @@
-import alterWeaponToAddCostume from "@utils/alterWeaponToAddCostume";
+import { batchAlterWeaponsToAddCostumes } from "@utils/alterWeaponToAddCostume";
 import { cachedPrismaRead } from "@libs/cached-prisma";
 
 export async function getAllWeapons() {
@@ -104,9 +104,7 @@ export async function getAllWeapons() {
     (a, b) => new Date(b.release_time) - new Date(a.release_time),
   );
 
-  for (const weapon of allWeapons) {
-    await alterWeaponToAddCostume(weapon);
-  }
+  await batchAlterWeaponsToAddCostumes(allWeapons);
 
   const abilitiesLookupData = await cachedPrismaRead(
     "dump",

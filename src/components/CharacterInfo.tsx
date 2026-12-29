@@ -7,7 +7,7 @@ import weaponsIcons from "@utils/weaponsIcons";
 import statsIcons from "@utils/statsIcons";
 import Lines from "./decorations/Lines";
 import classNames from "classnames";
-import { useEffect, useState, type JSX } from "react";
+import { useEffect, useState, type ComponentProps, type JSX } from "react";
 import Skill from "@components/Skill";
 import Ability from "@components/Ability";
 import Ascend from "@components/decorations/Ascend";
@@ -79,6 +79,13 @@ export const KARMA_ICONS_PATHS = {
   SS_RARE: "lottery_effect_thumbnail_bg_rainbow",
 };
 
+type KarmaItem = {
+  order: number;
+  rarity: keyof typeof KARMA_ICONS_PATHS;
+  image_path: string;
+  text: string;
+};
+
 function CostumeDetails({
   costume,
   abilities,
@@ -136,6 +143,7 @@ function CostumeDetails({
   );
   const [isReplaced, setIsReplaced] = useState(false);
   const [isShowingModel, setIsShowingModel] = useState(false);
+  const [isShowingWeaponModel, setIsShowingWeaponModel] = useState(false);
   const [dateRelative, setDateRelative] = useState(
     formatDistance(new Date(costume.release_time), currentDate, {
       addSuffix: true,
@@ -281,7 +289,9 @@ function CostumeDetails({
               </div>
               <span className="uppercase text-beige">{costume.title}</span>
               {costume.link?.is_limited && (
-                <LimitedCostume isLogoOnly events={costume.link.events} />
+                <LimitedCostume
+                  events={(costume.link.events ?? []) as number[]}
+                />
               )}
               {costume.link?.is_collab && (
                 <div className="inline-flex rounded-full bg-white/10 px-2 py-1">
@@ -641,7 +651,17 @@ function CostumeDetails({
         </div>
 
         {/* Costume's weapon */}
-        {(costume?.weapon && <SingleWeapon weapon={costume.weapon} />) || (
+        {(costume?.weapon && (
+          <SingleWeapon
+            weapon={
+              costume.weapon as ComponentProps<typeof SingleWeapon>["weapon"]
+            }
+            isShowingModel={isShowingWeaponModel}
+            setIsShowingModel={setIsShowingWeaponModel}
+            abilityLevel={15}
+            skillLevel={15}
+          />
+        )) || (
           <p className="text-center">The weapon hasn't been linked yet.</p>
         )}
 
@@ -805,7 +825,7 @@ function CostumeDetails({
                       >
                         <h4 className="mb-4 text-xl">Slot n°{slot.order}</h4>
                         <ul className="flex flex-col gap-2 relative bordered p-4">
-                          {slot.karma_items
+                          {(slot.karma_items as unknown as KarmaItem[])
                             .toSorted((a, b) => a.order - b.order)
                             .map((item) => (
                               <li

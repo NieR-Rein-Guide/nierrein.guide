@@ -68,7 +68,8 @@ export default function AnecdotesStoriesPage({
               .filter((anecdote) => anecdote.id === anecdoteIndex)
               .map((anecdote) => (
                 <div key={anecdote.id}>
-                  {anecdote.stories.map(({ story, image_path }, index) => (
+                  {((anecdote.stories ?? []) as { story: string; image_path: string }[]).map(
+                    ({ story, image_path }, index) => (
                     <div key={index} className="my-4">
                       <img
                         className="mb-4"

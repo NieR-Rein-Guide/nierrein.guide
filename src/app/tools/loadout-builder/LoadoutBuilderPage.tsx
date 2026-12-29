@@ -15,7 +15,7 @@ import MaterialTable from "@components/MaterialTable";
 import { CDN_URL } from "@config/constants";
 import RARITY from "@utils/rarity";
 import SVG from "react-inlinesvg";
-import { CostumesTable } from "@components/pages/costumes";
+import { CostumesTable, type ICostume } from "@components/pages/costumes";
 import Star from "@components/decorations/Star";
 import Element from "@components/Element";
 import { attributesLookup, WeaponsTable } from "@components/pages/weapons";
@@ -191,10 +191,12 @@ export default function LoadoutBuilderPage({
         keepMounted
       >
         <CostumesTable
-          costumes={costumes.filter((cost) => {
-            if (!showOnlyInventory) return true;
-            return ownedCostumes.includes(cost.costume_id);
-          })}
+          costumes={
+            costumes.filter((cost) => {
+              if (!showOnlyInventory) return true;
+              return ownedCostumes.includes(cost.costume_id);
+            }) as ICostume[]
+          }
           abilitiesLookup={abilitiesLookup}
           charactersLookup={charactersLookup}
           showUnreleasedContent={showUnreleasedContent}
@@ -217,6 +219,7 @@ export default function LoadoutBuilderPage({
           })}
           onRowClick={(event, weapon) => setWeapon(weapon)}
           abilitiesLookup={weaponsAbilitiesLookup}
+          showUnreleasedContent={showUnreleasedContent}
         />
       </Modal>
 
@@ -532,7 +535,7 @@ interface SlotType {
     })[];
     weapon_stat: weapon_stat[];
   })[];
-  companions: companion;
+  companion: companion;
   debris: debris;
   memoirs: (memoir & {
     memoir_series: {

@@ -4,14 +4,18 @@ import type { JSX } from "react";
 import type { character } from "@generated/prisma-dump/client";
 import { CDN_URL } from "@config/constants";
 
+type StoryEntry = { story: string; image_path: string };
+
 export function RodCharacterStory({
   character,
 }: {
   character: character;
 }): JSX.Element {
+  const stories = (character.rod_stories ?? []) as StoryEntry[];
+
   return (
     <div key={character.character_id}>
-      {character.rod_stories.map(({ story, image_path }, index) => (
+      {stories.map(({ story, image_path }, index) => (
         <div key={index} className="my-4">
           <img
             className="mb-4"

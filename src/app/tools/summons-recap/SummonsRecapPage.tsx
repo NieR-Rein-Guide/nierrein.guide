@@ -56,6 +56,18 @@ interface SummonsRecapProps {
   })[];
 }
 
+type CostumeWithRelations = SummonsRecapProps["costumes"][number];
+type WeaponWithRelations = SummonsRecapProps["weapons"][number];
+
+interface SelectionProps {
+  allCostumes: CostumeWithRelations[];
+  allWeapons: WeaponWithRelations[];
+  addCostume: (costume: CostumeWithRelations) => void;
+  addWeapon: (weapon: WeaponWithRelations) => void;
+  selectCostumes: CostumeWithRelations[];
+  selectWeapons: WeaponWithRelations[];
+}
+
 export default function SummonsRecapPage({
   costumes,
   weapons,
@@ -202,7 +214,7 @@ const Selection = memo(function SummonSelection({
   addWeapon,
   selectCostumes,
   selectWeapons,
-}) {
+}: SelectionProps) {
   return (
     <>
       <div className="relative mb-12 md:hidden">
@@ -231,7 +243,7 @@ const Selection = memo(function SummonSelection({
           costumes={selectCostumes}
           onSelect={(e, value) => {
             if (!value) return;
-            addCostume(value);
+            addCostume(value as CostumeWithRelations);
           }}
           label="Add a costume..."
         />
@@ -262,7 +274,7 @@ const Selection = memo(function SummonSelection({
           {allWeapons.map((weapon) => (
             <WeaponThumbnail
               onClick={() => addWeapon(weapon)}
-              key={weapon.costume_id}
+              key={weapon.weapon_id}
               element={weapon.attribute}
               rarity={weapon.rarity}
               type={weapon.weapon_type}

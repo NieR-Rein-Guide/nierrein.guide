@@ -1,9 +1,12 @@
 import React from "react";
 
-export default class ErrorBoundary extends React.Component {
+export default class ErrorBoundary extends React.Component<
+  React.PropsWithChildren,
+  { hasError: boolean; error: unknown }
+> {
   state = {
     hasError: false,
-    error: null,
+    error: null as unknown,
   };
 
   constructor(props) {

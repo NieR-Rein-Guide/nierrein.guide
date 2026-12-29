@@ -1,7 +1,7 @@
 import HomePage from "./HomePage";
 import { getAllEvents } from "@models/event";
-import alterWeaponToAddCostume from "@utils/alterWeaponToAddCostume";
-import alterCostumeToAddWeapon from "@utils/alterCostumeToAddWeapon";
+import { batchAlterCostumesToAddWeapons } from "@utils/alterCostumeToAddWeapon";
+import { batchAlterWeaponsToAddCostumes } from "@utils/alterWeaponToAddCostume";
 import { cachedPrismaRead } from "@libs/cached-prisma";
 export const instant = false;
 
@@ -48,13 +48,10 @@ export default async function Page() {
       distinct: "evolution_group_id",
     });
 
-    for (const costume of recentCostumes) {
-      await alterCostumeToAddWeapon(costume);
-    }
-
-    for (const weapon of recentWeapons) {
-      await alterWeaponToAddCostume(weapon);
-    }
+    await Promise.all([
+      batchAlterCostumesToAddWeapons(recentCostumes),
+      batchAlterWeaponsToAddCostumes(recentWeapons),
+    ]);
 
     const notifications = notificationsData.map((notification) => ({
       ...notification,

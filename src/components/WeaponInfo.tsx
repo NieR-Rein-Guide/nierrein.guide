@@ -1,5 +1,5 @@
 import type { JSX } from "react";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import weaponsIcons from "@utils/weaponsIcons";
 import RARITY from "@utils/rarity";
 import Star from "@components/decorations/Star";
@@ -14,6 +14,8 @@ import statsIcons from "@utils/statsIcons";
 import HR from "./decorations/HR";
 import classNames from "classnames";
 import {
+  character,
+  costume,
   weapon,
   weapon_ability,
   weapon_ability_link,
@@ -47,10 +49,10 @@ type IWeapon = weapon & {
   weapon_story_link: (weapon_story_link & {
     weapon_story: weapon_story;
   })[];
+  costume?: (costume & { character: character }) | null;
 };
 
 interface WeaponInfoProps {
-  weapon: IWeapon;
   weapons: IWeapon[];
   evolutionStage: number;
   skillLevel: number;
