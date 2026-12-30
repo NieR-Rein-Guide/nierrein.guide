@@ -1,6 +1,9 @@
+"use client";
+
 import * as Tabs from "@radix-ui/react-tabs";
 import SVG from "react-inlinesvg";
 import type { JSX } from "react";
+import { trackEvent } from "@utils/umami";
 
 const DIAMOND_CLIP = "polygon(50% 0, 100% 50%, 50% 100%, 0 50%)";
 
@@ -46,6 +49,12 @@ export default function ViewTab({
   return (
     <Tabs.Trigger
       value={value}
+      onClick={() => {
+        trackEvent("tab-change", {
+          tab: value,
+          label: label.toLowerCase(),
+        });
+      }}
       className={`view-tab relative flex items-center justify-center gap-4 py-4 px-2 cursor-pointer ${className}`}
     >
       <span

@@ -7,6 +7,7 @@ import { FiX, FiChevronDown } from "react-icons/fi";
 import { useCostumesFilters } from "@store/costumes-filters";
 import { useSettingsStore } from "@store/settings";
 import { useReducedMotion } from "@utils/useReducedMotion";
+import { trackEvent } from "@utils/umami";
 import ViewSelector, { type ViewType } from "./ViewSelector";
 import FilterPill from "./FilterPill";
 import FilterChip from "./FilterChip";
@@ -119,6 +120,7 @@ export default function CharactersToolbar({
   const hasActiveFilters = activeChips.length > 0;
 
   function handleClearAll() {
+    trackEvent("filter-clear-all", { page: "costumes" });
     clearFilters();
     onAffinityChange("all");
     setShowInventory(false);
@@ -334,7 +336,13 @@ export function SortSelect({
             {options.map((option) => (
               <Popover.Close asChild key={option.value}>
                 <button
-                  onClick={() => onChange(option.value)}
+                  onClick={() => {
+                    trackEvent("sort-change", {
+                      label: label.toLowerCase(),
+                      value: option.value,
+                    });
+                    onChange(option.value);
+                  }}
                   className={classNames(
                     "flex items-center gap-x-2 px-3 py-2 text-sm text-left transition-colors duration-150 cursor-pointer",
                     "focus-visible:outline-2 focus-visible:outline-beige-active",
@@ -375,7 +383,13 @@ export function QuickToggle({
 }): JSX.Element {
   return (
     <button
-      onClick={onToggle}
+      onClick={() => {
+        trackEvent("filter-toggle", {
+          filter: label.toLowerCase().replace(/\s+/g, "-"),
+          active: !isActive,
+        });
+        onToggle();
+      }}
       aria-pressed={isActive}
       className={classNames(
         "flex items-center gap-x-2 px-3 py-2 text-sm font-labor cursor-pointer",

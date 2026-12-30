@@ -28,6 +28,7 @@ import BtnSecondary from "@components/btn/secondary";
 import toast from "react-hot-toast";
 import axios from "axios";
 import { useRouter } from "next/navigation";
+import { trackEvent } from "@utils/umami";
 import FormControl from "@mui/material/FormControl";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
@@ -479,6 +480,11 @@ function LoadoutSave() {
   async function saveLoadout() {
     if (loading) return;
 
+    trackEvent("loadout-save", {
+      type: loadout.type,
+      attribute: loadout.attribute,
+    });
+
     try {
       setLoading(true);
 
@@ -602,7 +608,10 @@ const CostumeSlot = memo(function CostumeSlot({ index }: CostumeSlotProps) {
 
       <div className="grid grid-cols-3 place-items-center px-2">
         <CostumeThumbnail
-          onClick={() => setCostumeModal(index, true)}
+          onClick={() => {
+            trackEvent("loadout-slot-open", { slot_type: "costume", slot_index: index });
+            setCostumeModal(index, true);
+          }}
           src={
             slot.costume
               ? `${CDN_URL}${slot.costume?.image_path_base}battle.png`
@@ -620,7 +629,10 @@ const CostumeSlot = memo(function CostumeSlot({ index }: CostumeSlotProps) {
         {slot.weapons.map((weapon: weapon, weaponIndex) => (
           <WeaponThumbnail
             key={`${index}-${weaponIndex}`}
-            onClick={() => setWeaponsModal(index, weaponIndex, true)}
+            onClick={() => {
+              trackEvent("loadout-slot-open", { slot_type: "weapon", slot_index: index, weapon_index: weaponIndex });
+              setWeaponsModal(index, weaponIndex, true);
+            }}
             element={weapon?.attribute}
             rarity={weapon?.rarity}
             type={weapon?.weapon_type}
@@ -637,13 +649,19 @@ const CostumeSlot = memo(function CostumeSlot({ index }: CostumeSlotProps) {
       </div>
       <div className="px-2 grid grid-cols-3 place-items-center">
         <CompanionThumbnail
-          onClick={() => setCompanionModal(index, true)}
+          onClick={() => {
+            trackEvent("loadout-slot-open", { slot_type: "companion", slot_index: index });
+            setCompanionModal(index, true);
+          }}
           companion={slot.companion}
           small
         />
         <div className="col-start-3">
           <DebrisThumbnail
-            onClick={() => setDebrisModal(index, true)}
+            onClick={() => {
+              trackEvent("loadout-slot-open", { slot_type: "debris", slot_index: index });
+              setDebrisModal(index, true);
+            }}
             {...slot.debris}
           />
         </div>
@@ -655,7 +673,10 @@ const CostumeSlot = memo(function CostumeSlot({ index }: CostumeSlotProps) {
       <div className="grid grid-cols-3 place-items-center px-2">
         {slot.memoirs.map((memoir, memoirIndex) => (
           <MemoirThumbnail
-            onClick={() => setMemoirsModal(index, memoirIndex, true)}
+            onClick={() => {
+              trackEvent("loadout-slot-open", { slot_type: "memoir", slot_index: index, memoir_index: memoirIndex });
+              setMemoirsModal(index, memoirIndex, true);
+            }}
             key={`${index}-${memoirIndex}`}
             {...memoir}
           />

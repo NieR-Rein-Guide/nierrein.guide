@@ -10,6 +10,7 @@
     "start": "next start",
     "lint": "eslint src",
     "fix": "eslint src --fix",
+    "search:index": "node scripts/search-index.mjs",
     "prisma:generate": "npx prisma generate --config prisma.dump.config.ts && npx prisma generate --config prisma.dump-jp.config.ts && npx prisma generate --config prisma.nrg.config.ts",
     "postinstall": "npm run prisma:generate"
   },

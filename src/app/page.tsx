@@ -22,10 +22,10 @@ export default async function Page() {
           },
           take: 6,
         }),
-        cachedPrismaRead("dump", "notification", "findMany", {
+        cachedPrismaRead("nrg", "notification", "findMany", {
           take: 20,
           orderBy: {
-            release_time: "desc",
+            release_time: { sort: "desc", nulls: "last" },
           },
         }),
         cachedPrismaRead("nrg", "loadouts", "findMany", {
@@ -53,7 +53,7 @@ export default async function Page() {
 
     const notifications = notificationsData.map((notification) => ({
       ...notification,
-      body: notification.body.replaceAll(
+      body: notification.body?.replaceAll(
         "/images/",
         "https://web.app.nierreincarnation.com/images/",
       ),

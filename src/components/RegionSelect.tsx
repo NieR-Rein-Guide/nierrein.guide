@@ -7,6 +7,7 @@ import { FiChevronDown } from "react-icons/fi";
 import { useReducedMotion } from "@utils/useReducedMotion";
 import { useRegionSync } from "@utils/region-client";
 import { REGION_OPTIONS } from "@utils/region-icons";
+import { trackEvent } from "@utils/umami";
 
 export default function RegionSelect(): JSX.Element {
   const reducedMotion = useReducedMotion();
@@ -51,7 +52,14 @@ export default function RegionSelect(): JSX.Element {
             {REGION_OPTIONS.map((option) => (
               <Popover.Close asChild key={option.value}>
                 <button
-                  onClick={() => changeRegion(option.value)}
+                  onClick={() => {
+                    trackEvent("region-change", {
+                      from: region,
+                      to: option.value,
+                      source: "region-select",
+                    });
+                    changeRegion(option.value);
+                  }}
                   className={classNames(
                     "flex items-center gap-x-2 px-3 py-2 text-sm text-left transition-colors duration-150 cursor-pointer",
                     "focus-visible:outline-2 focus-visible:outline-beige-active",

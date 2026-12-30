@@ -12,19 +12,31 @@ import { FaYoutube } from "react-icons/fa";
 import SettingsDropdown from "@components/SettingsDropdown";
 import RegionSelect from "@components/RegionSelect";
 import { ITEMS } from "@components/DatabaseNavbar";
+import { SEARCH_CONFIGURED } from "@config/search";
+import { trackEvent, umamiClick } from "@utils/umami";
 
 const Lottie = dynamic(() => import("react-lottie-player"), {
   ssr: false,
 });
 
+const SearchModal = dynamic(() => import("@components/SearchModal"), {
+  ssr: false,
+});
+
 export default function Header(): JSX.Element {
   const [isNavOpened, setIsNavOpened] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const pathname = usePathname();
   const defaultAnimationPosition = 18;
   const [isAnimating, setIsAnimating] = useState(false);
   const [animationPosition] = useState(defaultAnimationPosition);
   const [logoData, setLogoData] = useState<object | null>(null);
   const [isLogoLoaded, setIsLogoLoaded] = useState(false);
+  const [isMac, setIsMac] = useState(false);
+
+  useEffect(() => {
+    setIsMac(/Mac|iPhone|iPad|iPod/.test(navigator.platform));
+  }, []);
 
   useEffect(() => {
     fetch("/lottie/logo.json")
@@ -71,14 +83,20 @@ export default function Header(): JSX.Element {
 
   return (
     <>
-      <div className="absolute xl:fixed right-0 left-0 top-0 mx-auto z-menu hidden xl:block">
+      <div
+        className="absolute xl:fixed right-0 left-0 top-0 mx-auto z-menu hidden xl:block"
+        style={{ right: "var(--scrollbar-compensation, 0px)" }}
+      >
         <div className="relative py-2 bg-grey-lighter text-beige w-full border-b border-beige-inactive/20">
           <div className="container flex items-center">
             <div className="flex flex-nowrap gap-x-1 items-center flex-1 justify-between">
           <span className="text-xs text-beige/50 uppercase tracking-wider px-2 py-1 select-none">Story</span>
           <a
             href="https://nier.fandom.com/wiki/NieR_Reincarnation"
-            className="group flex items-center gap-x-1 text-xs px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200"
+            className={classNames(
+              "group flex items-center gap-x-1 text-xs px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
+              umamiClick("external-link-nier-wiki"),
+            )}
           >
             <img
               src="/icons/favicon-nier-wiki.png"
@@ -89,7 +107,10 @@ export default function Header(): JSX.Element {
           </a>
           <a
             href="https://reinlibrary.neocities.org/"
-            className="group flex items-center gap-x-1 text-xs px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200"
+            className={classNames(
+              "group flex items-center gap-x-1 text-xs px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
+              umamiClick("external-link-rein-library"),
+            )}
           >
             <img
               src="/icons/favicon-reinlibrary.png"
@@ -100,7 +121,10 @@ export default function Header(): JSX.Element {
           </a>
           <a
             href="https://nierrein.com/"
-            className="group flex items-center gap-x-1 text-xs px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200"
+            className={classNames(
+              "group flex items-center gap-x-1 text-xs px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
+              umamiClick("external-link-nierrein-com"),
+            )}
           >
             <img
               src="/icons/favicon-nierrein.png"
@@ -111,20 +135,29 @@ export default function Header(): JSX.Element {
           </a>
           <a
             href="https://www.youtube.com/@BillyCoolGR/featured"
-            className="group flex items-center gap-x-1 text-xs px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200"
+            className={classNames(
+              "group flex items-center gap-x-1 text-xs px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
+              umamiClick("external-link-youtube-billycool"),
+            )}
           >
             BillyCool <FaYoutube className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity duration-200" />
           </a>
           <a
             href="https://www.youtube.com/@naotohex/videos"
-            className="group flex items-center gap-x-1 text-xs px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200"
+            className={classNames(
+              "group flex items-center gap-x-1 text-xs px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
+              umamiClick("external-link-youtube-naotohex"),
+            )}
           >
             Naoto Hex <FaYoutube className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity duration-200" />
           </a>
           <span className="text-xs text-beige/50 uppercase tracking-wider px-2 py-1 ml-1 select-none">Playing the Game</span>
           <a
             href="https://lunar-tear.com/"
-            className="group flex items-center gap-x-1 text-xs px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200"
+            className={classNames(
+              "group flex items-center gap-x-1 text-xs px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
+              umamiClick("external-link-lunar-tear"),
+            )}
           >
             <img
               src="/icons/favicon-lunar-tear.png"
@@ -135,7 +168,10 @@ export default function Header(): JSX.Element {
           </a>
           <a
             href="https://veritr1x.github.io/bunker/"
-            className="group flex items-center gap-x-1 text-xs px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200"
+            className={classNames(
+              "group flex items-center gap-x-1 text-xs px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
+              umamiClick("external-link-bunker"),
+            )}
           >
             <img
               src="/icons/bunker.png"
@@ -159,7 +195,7 @@ export default function Header(): JSX.Element {
           <Link
             href="/"
             passHref={true}
-            className="flex items-center relative group"
+            className={classNames("flex items-center relative group", umamiClick("nav-logo-home"))}
             onMouseEnter={start}
             onMouseLeave={done}
           >
@@ -207,7 +243,12 @@ export default function Header(): JSX.Element {
                   <SVG src="/decorations/menu-close.svg" />
                 </button>
               </div>
-              <ul className="grid gap-y-8 grid-cols-5 mx-0">
+              <ul
+                className={classNames(
+                  "grid gap-y-8 mx-0",
+                  SEARCH_CONFIGURED ? "grid-cols-6" : "grid-cols-5",
+                )}
+              >
                 {NAVIGATION.map((nav) => (
                   <li key={nav.label} className="nav-item flex justify-center">
                     <Link
@@ -217,6 +258,7 @@ export default function Header(): JSX.Element {
                         "flex flex-col items-center justify-center",
                         pathname === nav.href ? "active" : null,
                         pathname !== nav.href ? "inactive" : null,
+                        umamiClick(`nav-desktop-${nav.label.toLowerCase().replace(/\s+/g, "-")}`),
                       )}
                     >
                       <div className="h-16 w-16 md:h-20 md:w-20 lg:h-24 lg:w-24 xl:h-16 xl:w-16">
@@ -233,6 +275,36 @@ export default function Header(): JSX.Element {
                     </Link>
                   </li>
                 ))}
+                {SEARCH_CONFIGURED && (
+                  <li className="nav-item flex justify-center">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        trackEvent("search-open", { source: "desktop-nav" });
+                        setIsSearchOpen(true);
+                      }}
+                      aria-label="Search"
+                      className="flex flex-col items-center justify-center inactive"
+                    >
+                      <div className="h-16 w-16 md:h-20 md:w-20 lg:h-24 lg:w-24 xl:h-16 xl:w-16">
+                        <Image
+                          height={94}
+                          width={94}
+                          src="/icons/search.png"
+                          alt="Search icon"
+                        />
+                      </div>
+                      <span className="mt-2 inline-flex items-center gap-x-1">
+                        <kbd className="rounded border border-beige/20 bg-beige/5 px-1.5 py-0.5 text-[10px] text-beige/60 font-sans">
+                          {isMac ? "⌘" : "Ctrl"}
+                        </kbd>
+                        <kbd className="rounded border border-beige/20 bg-beige/5 px-1.5 py-0.5 text-xs text-beige/60 font-sans">
+                          K
+                        </kbd>
+                      </span>
+                    </button>
+                  </li>
+                )}
               </ul>
             </div>
           </nav>
@@ -243,7 +315,10 @@ export default function Header(): JSX.Element {
               triggerClassName="mr-2 p-2"
             />
             <button
-              onClick={handleNavToggle}
+              onClick={() => {
+                trackEvent("nav-mobile-toggle", { opened: !isNavOpened });
+                handleNavToggle();
+              }}
               aria-label="Toggle navigation menu"
               className={classNames(
                 "transform active:scale-90 transition-transform ease-out-cubic w-[55px] h-[36px] shrink-0",
@@ -272,6 +347,7 @@ export default function Header(): JSX.Element {
                 pathname === item.href
                   ? "text-white pointer-events-none"
                   : "text-beige",
+                umamiClick(`nav-mobile-${item.label.toLowerCase().replace(/\s+/g, "-")}`),
               )}
             >
               <Image
@@ -289,6 +365,34 @@ export default function Header(): JSX.Element {
               </span>
             </Link>
           ))}
+          {SEARCH_CONFIGURED && (
+            <button
+              type="button"
+              onClick={() => {
+                trackEvent("search-open", { source: "mobile-nav" });
+                setIsNavOpened(false);
+                setIsSearchOpen(true);
+              }}
+              aria-label="Search"
+              className="group flex gap-x-2 items-center transition ease-out-cubic hover:text-white text-beige"
+            >
+              <Image
+                className="transition ease-out-cubic opacity-50 group-hover:opacity-100"
+                height={32}
+                width={32}
+                src="/icons/search.png"
+                alt="Search icon"
+              />
+              <span className="inline-flex items-center gap-x-1">
+                <kbd className="rounded border border-beige/20 bg-beige/5 px-1.5 py-0.5 text-[10px] text-beige/60 font-sans">
+                  {isMac ? "⌘" : "Ctrl"}
+                </kbd>
+                <kbd className="rounded border border-beige/20 bg-beige/5 px-1.5 py-0.5 text-xs text-beige/60 font-sans">
+                  K
+                </kbd>
+              </span>
+            </button>
+          )}
         </div>
         <div className="xl:hidden mt-4 pt-2 border-t border-beige/50">
           <h3 className="text-beige text-xl text-center">Database</h3>
@@ -302,6 +406,7 @@ export default function Header(): JSX.Element {
               pathname === item.href
                 ? "text-white pointer-events-none"
                 : "text-beige",
+              umamiClick(`nav-database-${item.label.toLowerCase().replace(/\s+/g, "-")}`),
             )}
           >
             <Image
@@ -326,7 +431,10 @@ export default function Header(): JSX.Element {
         <div className="grid grid-cols-2 gap-3 xl:hidden">
           <a
             href="https://nier.fandom.com/wiki/NieR_Reincarnation"
-            className="flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200"
+            className={classNames(
+              "flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200",
+              umamiClick("external-link-mobile-nier-wiki"),
+            )}
           >
             <img
               src="/icons/favicon-nier-wiki.png"
@@ -337,7 +445,10 @@ export default function Header(): JSX.Element {
           </a>
           <a
             href="https://reinlibrary.neocities.org/"
-            className="flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200"
+            className={classNames(
+              "flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200",
+              umamiClick("external-link-mobile-rein-library"),
+            )}
           >
             <img
               src="/icons/favicon-reinlibrary.png"
@@ -348,7 +459,10 @@ export default function Header(): JSX.Element {
           </a>
           <a
             href="https://nierrein.com/"
-            className="flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200"
+            className={classNames(
+              "flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200",
+              umamiClick("external-link-mobile-nierrein-com"),
+            )}
           >
             <img
               src="/icons/favicon-nierrein.png"
@@ -359,13 +473,19 @@ export default function Header(): JSX.Element {
           </a>
           <a
             href="https://www.youtube.com/@BillyCoolGR/featured"
-            className="flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200"
+            className={classNames(
+              "flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200",
+              umamiClick("external-link-mobile-youtube-billycool"),
+            )}
           >
             <FaYoutube className="w-4 h-4 opacity-70" /> BillyCool
           </a>
           <a
             href="https://www.youtube.com/@naotohex/videos"
-            className="flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200"
+            className={classNames(
+              "flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200",
+              umamiClick("external-link-mobile-youtube-naotohex"),
+            )}
           >
             <FaYoutube className="w-4 h-4 opacity-70" /> Naoto Hex
           </a>
@@ -377,7 +497,10 @@ export default function Header(): JSX.Element {
         <div className="grid grid-cols-2 gap-3 xl:hidden">
           <a
             href="https://lunar-tear.com/"
-            className="flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200"
+            className={classNames(
+              "flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200",
+              umamiClick("external-link-mobile-lunar-tear"),
+            )}
           >
             <img
               src="/icons/favicon-lunar-tear.png"
@@ -388,7 +511,10 @@ export default function Header(): JSX.Element {
           </a>
           <a
             href="https://veritr1x.github.io/bunker/"
-            className="flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200"
+            className={classNames(
+              "flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200",
+              umamiClick("external-link-mobile-bunker"),
+            )}
           >
             <img
               src="/icons/favicon-bunker.png"
@@ -399,6 +525,10 @@ export default function Header(): JSX.Element {
           </a>
         </div>
       </nav>
+
+      {SEARCH_CONFIGURED && (
+        <SearchModal open={isSearchOpen} onOpenChange={setIsSearchOpen} />
+      )}
     </>
   );
 }

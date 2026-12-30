@@ -6,7 +6,7 @@ import Layout from "@components/Layout";
 import Meta from "@components/Meta";
 import Corners from "@components/decorations/Corners";
 import Link from "next/link";
-import type { notification } from "@generated/prisma-dump/client";
+import type { notification } from "@generated/prisma-nrg/client";
 import classNames from "classnames";
 import { formatDistance } from "date-fns";
 import { useCurrentDate } from "@components/CurrentDateProvider";
@@ -56,15 +56,17 @@ export default function NoticePage({
               <h3 className="font-labor font-semibold text-base md:text-xl text-center md:text-left max-w-xs mx-auto md:mx-0 md:max-w-full">
                 {notification.title}
               </h3>
-              <time className="text-sm text-beige">
-                {formatDistance(
-                  new Date(notification.release_time),
-                  currentDate,
-                  {
-                    addSuffix: true,
-                  },
-                )}
-              </time>
+              {notification.release_time && (
+                <time className="text-sm text-beige">
+                  {formatDistance(
+                    new Date(notification.release_time),
+                    currentDate,
+                    {
+                      addSuffix: true,
+                    },
+                  )}
+                </time>
+              )}
             </div>
           </div>
         </div>
@@ -72,10 +74,11 @@ export default function NoticePage({
         <div
           className="notice__body"
           dangerouslySetInnerHTML={{
-            __html: notification.body.replaceAll(
-              "/images/",
-              "https://web.app.nierreincarnation.com/images/",
-            ),
+            __html:
+              notification.body?.replaceAll(
+                "/images/",
+                "https://web.app.nierreincarnation.com/images/",
+              ) ?? "",
           }}
         ></div>
       </article>

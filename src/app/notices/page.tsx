@@ -9,7 +9,7 @@ export default async function Page() {
     "findMany",
     {
       orderBy: {
-        release_time: "desc",
+        release_time: { sort: "desc", nulls: "last" },
       },
       select: {
         information_type: true,

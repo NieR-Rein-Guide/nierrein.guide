@@ -1,7 +1,7 @@
 import classNames from "classnames";
 import SVG from "react-inlinesvg";
 import { useEffect, useState, type JSX } from "react";
-import { notification } from "@generated/prisma-dump/client";
+import { notification } from "@generated/prisma-nrg/client";
 import { formatDistance, formatDistanceToNow } from "date-fns";
 import { useCurrentDate } from "@components/CurrentDateProvider";
 import Link from "next/link";
@@ -21,17 +21,21 @@ export default function Notice({
 }: notification): JSX.Element {
   const currentDate = useCurrentDate();
   const [dateRelative, setDateRelative] = useState(
-    formatDistance(new Date(release_time), currentDate, {
-      addSuffix: true,
-    }),
+    release_time
+      ? formatDistance(new Date(release_time), currentDate, {
+          addSuffix: true,
+        })
+      : "",
   );
 
   useEffect(() => {
-    setDateRelative(
-      formatDistanceToNow(new Date(release_time), {
-        addSuffix: true,
-      }),
-    );
+    if (release_time) {
+      setDateRelative(
+        formatDistanceToNow(new Date(release_time), {
+          addSuffix: true,
+        }),
+      );
+    }
   }, [release_time]);
 
   return (
@@ -54,7 +58,9 @@ export default function Notice({
           <h3 className="font-labor font-semibold text-base md:text-xl text-center md:text-left max-w-xs mx-auto md:mx-0 md:max-w-full">
             {title}
           </h3>
-          <time className="text-sm text-beige">{dateRelative}</time>
+          {dateRelative && (
+            <time className="text-sm text-beige">{dateRelative}</time>
+          )}
         </div>
         <div className="mt-4 md:hidden">
           <div className="relative bordered bg-grey-dark w-full font-semibold z-10 flex items-center justify-center py-4">

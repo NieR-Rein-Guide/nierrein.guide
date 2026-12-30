@@ -1,6 +1,8 @@
 import { FOOTER_NAVIGATION, OUR_SOCIALS } from "config/constants";
 import SVG from "react-inlinesvg";
 import Link from "next/link";
+import classNames from "classnames";
+import { umamiClick } from "@utils/umami";
 
 import type { JSX } from "react";
 
@@ -19,7 +21,7 @@ export default function Footer(): JSX.Element {
       <div className="container">
         <div className="flex justify-center mt-32 mb-8">
           <a
-            className=""
+            className={umamiClick("footer-kofi")}
             href="https://ko-fi.com/A0A35V520"
             target="_blank"
             rel="noreferrer"
@@ -38,7 +40,10 @@ export default function Footer(): JSX.Element {
               href={social.href}
               key={social.label}
               passHref
-              className="flex items-center justify-center text-grey-lighte transition-colors no-underline h-12 w-12 text-grey-lighter bg-beige-inactive rounded-full hover:text-beige-inactive hover:bg-grey-lighter"
+              className={classNames(
+                "flex items-center justify-center text-grey-lighte transition-colors no-underline h-12 w-12 text-grey-lighter bg-beige-inactive rounded-full hover:text-beige-inactive hover:bg-grey-lighter",
+                umamiClick(`footer-social-${social.label.toLowerCase()}`),
+              )}
             >
               {social.icon}
             </Link>
@@ -51,7 +56,10 @@ export default function Footer(): JSX.Element {
               href={social.href}
               key={social.label}
               passHref
-              className="flex text-beige text-center hover:text-beige-accent transition-colors no-underline"
+              className={classNames(
+                "flex text-beige text-center hover:text-beige-accent transition-colors no-underline",
+                umamiClick(`footer-nav-${social.label.toLowerCase().replace(/\s+/g, "-")}`),
+              )}
             >
               {social.label}
             </Link>

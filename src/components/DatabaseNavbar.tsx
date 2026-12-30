@@ -18,6 +18,7 @@ import Button from "@mui/material/Button";
 import Checkbox from "./form/Checkbox";
 import { FiFilter } from "react-icons/fi";
 import { useCostumesFilters } from "@store/costumes-filters";
+import { trackEvent } from "@utils/umami";
 
 import type { JSX } from "react";
 
@@ -105,6 +106,13 @@ export default function DatabaseNavbar({
                     variant="outlined"
                     component="label"
                     startIcon={<FiFilter />}
+                    onClick={() => {
+                      trackEvent("filter-panel-open", {
+                        page: pathname,
+                        has_filters: hasFilters,
+                        active_count: activeCount,
+                      });
+                    }}
                   >
                     <span>
                       {hasFilters ? `${activeCount} filters applied` : "Filter"}
@@ -129,7 +137,15 @@ export default function DatabaseNavbar({
               <Checkbox
                 label="Library view"
                 isChecked={order === "library"}
-                setState={() => setOrder(order === "desc" ? "library" : "desc")}
+                setState={() => {
+                  const newOrder = order === "desc" ? "library" : "desc";
+                  trackEvent("sort-change", {
+                    label: "order",
+                    value: newOrder,
+                    source: "database-navbar",
+                  });
+                  setOrder(newOrder);
+                }}
               />
             )}
           </div>

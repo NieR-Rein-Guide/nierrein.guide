@@ -14,6 +14,7 @@ import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
 import StoriesLayout from "@components/Layout/StoriesLayout";
 import { CharacterStory } from "@components/stories/CharacterStory";
+import { trackEvent } from "@utils/umami";
 
 interface Props {
   characters: character[];
@@ -45,6 +46,12 @@ export default function CharactersStoriesPage({
   }
 
   function handleCharacterChange(id: number) {
+    const character = characters.find((c) => c.character_id === id);
+    trackEvent("story-select", {
+      type: "character",
+      id,
+      name: character?.name ?? "unknown",
+    });
     setCharacterIndex(id);
     router.push(`/database/stories/characters?character=${id}`);
   }

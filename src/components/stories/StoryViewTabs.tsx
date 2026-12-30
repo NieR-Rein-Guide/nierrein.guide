@@ -1,5 +1,8 @@
+"use client";
+
 import * as Tabs from "@radix-ui/react-tabs";
 import type { JSX } from "react";
+import { trackEvent } from "@utils/umami";
 
 const STORY_TABS = [
   { value: "character", label: "Character Story" },
@@ -61,6 +64,12 @@ export default function StoryViewTabs(): JSX.Element {
           <Tabs.Trigger
             key={tab.value}
             value={tab.value}
+            onClick={() => {
+              trackEvent("story-tab-change", {
+                tab: tab.value,
+                label: tab.label,
+              });
+            }}
             className="story-tab text-center"
           >
             <span className="font-display text-xl font-bold tracking-wide">

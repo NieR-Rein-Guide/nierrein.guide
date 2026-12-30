@@ -5,7 +5,7 @@ import "swiper/css/pagination";
 import Link from "next/link";
 import Image from "next/image";
 import classNames from "classnames";
-import { notification } from "@generated/prisma-dump/client";
+import { notification } from "@generated/prisma-nrg/client";
 
 const NOTICE_THUMBNAILS = {
   maintenance: "/images/notices/maintenance.png",
@@ -51,7 +51,10 @@ export default function NewNotices({ notifications }) {
               <div className="relative flex items-center justify-center h-28 w-52 bg-grey-dark border border-beige/50">
                 {(notification.thumbnail_path && (
                   <Image
-                    className="object-contain max-h-full max-w-full mt-4 mb-2 md:mt-0 md:mb-0"
+                    className={classNames(
+                      "object-contain max-h-full max-w-full mt-4 mb-2 md:mt-0 md:mb-0",
+                      getThumbnailPath(notification) === NOTICE_THUMBNAILS.default && "opacity-50",
+                    )}
                     loading="lazy"
                     src={getThumbnailPath(notification)}
                     alt={notification.title}
@@ -89,7 +92,10 @@ export default function NewNotices({ notifications }) {
           >
             {(notification.thumbnail_path && (
               <Image
-                className="object-contain max-h-full max-w-full mt-4 mb-2 md:mt-0 md:mb-0"
+                className={classNames(
+                  "object-contain max-h-full max-w-full mt-4 mb-2 md:mt-0 md:mb-0",
+                  getThumbnailPath(notification) === NOTICE_THUMBNAILS.default && "opacity-50",
+                )}
                 loading="lazy"
                 src={getThumbnailPath(notification)}
                 alt={notification.title}

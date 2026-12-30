@@ -5,6 +5,7 @@ import { useSpring, animated } from "@react-spring/web";
 import classNames from "classnames";
 import { MdTableRows, MdGridView, MdViewComfy } from "react-icons/md";
 import { useReducedMotion } from "@utils/useReducedMotion";
+import { trackEvent } from "@utils/umami";
 
 export type ViewType = "table" | "grid" | "compact";
 
@@ -86,7 +87,13 @@ export default function ViewSelector({
             data-view-option
             role="tab"
             aria-selected={isActive}
-            onClick={() => onChange(option.value)}
+            onClick={() => {
+              trackEvent("view-change", {
+                from: value,
+                to: option.value,
+              });
+              onChange(option.value);
+            }}
             className={classNames(
               "relative z-10 flex items-center gap-x-1 px-3 py-1 text-xs font-labor transition-colors duration-150 cursor-pointer",
               "focus-visible:outline-2 focus-visible:outline-beige-active focus-visible:outline-offset-2",

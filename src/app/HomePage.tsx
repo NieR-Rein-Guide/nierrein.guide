@@ -9,8 +9,8 @@ import JoinUs from "@components/JoinUs";
 import Meta from "@components/Meta";
 import { Guide, Event } from "@models/types";
 import BtnSecondary from "@components/btn/secondary";
-import type { character, costume, notification, weapon } from "@generated/prisma-dump/client";
-import type { loadouts } from "@generated/prisma-nrg/client";
+import type { character, costume, weapon } from "@generated/prisma-dump/client";
+import type { loadouts, notification } from "@generated/prisma-nrg/client";
 import LoadoutListingItem from "@components/LoadoutListingItem";
 import NewCostumes from "@components/NewCostumes";
 import NewWeapons from "@components/NewWeapons";
@@ -67,7 +67,7 @@ export default function HomePage({
                     Notices
                   </span>
                   <Image
-                    className="max-w-none w-[200px] h-auto"
+                    className="max-w-none"
                     src="/decorations/parts_decoration_head.png"
                     alt=""
                     width={134}

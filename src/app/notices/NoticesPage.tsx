@@ -3,7 +3,7 @@
 import type { JSX } from "react";
 import Meta from "@components/Meta";
 import Layout from "@components/Layout";
-import type { notification } from "@generated/prisma-dump/client";
+import type { notification } from "@generated/prisma-nrg/client";
 import Notifications from "@components/Notifications";
 
 interface NoticesProps {

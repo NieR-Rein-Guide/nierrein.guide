@@ -2,6 +2,7 @@ import { TOOLS } from "@config/constants";
 import classNames from "classnames";
 import Image from "next/image";
 import Link from "next/link";
+import { umamiClick } from "@utils/umami";
 
 function ListingTools() {
   return (
@@ -20,12 +21,14 @@ function ListingTools() {
 }
 
 function ListingItem({ href, src, label, classes }) {
+  const eventName = `tool-open-${label.toLowerCase().replace(/\s+/g, "-")}`;
   return (
     (<Link
       href={href}
       className={classNames(
         "flex justify-center items-center px-4 py-2 h-24 md:h-52 relative z-10 border-2 border-beige-text/60 transform transition-transform ease-out-cubic hover:scale-105",
-        classes
+        classes,
+        umamiClick(eventName),
       )}>
 
       <Image

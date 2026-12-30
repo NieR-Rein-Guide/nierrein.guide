@@ -44,6 +44,7 @@ import { AiOutlinePushpin } from "react-icons/ai";
 import { usePanelStore } from "@store/panels";
 import Element from "@components/Element";
 import ATTRIBUTES from "@utils/attributes";
+import { trackEvent } from "@utils/umami";
 
 const InlineNote = memo(function InlineNote({
   html,
@@ -134,6 +135,12 @@ export function TierlistContent({
     if (hasVoted) {
       return;
     }
+
+    trackEvent("tierlist-vote", {
+      tierlist_id: tierlist.tierlist_id,
+      tierlist_title: tierlist.title,
+      tierlist_type: tierlist.type,
+    });
 
     await axios.post("/api/tierlists/vote", {
       tierlist_id: tierlist.tierlist_id,

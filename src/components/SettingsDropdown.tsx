@@ -9,6 +9,7 @@ import { useSettingsStore } from "@store/settings";
 import { useReducedMotion } from "@utils/useReducedMotion";
 import { useRegionSync } from "@utils/region-client";
 import { REGION_OPTIONS } from "@utils/region-icons";
+import { trackEvent } from "@utils/umami";
 import AwakeningLevelSelect from "@components/AwakeningLevelSelect";
 import CursedGodSlabsSelect from "@components/CursedGodSlabsSelect";
 import StoneSlabsSelect from "@components/StoneSlabsSelect";
@@ -80,7 +81,14 @@ export default function SettingsDropdown({
                 {REGION_OPTIONS.map((option) => (
                   <button
                     key={option.value}
-                    onClick={() => changeRegion(option.value)}
+                    onClick={() => {
+                      trackEvent("region-change", {
+                        from: region,
+                        to: option.value,
+                        source: "settings-dropdown",
+                      });
+                      changeRegion(option.value);
+                    }}
                     className={classNames(
                       "flex flex-1 items-center justify-center gap-x-2 px-3 py-2 text-sm cursor-pointer",
                       "border transition-colors duration-150",
@@ -102,7 +110,13 @@ export default function SettingsDropdown({
             <Checkbox
               label="Only inventory"
               isChecked={showInventory}
-              setState={(e) => setShowInventory(e.target.checked)}
+              setState={(e) => {
+                trackEvent("setting-change", {
+                  setting: "show-inventory",
+                  value: e.target.checked,
+                });
+                setShowInventory(e.target.checked);
+              }}
             />
 
             <div className="flex justify-between items-center bg-grey-dark p-2 border border-beige/50">
@@ -112,7 +126,13 @@ export default function SettingsDropdown({
               <Switch
                 id="exalt"
                 size="small"
-                onChange={(e) => setIsExalted(e.target.checked)}
+                onChange={(e) => {
+                  trackEvent("setting-change", {
+                    setting: "is-exalted",
+                    value: e.target.checked,
+                  });
+                  setIsExalted(e.target.checked);
+                }}
                 checked={isExalted}
               />
             </div>

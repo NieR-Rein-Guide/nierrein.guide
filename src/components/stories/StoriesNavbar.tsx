@@ -4,6 +4,7 @@ import type { JSX } from "react";
 import Link from "next/link";
 import classNames from "classnames";
 import { usePathname } from "next/navigation";
+import { umamiClick } from "@utils/umami";
 
 const ITEMS = [
   {
@@ -69,7 +70,8 @@ export function StoriesNavbar(): JSX.Element {
             "flex items-center justify-center text-center p-4 transition-colors ease-out-cubic relative bordered",
             pathname.includes(item.href)
               ? "active bg-beige active"
-              : "bg-grey-lighter"
+              : "bg-grey-lighter",
+            umamiClick(`story-nav-${item.label.toLowerCase().replace(/\s+/g, "-")}`),
           )}
         >
           <span

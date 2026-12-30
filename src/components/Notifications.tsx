@@ -1,5 +1,5 @@
 import Notice from "@components/Notice";
-import { notification } from "@generated/prisma-dump/client";
+import { notification } from "@generated/prisma-nrg/client";
 import BtnSecondary from "./btn/secondary";
 
 import type { JSX } from "react";
