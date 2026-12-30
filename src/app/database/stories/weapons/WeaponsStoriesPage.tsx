@@ -13,15 +13,10 @@ import { CDN_URL } from "@config/constants";
 import RARITY from "@utils/rarity";
 import Autocomplete from "@mui/material/Autocomplete";
 import TextField from "@mui/material/TextField";
-import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { MobileDatePicker } from "@mui/x-date-pickers/MobileDatePicker";
-import { sub } from "date-fns";
 import { useRouter } from "next/navigation";
 import { Box } from "@mui/system";
 import WeaponThumbnail from "@components/WeaponThumbnail";
 import StoriesLayout from "@components/Layout/StoriesLayout";
-import { useCurrentDate } from "@components/CurrentDateProvider";
 
 interface DatabaseStoriesWeaponsProps {
   weapons: (weapon & {
@@ -40,14 +35,9 @@ export default function WeaponsStoriesPage({
   weapons,
   selectWeapons,
 }: DatabaseStoriesWeaponsProps): JSX.Element {
-  const currentDate = useCurrentDate();
-  const defaultFromDate = sub(currentDate, {
-    months: 3,
-  });
   const router = useRouter();
   const firstUpdate = useRef(true);
 
-  const [fromDate, setFromDate] = useState<Date | null>(defaultFromDate);
   const [weaponSlug, setWeaponSlug] = useState("all");
 
   useEffect(() => {
@@ -56,12 +46,10 @@ export default function WeaponsStoriesPage({
 
     if (weaponSlug !== "all") {
       params.append("weapon", weaponSlug);
-    } else {
-      params.append("from", fromDate.toISOString());
     }
 
     router.push(`/database/stories/weapons?${params.toString()}`);
-  }, [weaponSlug, fromDate]);
+  }, [weaponSlug]);
 
   useEffect(() => {
     if (firstUpdate.current) {
@@ -71,7 +59,6 @@ export default function WeaponsStoriesPage({
   }, []);
 
   function resetFilters() {
-    setFromDate(defaultFromDate);
     setWeaponSlug("all");
   }
 
@@ -128,15 +115,6 @@ export default function WeaponsStoriesPage({
               />
             )}
           />
-          <LocalizationProvider dateAdapter={AdapterDateFns}>
-            <MobileDatePicker
-              className="mt-4 md:mt-0"
-              label="Created after"
-              format="MM/dd/yyyy"
-              value={fromDate}
-              onChange={(newValue) => setFromDate(newValue)}
-            />
-          </LocalizationProvider>
         </div>
 
         <div>

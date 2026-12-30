@@ -10,15 +10,10 @@ import CostumeThumbnail from "@components/CostumeThumbnail";
 import RARITY from "@utils/rarity";
 import Autocomplete from "@mui/material/Autocomplete";
 import TextField from "@mui/material/TextField";
-import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { MobileDatePicker } from "@mui/x-date-pickers/MobileDatePicker";
-import { sub } from "date-fns";
 import CostumeSelect from "@components/characters/CostumeSelect";
 import { useRouter } from "next/navigation";
 import { Box } from "@mui/system";
 import StoriesLayout from "@components/Layout/StoriesLayout";
-import { useCurrentDate } from "@components/CurrentDateProvider";
 
 interface DatabaseStoriesCostumesProps {
   costumes: (costume & {
@@ -43,14 +38,9 @@ export default function CostumesStoriesPage({
   selectCostumes,
   selectCharacters,
 }: DatabaseStoriesCostumesProps): JSX.Element {
-  const currentDate = useCurrentDate();
-  const defaultFromDate = sub(currentDate, {
-    months: 3,
-  });
   const router = useRouter();
   const firstUpdate = useRef(true);
 
-  const [fromDate, setFromDate] = useState<Date | null>(defaultFromDate);
   const [costumeSlug, setCostumeSlug] = useState("all");
   const [characterSlug, setCharacterSlug] = useState("all");
 
@@ -68,12 +58,9 @@ export default function CostumesStoriesPage({
       setCharacterSlug("all");
       return;
     }
-    if (costumeSlug === "all") {
-      params.append("from", fromDate.toISOString());
-    }
 
     router.push(`/database/stories/costumes?${params.toString()}`);
-  }, [characterSlug, costumeSlug, fromDate]);
+  }, [characterSlug, costumeSlug]);
 
   useEffect(() => {
     if (firstUpdate.current) {
@@ -83,7 +70,6 @@ export default function CostumesStoriesPage({
   }, []);
 
   function resetFilters() {
-    setFromDate(defaultFromDate);
     setCostumeSlug("all");
     setCharacterSlug("all");
   }
@@ -152,15 +138,6 @@ export default function CostumesStoriesPage({
               setCostumeSlug(costume.slug);
             }}
           />
-          <LocalizationProvider dateAdapter={AdapterDateFns}>
-            <MobileDatePicker
-              className="mt-4 md:mt-0"
-              label="Created after"
-              format="MM/dd/yyyy"
-              value={fromDate}
-              onChange={(newValue) => setFromDate(newValue)}
-            />
-          </LocalizationProvider>
         </div>
         <div>
           {costumes

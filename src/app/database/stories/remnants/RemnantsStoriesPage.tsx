@@ -8,6 +8,7 @@ import SVG from "react-inlinesvg";
 import type { remnant } from "@generated/prisma-dump/client";
 import { CDN_URL } from "@config/constants";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import FormControl from "@mui/material/FormControl";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
@@ -17,12 +18,37 @@ import StoriesLayout from "@components/Layout/StoriesLayout";
 
 interface Props {
   remnants: remnant[];
+  initialRemnantId?: number | null;
 }
 
 export default function RemnantsStoriesPage({
   remnants,
+  initialRemnantId,
 }: Props): JSX.Element {
-  const [remnantIndex, setRemnantIndex] = useState(remnants[0].id);
+  const router = useRouter();
+
+  const resolveRemnantId = (id: number | null | undefined): number =>
+    remnants.some((remnant) => remnant.id === id)
+      ? (id as number)
+      : remnants[0].id;
+
+  const [remnantIndex, setRemnantIndex] = useState(() =>
+    resolveRemnantId(initialRemnantId),
+  );
+  const [prevInitialRemnantId, setPrevInitialRemnantId] = useState(
+    initialRemnantId,
+  );
+
+  // Sync the selection when the URL changes (shared links, back/forward).
+  if (prevInitialRemnantId !== initialRemnantId) {
+    setPrevInitialRemnantId(initialRemnantId);
+    setRemnantIndex(resolveRemnantId(initialRemnantId));
+  }
+
+  function handleRemnantChange(id: number) {
+    setRemnantIndex(id);
+    router.push(`/database/stories/remnants?remnant=${id}`);
+  }
 
   return (
     <Layout>
@@ -49,7 +75,7 @@ export default function RemnantsStoriesPage({
                 value={remnantIndex}
                 label="Type"
                 onChange={(e) => {
-                  setRemnantIndex(e.target.value);
+                  handleRemnantChange(e.target.value);
                 }}
               >
                 {remnants.map((lostArchive) => (

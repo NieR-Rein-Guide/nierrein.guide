@@ -8,6 +8,7 @@ import SVG from "react-inlinesvg";
 import type { event } from "@generated/prisma-dump/client";
 import { CDN_URL } from "@config/constants";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import FormControl from "@mui/material/FormControl";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
@@ -17,10 +18,34 @@ import StoriesLayout from "@components/Layout/StoriesLayout";
 
 interface Props {
   events: event[];
+  initialEventId?: number | null;
 }
 
-export default function EventsStoriesPage({ events }: Props): JSX.Element {
-  const [eventIndex, setEventIndex] = useState(events[0].id);
+export default function EventsStoriesPage({
+  events,
+  initialEventId,
+}: Props): JSX.Element {
+  const router = useRouter();
+
+  const resolveEventId = (id: number | null | undefined): number =>
+    events.some((event) => event.id === id) ? (id as number) : events[0].id;
+
+  const [eventIndex, setEventIndex] = useState(() =>
+    resolveEventId(initialEventId),
+  );
+  const [prevInitialEventId, setPrevInitialEventId] =
+    useState(initialEventId);
+
+  // Sync the selection when the URL changes (shared links, back/forward).
+  if (prevInitialEventId !== initialEventId) {
+    setPrevInitialEventId(initialEventId);
+    setEventIndex(resolveEventId(initialEventId));
+  }
+
+  function handleEventChange(id: number) {
+    setEventIndex(id);
+    router.push(`/database/stories/events?event=${id}`);
+  }
 
   return (
     <Layout>
@@ -47,7 +72,7 @@ export default function EventsStoriesPage({ events }: Props): JSX.Element {
                 value={eventIndex}
                 label="Type"
                 onChange={(e) => {
-                  setEventIndex(e.target.value);
+                  handleEventChange(e.target.value);
                 }}
               >
                 {events.map((event) => (

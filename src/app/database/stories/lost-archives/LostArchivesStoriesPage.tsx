@@ -8,6 +8,7 @@ import SVG from "react-inlinesvg";
 import type { lost_archive } from "@generated/prisma-dump/client";
 import { CDN_URL } from "@config/constants";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import FormControl from "@mui/material/FormControl";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
@@ -17,12 +18,37 @@ import StoriesLayout from "@components/Layout/StoriesLayout";
 
 interface Props {
   lostArchives: lost_archive[];
+  initialArchiveId?: number | null;
 }
 
 export default function LostArchivesStoriesPage({
   lostArchives,
+  initialArchiveId,
 }: Props): JSX.Element {
-  const [lostArchiveIndex, setLostArchiveIndex] = useState(lostArchives[0].id);
+  const router = useRouter();
+
+  const resolveArchiveId = (id: number | null | undefined): number =>
+    lostArchives.some((lostArchive) => lostArchive.id === id)
+      ? (id as number)
+      : lostArchives[0].id;
+
+  const [lostArchiveIndex, setLostArchiveIndex] = useState(() =>
+    resolveArchiveId(initialArchiveId),
+  );
+  const [prevInitialArchiveId, setPrevInitialArchiveId] = useState(
+    initialArchiveId,
+  );
+
+  // Sync the selection when the URL changes (shared links, back/forward).
+  if (prevInitialArchiveId !== initialArchiveId) {
+    setPrevInitialArchiveId(initialArchiveId);
+    setLostArchiveIndex(resolveArchiveId(initialArchiveId));
+  }
+
+  function handleArchiveChange(id: number) {
+    setLostArchiveIndex(id);
+    router.push(`/database/stories/lost-archives?archive=${id}`);
+  }
 
   return (
     <Layout>
@@ -49,7 +75,7 @@ export default function LostArchivesStoriesPage({
                 value={lostArchiveIndex}
                 label="Type"
                 onChange={(e) => {
-                  setLostArchiveIndex(e.target.value);
+                  handleArchiveChange(e.target.value);
                 }}
               >
                 {lostArchives.map((lostArchive) => (

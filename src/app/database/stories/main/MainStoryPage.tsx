@@ -12,6 +12,7 @@ import type {
 } from "@generated/prisma-dump/client";
 import { CDN_URL } from "@config/constants";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Button from "@mui/material/Button";
 import FormControl from "@mui/material/FormControl";
 import InputLabel from "@mui/material/InputLabel";
@@ -27,14 +28,83 @@ interface Props {
       main_quest_chapter: main_quest_chapter[];
     })[];
   })[];
+  initialSeasonIndex?: number | null;
+  initialRouteIndex?: number | null;
+  initialChapterIndex?: number | null;
 }
 
 export default function MainStoryPage({
   main_quest_season,
+  initialSeasonIndex,
+  initialRouteIndex,
+  initialChapterIndex,
 }: Props): JSX.Element {
-  const [seasonIndex, setSeasonIndex] = useState(0);
-  const [routeIndex, setRouteIndex] = useState(0);
-  const [chapterIndex, setChapterIndex] = useState(0);
+  const router = useRouter();
+
+  const resolveIndices = (
+    season: number | null | undefined,
+    route: number | null | undefined,
+    chapter: number | null | undefined,
+  ) => {
+    const s =
+      typeof season === "number" &&
+      season >= 0 &&
+      season < main_quest_season.length
+        ? season
+        : 0;
+    const routes = main_quest_season[s].main_quest_route;
+    const r =
+      typeof route === "number" && route >= 0 && route < routes.length
+        ? route
+        : 0;
+    const chapters = routes[r]?.main_quest_chapter ?? [];
+    const c =
+      typeof chapter === "number" && chapter >= 0 && chapter < chapters.length
+        ? chapter
+        : 0;
+    return { season: s, route: r, chapter: c };
+  };
+
+  const [indices, setIndices] = useState(() =>
+    resolveIndices(initialSeasonIndex, initialRouteIndex, initialChapterIndex),
+  );
+  const {
+    season: seasonIndex,
+    route: routeIndex,
+    chapter: chapterIndex,
+  } = indices;
+  const [prevInitial, setPrevInitial] = useState({
+    season: initialSeasonIndex,
+    route: initialRouteIndex,
+    chapter: initialChapterIndex,
+  });
+
+  // Sync the selection when the URL changes (shared links, back/forward).
+  if (
+    prevInitial.season !== initialSeasonIndex ||
+    prevInitial.route !== initialRouteIndex ||
+    prevInitial.chapter !== initialChapterIndex
+  ) {
+    setPrevInitial({
+      season: initialSeasonIndex,
+      route: initialRouteIndex,
+      chapter: initialChapterIndex,
+    });
+    setIndices(
+      resolveIndices(
+        initialSeasonIndex,
+        initialRouteIndex,
+        initialChapterIndex,
+      ),
+    );
+  }
+
+  function navigate(season: number, route: number, chapter: number) {
+    setIndices({ season, route, chapter });
+    router.push(
+      `/database/stories/main?season=${season}&route=${route}&chapter=${chapter}`,
+    );
+  }
 
   const hasNextSeason = main_quest_season.length > seasonIndex + 1;
   const hasNextRoute =
@@ -53,34 +123,29 @@ export default function MainStoryPage({
 
   function handlePrevious() {
     if (hasPreviousChapter) {
-      setChapterIndex(chapterIndex - 1);
+      navigate(seasonIndex, routeIndex, chapterIndex - 1);
       return;
     }
 
     if (hasPreviousSeason) {
-      setChapterIndex(0);
-      setRouteIndex(0);
-      setSeasonIndex(seasonIndex - 1);
+      navigate(seasonIndex - 1, 0, 0);
       return;
     }
   }
 
   function handleNext() {
     if (hasNextChapter) {
-      setChapterIndex(chapterIndex + 1);
+      navigate(seasonIndex, routeIndex, chapterIndex + 1);
       return;
     }
 
     if (hasNextRoute) {
-      setChapterIndex(0);
-      setRouteIndex(routeIndex + 1);
+      navigate(seasonIndex, routeIndex + 1, 0);
       return;
     }
 
     if (hasNextSeason) {
-      setChapterIndex(0);
-      setRouteIndex(routeIndex + 1);
-      setSeasonIndex(seasonIndex + 1);
+      navigate(seasonIndex + 1, routeIndex + 1, 0);
       return;
     }
   }
@@ -110,9 +175,7 @@ export default function MainStoryPage({
                 value={seasonIndex}
                 label="Type"
                 onChange={(e) => {
-                  setChapterIndex(0);
-                  setRouteIndex(0);
-                  setSeasonIndex(Number(e.target.value));
+                  navigate(Number(e.target.value), 0, 0);
                 }}
               >
                 {main_quest_season.map((season, index) => (
@@ -132,8 +195,7 @@ export default function MainStoryPage({
                 value={routeIndex}
                 label="Type"
                 onChange={(e) => {
-                  setChapterIndex(0);
-                  setRouteIndex(Number(e.target.value));
+                  navigate(seasonIndex, Number(e.target.value), 0);
                 }}
               >
                 {main_quest_season[seasonIndex].main_quest_route.map(
@@ -151,7 +213,9 @@ export default function MainStoryPage({
                 labelId="season-index"
                 value={chapterIndex}
                 label="Type"
-                onChange={(e) => setChapterIndex(Number(e.target.value))}
+                onChange={(e) =>
+                  navigate(seasonIndex, routeIndex, Number(e.target.value))
+                }
               >
                 {main_quest_season[seasonIndex].main_quest_route[
                   routeIndex

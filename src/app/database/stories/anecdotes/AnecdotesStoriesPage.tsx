@@ -8,6 +8,7 @@ import SVG from "react-inlinesvg";
 import type { card_story } from "@generated/prisma-dump/client";
 import { CDN_URL } from "@config/constants";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import FormControl from "@mui/material/FormControl";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
@@ -17,12 +18,37 @@ import StoriesLayout from "@components/Layout/StoriesLayout";
 
 interface Props {
   anecdotes: card_story[];
+  initialAnecdoteId?: number | null;
 }
 
 export default function AnecdotesStoriesPage({
   anecdotes,
+  initialAnecdoteId,
 }: Props): JSX.Element {
-  const [anecdoteIndex, setAnecdoteIndex] = useState(anecdotes[0].id);
+  const router = useRouter();
+
+  const resolveAnecdoteId = (id: number | null | undefined): number =>
+    anecdotes.some((anecdote) => anecdote.id === id)
+      ? (id as number)
+      : anecdotes[0].id;
+
+  const [anecdoteIndex, setAnecdoteIndex] = useState(() =>
+    resolveAnecdoteId(initialAnecdoteId),
+  );
+  const [prevInitialAnecdoteId, setPrevInitialAnecdoteId] = useState(
+    initialAnecdoteId,
+  );
+
+  // Sync the selection when the URL changes (shared links, back/forward).
+  if (prevInitialAnecdoteId !== initialAnecdoteId) {
+    setPrevInitialAnecdoteId(initialAnecdoteId);
+    setAnecdoteIndex(resolveAnecdoteId(initialAnecdoteId));
+  }
+
+  function handleAnecdoteChange(id: number) {
+    setAnecdoteIndex(id);
+    router.push(`/database/stories/anecdotes?anecdote=${id}`);
+  }
 
   return (
     <Layout>
@@ -49,7 +75,7 @@ export default function AnecdotesStoriesPage({
                 value={anecdoteIndex}
                 label="Type"
                 onChange={(e) => {
-                  setAnecdoteIndex(e.target.value);
+                  handleAnecdoteChange(e.target.value);
                 }}
               >
                 {anecdotes.map((anecdote) => (

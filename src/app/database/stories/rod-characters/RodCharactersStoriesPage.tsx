@@ -7,6 +7,7 @@ import Link from "next/link";
 import SVG from "react-inlinesvg";
 import type { character } from "@generated/prisma-dump/client";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import FormControl from "@mui/material/FormControl";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
@@ -17,14 +18,37 @@ import { RodCharacterStory } from "@components/stories/RodCharacterStory";
 
 interface Props {
   characters: character[];
+  initialCharacterId?: number | null;
 }
 
 export default function RodCharactersStoriesPage({
   characters,
+  initialCharacterId,
 }: Props): JSX.Element {
-  const [characterIndex, setCharacterIndex] = useState(
-    characters[0].character_id
+  const router = useRouter();
+
+  const resolveCharacterId = (id: number | null | undefined): number =>
+    characters.some((character) => character.character_id === id)
+      ? (id as number)
+      : characters[0].character_id;
+
+  const [characterIndex, setCharacterIndex] = useState(() =>
+    resolveCharacterId(initialCharacterId),
   );
+  const [prevInitialCharacterId, setPrevInitialCharacterId] = useState(
+    initialCharacterId,
+  );
+
+  // Sync the selection when the URL changes (shared links, back/forward).
+  if (prevInitialCharacterId !== initialCharacterId) {
+    setPrevInitialCharacterId(initialCharacterId);
+    setCharacterIndex(resolveCharacterId(initialCharacterId));
+  }
+
+  function handleCharacterChange(id: number) {
+    setCharacterIndex(id);
+    router.push(`/database/stories/rod-characters?character=${id}`);
+  }
 
   return (
     <Layout>
@@ -51,7 +75,7 @@ export default function RodCharactersStoriesPage({
                 value={characterIndex}
                 label="Type"
                 onChange={(e) => {
-                  setCharacterIndex(e.target.value);
+                  handleCharacterChange(e.target.value);
                 }}
               >
                 {characters.map((character) => (

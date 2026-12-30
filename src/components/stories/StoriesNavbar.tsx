@@ -12,15 +12,15 @@ const ITEMS = [
   },
   {
     label: "Characters",
-    href: "/database/stories/character",
+    href: "/database/stories/characters",
   },
   {
     label: "EX characters",
-    href: "/database/stories/ex-character",
+    href: "/database/stories/ex-characters",
   },
   {
     label: "Recollections of Dusk",
-    href: "/database/stories/rod-character",
+    href: "/database/stories/rod-characters",
   },
   {
     label: "Events",
