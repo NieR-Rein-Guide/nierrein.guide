@@ -51,22 +51,14 @@ export default async function Page() {
       batchAlterWeaponsToAddCostumes(recentWeapons),
     ]);
 
-    const notifications = notificationsData.map((notification) => ({
-      ...notification,
-      body: notification.body?.replaceAll(
-        "/images/",
-        "https://web.app.nierreincarnation.com/images/",
-      ),
-    }));
-
-    if (notifications.length === 0 || recentCostumes.length === 0) {
+    if (notificationsData.length === 0 || recentCostumes.length === 0) {
       throw new Error("Database is empty.");
     }
 
     props = {
       events,
       recentCostumes,
-      notifications,
+      notifications: notificationsData,
       recentWeapons,
       loadouts,
     };

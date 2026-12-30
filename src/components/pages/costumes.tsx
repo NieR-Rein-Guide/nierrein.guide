@@ -257,7 +257,9 @@ export default function CharactersPage({
     <DatabaseLayout
       title="Costumes"
       hasContainer={databaseDisplayType === "table" ? false : true}
-      className={classNames(databaseDisplayType === "table" ? "overflow-x-auto" : "")}
+      className={classNames(
+        databaseDisplayType === "table" ? "overflow-x-auto" : "",
+      )}
       aside={
         <>
           <CostumesCharactersFilters characters={characters} />
@@ -388,17 +390,12 @@ function GaugeFilterComponent({ columnDef, onFilterChanged }) {
         onChange={(event) => {
           setSelectedFilter(event.target.value);
           if (colDef.filterOnItemSelect === true) {
-            onFilterChanged(
-              colDef.tableData.id,
-              event.target.value,
-            );
+            onFilterChanged(colDef.tableData.id, event.target.value);
           }
         }}
         labelId={"select-multiple-checkbox" + colDef.tableData.id}
         renderValue={(selectedArr) =>
-          selectedArr
-            .map((selected) => gaugeLookup[selected])
-            .join(", ")
+          selectedArr.map((selected) => gaugeLookup[selected]).join(", ")
         }
         style={{ marginTop: 0 }}
       >
@@ -818,12 +815,10 @@ export function CostumesGrid({
         <div className="group relative">
           <div className="relative flex flex-col items-center justify-center gap-y-2 font-mono mb-2">
             <p className="text-center text-sm mb-0 leading-none">
-              {cost.is_ex_costume && (
-                <span className="text-rarity-4">EX </span>
-              )}
+              {cost.is_ex_costume && <span className="text-rarity-4">EX </span>}
               {cost.character.name}
             </p>
-            <span className="text-xs text-center text-beige line-clamp-1 leading-none transition-opacity ease-out-cubic group-hover:opacity-0 -mt-1 pb-2">
+            <span className="text-xs text-center text-beige line-clamp-1 leading-none transition-opacity ease-out-cubic group-hover:opacity-0 -mt-1">
               {cost.title}
             </span>
             <button
@@ -856,11 +851,7 @@ export function CostumesGrid({
           </CostumeThumbnail>
           <div className="bg-grey-dark border border-beige/50 h-12 flex items-center pt-2 justify-center">
             <Checkbox
-              label={
-                ownedCostumesSet.has(cost.costume_id)
-                  ? "Owned"
-                  : "Owned?"
-              }
+              label={ownedCostumesSet.has(cost.costume_id) ? "Owned" : "Owned?"}
               isChecked={ownedCostumesSet.has(cost.costume_id)}
               setState={() => toggleFromInventory(cost.costume_id)}
             />
@@ -881,9 +872,7 @@ export function CostumesGrid({
           attribute={cost.attribute}
         />
         <p className="text-center text-sm mb-0 leading-none">
-          {cost.is_ex_costume && (
-            <span className="text-rarity-4">EX </span>
-          )}
+          {cost.is_ex_costume && <span className="text-rarity-4">EX </span>}
           {cost.character.name}
         </p>
         <span className="text-xs text-center text-beige line-clamp-1 leading-none transition-opacity ease-out-cubic group-hover:opacity-0 -mt-1">

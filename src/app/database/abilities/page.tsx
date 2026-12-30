@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import AbilitiesPage from "./AbilitiesPage";
+import AbilitiesPageRedesigned from "@components/abilities/AbilitiesPageRedesigned";
 
 export const metadata: Metadata = {
   title: "Abilities - Database - NieR Re[in] Guide",
@@ -20,5 +20,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <AbilitiesPage />;
+  return <AbilitiesPageRedesigned />;
 }

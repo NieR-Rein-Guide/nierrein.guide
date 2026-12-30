@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import DebrisPage from "./DebrisPage";
+import DebrisPageRedesigned from "@components/debris/DebrisPageRedesigned";
 
 export const metadata: Metadata = {
   title: "Debris - Database - NieR Re[in] Guide",
@@ -20,5 +20,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <DebrisPage />;
+  return <DebrisPageRedesigned />;
 }

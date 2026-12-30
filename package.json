@@ -5,12 +5,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "npm run prisma:generate",
+    "prebuild": "npm run prisma:generate && npm run stats:generate",
     "build": "next build",
     "start": "next start",
     "lint": "eslint src",
     "fix": "eslint src --fix",
     "search:index": "node scripts/search-index.mjs",
+    "stats:generate": "node scripts/generate-stats.mjs",
     "prisma:generate": "npx prisma generate --config prisma.dump.config.ts && npx prisma generate --config prisma.dump-jp.config.ts && npx prisma generate --config prisma.nrg.config.ts",
     "postinstall": "npm run prisma:generate"
   },
@@ -88,7 +89,6 @@
     "swr": "^2.5.1",
     "three": "^0.188.0",
     "uid": "^2.0.2",
-    "vis-timeline": "^8.8.2",
     "zustand": "^5.1.1"
   },
   "devDependencies": {

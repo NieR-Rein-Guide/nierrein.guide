@@ -29,7 +29,7 @@ export default function RegionSelect(): JSX.Element {
         >
           <span className="flex w-6 justify-center opacity-70">{current.icon}</span>
           <span className="hidden md:inline">{current.label}</span>
-          <FiChevronDown size={12} className="opacity-50" />
+          <FiChevronDown size={16} className="text-beige shrink-0" aria-hidden="true" />
         </button>
       </Popover.Trigger>
 

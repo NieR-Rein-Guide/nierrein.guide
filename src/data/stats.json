@@ -1,0 +1,525 @@
+{
+  "generatedAt": "2026-12-30T20:35:11.299Z",
+  "global": {
+    "region": "GLOBAL",
+    "characters": 33,
+    "costumes": {
+      "total": 280,
+      "ex": 21,
+      "rd": 12,
+      "withKarma": 215,
+      "byAttribute": {
+        "LIGHT": 68,
+        "DARK": 58,
+        "WATER": 57,
+        "WIND": 49,
+        "FIRE": 48
+      },
+      "byWeaponType": {
+        "SWORD": 70,
+        "BIG_SWORD": 45,
+        "SPEAR": 43,
+        "STAFF": 42,
+        "GUN": 41,
+        "FIST": 39
+      },
+      "byRarity": {
+        "SS_RARE": 215,
+        "S_RARE": 43,
+        "RARE": 22
+      }
+    },
+    "weapons": {
+      "total": 574,
+      "ex": 21,
+      "subjugation": 5,
+      "rd": 12,
+      "byAttribute": {
+        "LIGHT": 131,
+        "DARK": 114,
+        "WIND": 114,
+        "WATER": 110,
+        "FIRE": 105
+      },
+      "byType": {
+        "SWORD": 112,
+        "SPEAR": 95,
+        "STAFF": 95,
+        "BIG_SWORD": 93,
+        "GUN": 90,
+        "FIST": 89
+      }
+    },
+    "companions": {
+      "total": 53,
+      "byAttribute": {
+        "LIGHT": 15,
+        "DARK": 11,
+        "WATER": 10,
+        "FIRE": 9,
+        "WIND": 8
+      }
+    },
+    "memoirs": {
+      "total": 144,
+      "byRarity": {
+        "NORMAL": 144,
+        "RARE": 144,
+        "SS_RARE": 144,
+        "S_RARE": 144
+      }
+    },
+    "emblems": 22,
+    "debris": {
+      "total": 233,
+      "byRarity": {
+        "SS_RARE": 215,
+        "S_RARE": 14,
+        "RARE": 4
+      }
+    },
+    "events": 52,
+    "stories": {
+      "mainQuestSeasons": 3,
+      "mainQuestRoutes": 4,
+      "mainQuestChapters": 42,
+      "lostArchives": 25,
+      "remnants": 52,
+      "cardStories": 8,
+      "weaponStories": 1337,
+      "characterStories": 84,
+      "exStories": 84,
+      "rodStories": 48,
+      "hiddenStories": 210
+    },
+    "abilities": {
+      "costume": 339,
+      "weapon": 194,
+      "companion": 39
+    },
+    "skills": {
+      "costume": 280,
+      "weapon": 1274,
+      "companion": 53
+    },
+    "timeline": {
+      "firstRelease": "2021-07-28T22:00:00.000Z",
+      "latestRelease": "2024-03-08T02:00:00.000Z"
+    }
+  },
+  "jp": {
+    "region": "JP",
+    "characters": 33,
+    "costumes": {
+      "total": 280,
+      "ex": 21,
+      "rd": 12,
+      "withKarma": 215,
+      "byAttribute": {
+        "LIGHT": 68,
+        "DARK": 58,
+        "WATER": 57,
+        "WIND": 49,
+        "FIRE": 48
+      },
+      "byWeaponType": {
+        "SWORD": 70,
+        "BIG_SWORD": 45,
+        "SPEAR": 43,
+        "STAFF": 42,
+        "GUN": 41,
+        "FIST": 39
+      },
+      "byRarity": {
+        "SS_RARE": 215,
+        "S_RARE": 43,
+        "RARE": 22
+      }
+    },
+    "weapons": {
+      "total": 574,
+      "ex": 21,
+      "subjugation": 5,
+      "rd": 12,
+      "byAttribute": {
+        "LIGHT": 131,
+        "DARK": 114,
+        "WIND": 114,
+        "WATER": 110,
+        "FIRE": 105
+      },
+      "byType": {
+        "SWORD": 112,
+        "SPEAR": 95,
+        "STAFF": 95,
+        "BIG_SWORD": 93,
+        "GUN": 90,
+        "FIST": 89
+      }
+    },
+    "companions": {
+      "total": 53,
+      "byAttribute": {
+        "LIGHT": 15,
+        "DARK": 11,
+        "WATER": 10,
+        "FIRE": 9,
+        "WIND": 8
+      }
+    },
+    "memoirs": {
+      "total": 144,
+      "byRarity": {
+        "NORMAL": 144,
+        "RARE": 144,
+        "SS_RARE": 144,
+        "S_RARE": 144
+      }
+    },
+    "emblems": 22,
+    "debris": {
+      "total": 233,
+      "byRarity": {
+        "SS_RARE": 215,
+        "S_RARE": 14,
+        "RARE": 4
+      }
+    },
+    "events": 52,
+    "stories": {
+      "mainQuestSeasons": 3,
+      "mainQuestRoutes": 4,
+      "mainQuestChapters": 42,
+      "lostArchives": 25,
+      "remnants": 52,
+      "cardStories": 8,
+      "weaponStories": 1337,
+      "characterStories": 84,
+      "exStories": 84,
+      "rodStories": 48,
+      "hiddenStories": 210
+    },
+    "abilities": {
+      "costume": 339,
+      "weapon": 194,
+      "companion": 39
+    },
+    "skills": {
+      "costume": 280,
+      "weapon": 1274,
+      "companion": 53
+    },
+    "timeline": {
+      "firstRelease": "2021-07-28T22:00:00.000Z",
+      "latestRelease": "2024-03-08T02:00:00.000Z"
+    }
+  },
+  "community": {
+    "loadouts": {
+      "total": 89,
+      "totalVotes": 87,
+      "byType": {
+        "quests": 73,
+        "arena": 10,
+        "subjugation": 6
+      },
+      "byAttribute": {
+        "all": 81,
+        "WATER": 3,
+        "WIND": 2,
+        "DARK": 2,
+        "FIRE": 1
+      }
+    },
+    "tierlists": {
+      "total": 134,
+      "totalVotes": 871,
+      "byType": {
+        "costumes": 73,
+        "weapons": 61
+      }
+    },
+    "notifications": 946,
+    "costumeLinks": {
+      "limited": 149,
+      "collab": 41,
+      "story": 43
+    }
+  },
+  "s3": {
+    "totalSize": 35077641754,
+    "totalSizeFormatted": "32.7 GB",
+    "totalObjects": 471416,
+    "bucketCount": 4,
+    "buckets": [
+      {
+        "name": "assets.nierrein.guide",
+        "size": 33910696658,
+        "objects": 458525
+      },
+      {
+        "name": "reinguide-assets",
+        "size": 277188698,
+        "objects": 4646
+      },
+      {
+        "name": "reinguide-dumps",
+        "size": 889756398,
+        "objects": 8245
+      },
+      {
+        "name": "reinguide-stories",
+        "size": 0,
+        "objects": 0,
+        "error": "The bucket you are attempting to access must be addressed using the specified endpoint. Please send all future requests to this endpoint."
+      }
+    ]
+  },
+  "github": {
+    "repoCount": 8,
+    "totalCommits": 1465,
+    "contributorCount": 16,
+    "contributors": [
+      {
+        "login": "KeziahMoselle",
+        "name": "KeziahMoselle",
+        "avatar_url": "https://avatars.githubusercontent.com/u/9168097?v=4",
+        "html_url": "https://github.com/KeziahMoselle",
+        "contributions": 1065,
+        "repos": [
+          "nierrein.guide",
+          "old-strapi.nierrein.guide",
+          "analytics.nierrein.guide",
+          "mama-discord-bot",
+          "nier-rein-apps",
+          "post-new-notices",
+          "strapi.nierrein.guide"
+        ],
+        "repoCount": 7
+      },
+      {
+        "login": "BillyCool",
+        "name": "BillyCool",
+        "avatar_url": "https://avatars.githubusercontent.com/u/8362766?v=4",
+        "html_url": "https://github.com/BillyCool",
+        "contributions": 138,
+        "repos": [
+          "nier-rein-apps"
+        ],
+        "repoCount": 1
+      },
+      {
+        "login": "onepiecefreak3",
+        "name": "onepiecefreak3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/1929369?v=4",
+        "html_url": "https://github.com/onepiecefreak3",
+        "contributions": 124,
+        "repos": [
+          "nierrein.guide",
+          "nier-rein-apps",
+          "nier-rein-research"
+        ],
+        "repoCount": 3
+      },
+      {
+        "login": "Keitio",
+        "name": "Keitio",
+        "avatar_url": "https://avatars.githubusercontent.com/u/23667092?v=4",
+        "html_url": "https://github.com/Keitio",
+        "contributions": 53,
+        "repos": [
+          "nierrein.guide"
+        ],
+        "repoCount": 1
+      },
+      {
+        "login": "efrenaguilar95",
+        "name": "efrenaguilar95",
+        "avatar_url": "https://avatars.githubusercontent.com/u/5669203?v=4",
+        "html_url": "https://github.com/efrenaguilar95",
+        "contributions": 37,
+        "repos": [
+          "nierrein.guide"
+        ],
+        "repoCount": 1
+      },
+      {
+        "login": "B0und",
+        "name": "B0und",
+        "avatar_url": "https://avatars.githubusercontent.com/u/20162553?v=4",
+        "html_url": "https://github.com/B0und",
+        "contributions": 12,
+        "repos": [
+          "nierrein.guide"
+        ],
+        "repoCount": 1
+      },
+      {
+        "login": "valpinkman",
+        "name": "valpinkman",
+        "avatar_url": "https://avatars.githubusercontent.com/u/671786?v=4",
+        "html_url": "https://github.com/valpinkman",
+        "contributions": 7,
+        "repos": [
+          "nierrein.guide",
+          "old-strapi.nierrein.guide"
+        ],
+        "repoCount": 2
+      },
+      {
+        "login": "dependabot[bot]",
+        "name": "dependabot[bot]",
+        "avatar_url": "https://avatars.githubusercontent.com/in/29110?v=4",
+        "html_url": "https://github.com/apps/dependabot",
+        "contributions": 5,
+        "repos": [
+          "nierrein.guide"
+        ],
+        "repoCount": 1
+      },
+      {
+        "login": "Keziah MOSELLE",
+        "name": "Keziah MOSELLE",
+        "html_url": "https://github.com/Keziah MOSELLE",
+        "contributions": 4,
+        "repos": [
+          "nierrein.guide"
+        ],
+        "repoCount": 1
+      },
+      {
+        "login": "Milo123459",
+        "name": "Milo123459",
+        "avatar_url": "https://avatars.githubusercontent.com/u/50248166?v=4",
+        "html_url": "https://github.com/Milo123459",
+        "contributions": 4,
+        "repos": [
+          "strapi.nierrein.guide"
+        ],
+        "repoCount": 1
+      },
+      {
+        "login": "Wyzlle",
+        "name": "Wyzlle",
+        "html_url": "https://github.com/Wyzlle",
+        "contributions": 4,
+        "repos": [
+          "strapi.nierrein.guide"
+        ],
+        "repoCount": 1
+      },
+      {
+        "login": "dvsshadow",
+        "name": "dvsshadow",
+        "avatar_url": "https://avatars.githubusercontent.com/u/43420700?v=4",
+        "html_url": "https://github.com/dvsshadow",
+        "contributions": 3,
+        "repos": [
+          "nierrein.guide"
+        ],
+        "repoCount": 1
+      },
+      {
+        "login": "HutchinsonJohn",
+        "name": "HutchinsonJohn",
+        "avatar_url": "https://avatars.githubusercontent.com/u/80031202?v=4",
+        "html_url": "https://github.com/HutchinsonJohn",
+        "contributions": 3,
+        "repos": [
+          "nierrein.guide"
+        ],
+        "repoCount": 1
+      },
+      {
+        "login": "Nemesis",
+        "name": "Nemesis",
+        "html_url": "https://github.com/Nemesis",
+        "contributions": 3,
+        "repos": [
+          "mama-discord-bot"
+        ],
+        "repoCount": 1
+      },
+      {
+        "login": "tenshikn",
+        "name": "tenshikn",
+        "avatar_url": "https://avatars.githubusercontent.com/u/38439023?v=4",
+        "html_url": "https://github.com/tenshikn",
+        "contributions": 2,
+        "repos": [
+          "nierrein.guide"
+        ],
+        "repoCount": 1
+      },
+      {
+        "login": "railway-bot",
+        "name": "railway-bot",
+        "avatar_url": "https://avatars.githubusercontent.com/u/89612339?v=4",
+        "html_url": "https://github.com/railway-bot",
+        "contributions": 1,
+        "repos": [
+          "strapi.nierrein.guide"
+        ],
+        "repoCount": 1
+      }
+    ]
+  },
+  "umami": {
+    "period": "all_time",
+    "pageviews": 596043,
+    "visitors": 82610,
+    "visits": 126189,
+    "bounceRate": 63.6,
+    "avgVisitDuration": 182,
+    "topPages": [
+      {
+        "path": "/",
+        "views": 20553
+      },
+      {
+        "path": "/characters",
+        "views": 14889
+      },
+      {
+        "path": "/database/stories/main",
+        "views": 8594
+      },
+      {
+        "path": "/characters/10h/abstract-savior",
+        "views": 5389
+      },
+      {
+        "path": "/tierlists",
+        "views": 4692
+      },
+      {
+        "path": "/characters/10h/reborn-warden",
+        "views": 4365
+      },
+      {
+        "path": "/characters/10h/sentinel-savior",
+        "views": 3742
+      },
+      {
+        "path": "/characters/2b/alternate-battler",
+        "views": 3362
+      },
+      {
+        "path": "/weapons",
+        "views": 3318
+      },
+      {
+        "path": "/database/stories/characters",
+        "views": 3316
+      }
+    ]
+  },
+  "daysSinceLaunch": 1980,
+  "jpLead": {
+    "costumes": 0,
+    "weapons": 0,
+    "characters": 0,
+    "companions": 0,
+    "memoirs": 0
+  }
+}

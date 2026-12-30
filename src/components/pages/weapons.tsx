@@ -949,8 +949,8 @@ export function WeaponsGrid({
     if (!isSmall) {
       return (
         <div className="relative flex flex-col items-center">
-          <div className="relative flex flex-col items-center justify-center gap-y-2 font-mono mb-2">
-            <p className="text-center text-sm mb-0 leading-none">
+          <div className="relative flex flex-col items-center justify-center gap-y-2 font-mono mb-2 w-[156px]">
+            <p className="text-center text-sm mb-0 leading-none truncate w-full">
               {weap.is_ex_weapon && (
                 <span className="text-rarity-4">EX </span>
               )}
@@ -998,8 +998,8 @@ export function WeaponsGrid({
 
     return (
       <div className="relative flex flex-col justify-between items-center">
-        <div className="relative flex flex-col items-center justify-center gap-y-2 font-mono mb-2">
-          <p className="text-center text-xs mb-0 leading-none line-clamp-2">
+        <div className="relative flex flex-col items-center justify-center gap-y-2 font-mono mb-2 w-20">
+          <p className="text-center text-xs mb-0 leading-none truncate w-full">
             {weap.is_ex_weapon && (
               <span className="text-rarity-4">EX </span>
             )}

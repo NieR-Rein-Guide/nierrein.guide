@@ -16,7 +16,7 @@ import NewCostumes from "@components/NewCostumes";
 import NewWeapons from "@components/NewWeapons";
 import NewNotices from "@components/NewNotices";
 import EventsHeader from "@components/EventsHeader";
-import { MAMA_INVITE_URL } from "@config/constants";
+import Statistics from "@components/Statistics";
 import { RiGithubFill } from "react-icons/ri";
 
 const EventsTimeline = dynamic(() => import("@components/EventsTimeline"), {
@@ -84,8 +84,8 @@ export default function HomePage({
 
         <div className="container">
           <EventsHeader />
-          <EventsTimeline items={events} />
         </div>
+        <EventsTimeline items={events} />
 
         <div className="overflow-x-hidden">
           <div className="bg-grey-dark border-y border-beige/50">
@@ -137,6 +137,9 @@ export default function HomePage({
         <div className="container">
           <DailyInfoWithNoSSR />
         </div>
+
+        <Statistics />
+
         <div className="container">
           <div className="bg-grey-lighter rounded-lg pt-8 px-4 pb-64 border border-beige/50"></div>
 
@@ -160,12 +163,12 @@ export default function HomePage({
                   </h4>
                 </div>
                 <div className="flex items-center justify-center gap-x-3">
-                  <a
-                    href={MAMA_INVITE_URL}
-                    className="rounded-xs bg-[#5865F2] hover:bg-[#5865F2]/80 focus:bg-[#5865F2]/60 transition ease-out-cubic text-sm py-2 px-8 text-center text-white"
+                  <button
+                    disabled
+                    className="rounded-xs bg-[#5865F2]/40 text-white/50 cursor-not-allowed text-sm py-2 px-8 text-center"
                   >
                     Add to Server
-                  </a>
+                  </button>
                   <a
                     href="https://github.com/NieR-Rein-Guide/mama-discord-bot"
                     target="_blank"
@@ -177,6 +180,9 @@ export default function HomePage({
                     <span>GitHub</span>
                   </a>
                 </div>
+                <p className="text-xs text-beige-dark mt-3 text-center">
+                  Mama has reached end of service and is no longer available.
+                </p>
               </div>
               <Image
                 className="w-full h-auto px-8 md:px-0 mt-8 rounded-lg transition-transform transform hover:-translate-y-2"

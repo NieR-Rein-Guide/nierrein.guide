@@ -56,6 +56,7 @@ export async function GET(request: NextRequest) {
             },
             select: {
               costume_id: true,
+              image_path_base: true,
             },
           },
         },

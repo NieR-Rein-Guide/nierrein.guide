@@ -70,9 +70,9 @@ export default function SettingsDropdown({
             transformOrigin: "var(--radix-popover-content-transform-origin)",
           }}
         >
-          <h3 className="text-lg font-display text-beige-active mb-4">
+          <p className="text-lg font-labor text-beige-active mb-4">
             Settings
-          </h3>
+          </p>
 
           <div className="flex flex-col gap-y-4">
             <div className="flex flex-col gap-y-2 xl:hidden">

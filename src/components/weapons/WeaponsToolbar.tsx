@@ -148,9 +148,9 @@ export default function WeaponsToolbar({
           activeCount={filteredCharacters.length}
           contentClassName="w-[min(95vw,720px)]"
         >
-          <h3 className="text-lg font-display text-beige-active mb-4">
+          <p className="text-lg font-labor text-beige-active mb-4">
             Filter by character
-          </h3>
+          </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
             {characters.map((character) => (
               <div
@@ -184,9 +184,9 @@ export default function WeaponsToolbar({
           activeCount={skills.length}
           contentClassName="w-[min(95vw,640px)]"
         >
-          <h3 className="text-lg font-display text-beige-active mb-4">
+          <p className="text-lg font-labor text-beige-active mb-4">
             Filter by weapon skill
-          </h3>
+          </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {WEAPONS_SKILLS_TYPES.map((skill) => (
               <Checkbox
@@ -204,9 +204,9 @@ export default function WeaponsToolbar({
           isActive={affinity !== "all"}
           activeCount={affinity !== "all" ? 1 : 0}
         >
-          <h3 className="text-lg font-display text-beige-active mb-4">
+          <p className="text-lg font-labor text-beige-active mb-4">
             Filter by affinity
-          </h3>
+          </p>
           <div className="flex flex-col gap-y-2">
             <button
               onClick={() => onAffinityChange("all")}

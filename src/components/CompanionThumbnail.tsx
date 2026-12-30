@@ -1,8 +1,6 @@
 import Image from "next/image";
 import SVG from "react-inlinesvg";
-import getModelPath from "@utils/getModelPath";
-import dynamic from "next/dynamic";
-import { useState, type JSX } from "react";
+import { type JSX } from "react";
 import Element from "@components/Element";
 import { CDN_URL } from "@config/constants";
 import classNames from "classnames";
@@ -14,9 +12,6 @@ import {
   companion_skill_link,
   companion_stat,
 } from "@generated/prisma-dump/client";
-const ModelWithNoSSR = dynamic(() => import("@components/Model"), {
-  ssr: false,
-});
 
 interface CompanionThumbnailProps {
   companion:
@@ -39,8 +34,6 @@ export default function CompanionThumbnail({
   small,
   onClick = undefined,
 }: CompanionThumbnailProps): JSX.Element {
-  const [isShowingModel, setIsShowingModel] = useState(false);
-
   if (small) {
     return (
       <div
@@ -96,17 +89,11 @@ export default function CompanionThumbnail({
     >
       <div className="bordered-lg bg-grey-dark h-full w-full">
         <div className="relative z-10 h-full w-full py-4">
-          {(isShowingModel && (
-            <ModelWithNoSSR
-              path={getModelPath("companion", `sk_${companion?.companion_id}`)}
-            />
-          )) || (
-            <img
-              className="mx-auto h-full"
-              src={`${CDN_URL}${companion?.image_path_base}full.png`}
-              alt={companion?.name}
-            />
-          )}
+          <img
+            className="mx-auto h-full"
+            src={`${CDN_URL}${companion?.image_path_base}full.png`}
+            alt={companion?.name}
+          />
         </div>
 
         <div className="absolute inset-0 z-0">
@@ -130,15 +117,6 @@ export default function CompanionThumbnail({
             className="absolute -left-64 floating"
           />
         </div>
-      </div>
-
-      <div className="absolute top-4 left-4 w-42 h-24 p-1 z-50">
-        <button
-          className="btn"
-          onClick={() => setIsShowingModel(!isShowingModel)}
-        >
-          {(isShowingModel && "View Artwork") || "View 3D Model"}
-        </button>
       </div>
 
       <div className="absolute top-6 right-8">

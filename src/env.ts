@@ -46,6 +46,8 @@ export const env = envsafe({
   }),
   DATABASE_URL_JP: str({
     desc: "Japanese dump database (weapons, costumes...)",
+    default: "",
+    allowEmpty: true,
   }),
   NIERREINGUIDE_DATABASE_URL: str({
     desc: "Main database (loadouts...)",

@@ -3,6 +3,7 @@
 import { type JSX, type ReactNode } from "react";
 import * as Popover from "@radix-ui/react-popover";
 import classNames from "classnames";
+import { FiChevronDown } from "react-icons/fi";
 import { useReducedMotion } from "@utils/useReducedMotion";
 
 interface FilterPillProps {
@@ -37,21 +38,13 @@ export default function FilterPill({
               : "bg-grey-dark border-beige/20 text-beige-inactive hover:border-beige/50 hover:text-beige transition-colors duration-150",
           )}
         >
-          <span
-            className={classNames(
-              "inline-block w-2 h-2 rotate-45 border transition-colors duration-150",
-              isActive
-                ? "bg-beige-active border-beige-active"
-                : "border-beige/40 group-hover:border-beige transition-colors duration-150",
-            )}
-            aria-hidden="true"
-          />
           <span>{label}</span>
           {isActive && activeCount > 0 && (
             <span className="flex items-center justify-center min-w-5 h-5 px-1 text-xs bg-beige-active text-grey-dark rounded-full font-semibold">
               {activeCount}
             </span>
           )}
+          <FiChevronDown size={16} className="text-beige shrink-0" aria-hidden="true" />
         </button>
       </Popover.Trigger>
 

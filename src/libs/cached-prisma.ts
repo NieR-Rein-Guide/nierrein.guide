@@ -42,12 +42,14 @@ async function resolveRegionDatabase(
   regionOverride?: "GLOBAL" | "JP",
 ): Promise<Database> {
   if (database !== "dump" || skipRegion) return database;
+  const jpAvailable = prisma.dumpJp !== undefined;
   if (regionOverride) {
-    return regionOverride === "JP" ? "dumpJp" : "dump";
+    if (regionOverride === "JP") return jpAvailable ? "dumpJp" : "dump";
+    return "dump";
   }
   try {
     const store = await cookies();
-    if (store.get("region")?.value === "JP") return "dumpJp";
+    if (store.get("region")?.value === "JP" && jpAvailable) return "dumpJp";
   } catch {
     // During prerendering, cookies() rejects — fall back to the default database.
   }

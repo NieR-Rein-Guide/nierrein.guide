@@ -11,6 +11,7 @@ const ROUTE_API_MAP: Array<[route: string, api: string]> = [
   ["/tierlists", "/api/tierlists-page"],
   ["/database/abilities", "/api/abilities"],
   ["/database/debris", "/api/debris"],
+  ["/database/companions", "/api/companions"],
   ["/database/emblems", "/api/emblems"],
   ["/tools/loadout-builder", "/api/loadout-builder"],
   ["/tools/summons-recap", "/api/summons-recap"],

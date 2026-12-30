@@ -4,36 +4,9 @@ import "swiper/css";
 import "swiper/css/pagination";
 import Link from "next/link";
 import Image from "next/image";
-import classNames from "classnames";
-import { notification } from "@generated/prisma-nrg/client";
 
-const NOTICE_THUMBNAILS = {
-  maintenance: "/images/notices/maintenance.png",
-  update: "/images/notices/version_update.png",
-  story: "/images/notices/goodbye.png",
-  default: "/images/mama-direct.png",
-};
-
-export function getThumbnailPath(notification: notification): string {
-  if (notification.information_type === "Update") {
-    return NOTICE_THUMBNAILS.update;
-  }
-  if (notification.information_type === "Issue") {
-    return NOTICE_THUMBNAILS.maintenance;
-  }
-
-  if (notification.title.includes("Story Completion")) {
-    return NOTICE_THUMBNAILS.story;
-  }
-
-  return NOTICE_THUMBNAILS.default;
-}
-
-function getThumbnailDimensions(notification: notification) {
-  return getThumbnailPath(notification) === NOTICE_THUMBNAILS.default
-    ? { width: 128, height: 128 }
-    : { width: 218, height: 110 };
-}
+const NOTICE_IMAGE = "/images/notices/goodbye.png";
+const NOTICE_IMAGE_DIMENSIONS = { width: 218, height: 110 };
 
 export default function NewNotices({ notifications }) {
   return (
@@ -49,23 +22,14 @@ export default function NewNotices({ notifications }) {
           {notifications.map((notification) => (
             <SwiperSlide key={notification.notification_id}>
               <div className="relative flex items-center justify-center h-28 w-52 bg-grey-dark border border-beige/50">
-                {(notification.thumbnail_path && (
-                  <Image
-                    className={classNames(
-                      "object-contain max-h-full max-w-full mt-4 mb-2 md:mt-0 md:mb-0",
-                      getThumbnailPath(notification) === NOTICE_THUMBNAILS.default && "opacity-50",
-                    )}
-                    loading="lazy"
-                    src={getThumbnailPath(notification)}
-                    alt={notification.title}
-                    {...getThumbnailDimensions(notification)}
-                    sizes="208px"
-                  />
-                )) || (
-                  <h3 className="text-2xl text-center line-clamp-3">
-                    {notification.title}
-                  </h3>
-                )}
+                <Image
+                  className="object-contain max-h-full max-w-full mt-4 mb-2 md:mt-0 md:mb-0"
+                  loading="lazy"
+                  src={NOTICE_IMAGE}
+                  alt={notification.title}
+                  {...NOTICE_IMAGE_DIMENSIONS}
+                  sizes="208px"
+                />
                 <Link
                   href={`/notice/${notification.notification_id}`}
                   passHref
@@ -79,32 +43,20 @@ export default function NewNotices({ notifications }) {
         </Swiper>
       </div>
 
-      <div className="grid grid-cols-2 gap-x-2 pt-4 lg:hidden">
-        {[...notifications].splice(0, 8).map((notification) => (
+      <div className="pt-4 lg:hidden">
+        {notifications.slice(0, 1).map((notification) => (
           <div
             key={notification.notification_id}
-            className={classNames(
-              "relative flex min-h-28 items-center justify-center bg-grey-dark",
-              notification.thumbnail_path
-                ? ""
-                : "border border-beige/50",
-            )}
+            className="relative flex min-h-28 items-center justify-center bg-grey-dark w-fit mx-auto"
           >
-            {(notification.thumbnail_path && (
-              <Image
-                className={classNames(
-                  "object-contain max-h-full max-w-full mt-4 mb-2 md:mt-0 md:mb-0",
-                  getThumbnailPath(notification) === NOTICE_THUMBNAILS.default && "opacity-50",
-                )}
-                loading="lazy"
-                src={getThumbnailPath(notification)}
-                alt={notification.title}
-                {...getThumbnailDimensions(notification)}
-                sizes="(max-width: 1023px) 50vw, 208px"
-              />
-            )) || (
-              <h3 className="text-center line-clamp-3">{notification.title}</h3>
-            )}
+            <Image
+              className="object-contain max-h-full max-w-full mt-4 mb-2 md:mt-0 md:mb-0"
+              loading="lazy"
+              src={NOTICE_IMAGE}
+              alt={notification.title}
+              {...NOTICE_IMAGE_DIMENSIONS}
+              sizes="100vw"
+            />
             <Link
               href={`/notice/${notification.notification_id}`}
               passHref

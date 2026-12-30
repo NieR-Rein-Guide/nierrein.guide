@@ -7,7 +7,6 @@ import Meta from "@components/Meta";
 import Corners from "@components/decorations/Corners";
 import Link from "next/link";
 import type { notification } from "@generated/prisma-nrg/client";
-import classNames from "classnames";
 import { formatDistance } from "date-fns";
 import { useCurrentDate } from "@components/CurrentDateProvider";
 
@@ -38,20 +37,13 @@ export default function NoticePage({
         <Corners />
 
         <div className="relative border border-beige/50 mb-12">
-          <div
-            className={classNames(
-              "flex flex-col md:flex-row md:items-center gap-x-4 bg-beige-darker filter hover:bg-grey-dark transition ease-out-cubic",
-              !notification.thumbnail_path && "pt-4 md:p-4",
-            )}
-          >
-            {notification.thumbnail_path && (
-              <img
-                className="h-28 object-contain mt-4 mb-2 md:mt-0 md:mb-0"
-                loading="lazy"
-                src={`https://web.app.nierreincarnation.com${notification.thumbnail_path}`}
-                alt=""
-              />
-            )}
+          <div className="flex flex-col md:flex-row md:items-center gap-x-4 bg-beige-darker filter hover:bg-grey-dark transition ease-out-cubic">
+            <img
+              className="h-28 object-contain mt-4 mb-2 md:mt-0 md:mb-0"
+              loading="lazy"
+              src="/images/notices/goodbye.png"
+              alt=""
+            />
             <div className="flex flex-col items-center md:items-baseline">
               <h3 className="font-labor font-semibold text-base md:text-xl text-center md:text-left max-w-xs mx-auto md:mx-0 md:max-w-full">
                 {notification.title}
@@ -74,11 +66,7 @@ export default function NoticePage({
         <div
           className="notice__body"
           dangerouslySetInnerHTML={{
-            __html:
-              notification.body?.replaceAll(
-                "/images/",
-                "https://web.app.nierreincarnation.com/images/",
-              ) ?? "",
+            __html: notification.body ?? "",
           }}
         ></div>
       </article>

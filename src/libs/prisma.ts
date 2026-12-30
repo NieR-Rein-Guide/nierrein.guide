@@ -5,16 +5,16 @@ import { PrismaClient as PrismaNRG } from "@generated/prisma-nrg/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { env } from "../env";
 
-const prisma = {
+type PrismaClients = {
+  dump: PrismaDump;
+  nrg: PrismaNRG;
+  dumpJp?: PrismaDumpJp;
+};
+
+const prisma: PrismaClients = {
   dump: new PrismaDump({
     adapter: new PrismaPg({
       connectionString: env.DATABASE_URL,
-    }),
-    log: ["info"],
-  }),
-  dumpJp: new PrismaDumpJp({
-    adapter: new PrismaPg({
-      connectionString: env.DATABASE_URL_JP,
     }),
     log: ["info"],
   }),
@@ -24,6 +24,16 @@ const prisma = {
     }),
     log: ["info"],
   }),
+  ...(env.DATABASE_URL_JP
+    ? {
+        dumpJp: new PrismaDumpJp({
+          adapter: new PrismaPg({
+            connectionString: env.DATABASE_URL_JP,
+          }),
+          log: ["info"],
+        }),
+      }
+    : {}),
 };
 
 Object.freeze(prisma);

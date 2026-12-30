@@ -147,9 +147,9 @@ export default function CharactersToolbar({
           activeCount={filteredCharacters.length}
           contentClassName="w-[min(95vw,720px)]"
         >
-          <h3 className="text-lg font-display text-beige-active mb-4">
+          <p className="text-lg font-labor text-beige-active mb-4">
             Filter by character
-          </h3>
+          </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
             {characters.map((character) => (
               <div
@@ -182,9 +182,9 @@ export default function CharactersToolbar({
           isActive={skills.length > 0}
           activeCount={skills.length}
         >
-          <h3 className="text-lg font-display text-beige-active mb-4">
+          <p className="text-lg font-labor text-beige-active mb-4">
             Filter by character skill
-          </h3>
+          </p>
           <div className="grid grid-cols-2 gap-3">
             {SKILLS_TYPES.map((skill) => (
               <Checkbox
@@ -202,9 +202,9 @@ export default function CharactersToolbar({
           isActive={affinity !== "all"}
           activeCount={affinity !== "all" ? 1 : 0}
         >
-          <h3 className="text-lg font-display text-beige-active mb-4">
+          <p className="text-lg font-labor text-beige-active mb-4">
             Filter by affinity
-          </h3>
+          </p>
           <div className="flex flex-col gap-y-2">
             <button
               onClick={() => onAffinityChange("all")}
@@ -313,7 +313,7 @@ export function SortSelect({
         >
           <span className="text-beige-inactive/60">{label}:</span>
           <span className="text-beige">{currentLabel}</span>
-          <FiChevronDown size={14} className="opacity-50" />
+          <FiChevronDown size={16} className="text-beige shrink-0" aria-hidden="true" />
         </button>
       </Popover.Trigger>
 

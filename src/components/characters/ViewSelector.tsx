@@ -16,9 +16,9 @@ interface ViewOption {
 }
 
 const OPTIONS: ViewOption[] = [
-  { value: "table", label: "Table", icon: <MdTableRows size={14} /> },
-  { value: "grid", label: "Grid", icon: <MdGridView size={14} /> },
-  { value: "compact", label: "Compact", icon: <MdViewComfy size={14} /> },
+  { value: "table", label: "Table", icon: <MdTableRows size={16} /> },
+  { value: "grid", label: "Grid", icon: <MdGridView size={16} /> },
+  { value: "compact", label: "Compact", icon: <MdViewComfy size={16} /> },
 ];
 
 interface ViewSelectorProps {

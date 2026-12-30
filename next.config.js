@@ -5,10 +5,6 @@ module.exports = {
   // Preserve the existing link prefetch behavior while adopting Cache Components.
   partialPrefetching: false,
   serverExternalPackages: ["discord.js"],
-  staticPageGenerationTimeout: 1000,
-  experimental: {
-    largePageDataBytes: 1028 * 1000,
-  },
   images: {
     remotePatterns: [
       {
@@ -22,6 +18,10 @@ module.exports = {
       {
         protocol: "https",
         hostname: "cdn.nierrein.guide",
+      },
+      {
+        protocol: "https",
+        hostname: "avatars.githubusercontent.com",
       },
     ],
   },
