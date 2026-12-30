@@ -3,11 +3,11 @@ import RARITY from "@utils/rarity";
 import Star from "./decorations/Star";
 import SVG from "react-inlinesvg";
 import getBaseRarity from "@utils/getBaseRarity";
-import { costume, weapon } from "@prisma/client";
+import { character, costume, weapon } from "@generated/prisma-dump/client";
 import CostumeThumbnail from "./CostumeThumbnail";
 
 type Weapon = weapon & {
-  costume: costume;
+  costume?: (costume & { character: character }) | null;
 };
 
 export default function WeaponArtwork({ weapon }: { weapon: Weapon }) {
@@ -21,6 +21,8 @@ export default function WeaponArtwork({ weapon }: { weapon: Weapon }) {
             className="absolute top-1/2 left-1/2 transform -translate-y-1/2 -translate-x-1/2"
             src={`${CDN_URL}${weapon.image_path}full.png`}
             alt={`${weapon.name} thumbnail`}
+            loading="lazy"
+            decoding="async"
           />
         </div>
 

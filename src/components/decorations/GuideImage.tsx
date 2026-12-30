@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 export default function GuideImage(props): JSX.Element {
   if (!props.isSmall) {
     return (

@@ -1,7 +1,9 @@
 import classNames from "classnames";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import { CDN_URL } from "@config/constants";
-import { debris } from "@prisma/client";
+import { debris } from "@generated/prisma-dump/client";
+
+import type { JSX } from "react";
 
 interface DebrisThumbnailProps extends debris {
   className?: string | string[];
@@ -45,14 +47,16 @@ export default function DebrisThumbnail({
       {image_path_base && (
         <Image
           className="z-10"
-          layout="fill"
+          fill
+          sizes="80px"
           src={`/decorations/corners_rarity_${debrisRarity}.png`}
           alt={name}
         />
       )}
 
       <Image
-        layout="fill"
+        fill
+        sizes="80px"
         className={classNames("z-0", imgClasses)}
         src={
           image_path_base

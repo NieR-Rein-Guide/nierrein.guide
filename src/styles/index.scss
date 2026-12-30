@@ -1,3 +1,6 @@
+@import "tailwindcss/index.css";
+@config "../../tailwind.config.js";
+
 @import "nprogress.scss";
 @import "components";
 @import "dist";
@@ -8,7 +11,7 @@ body {
   background-image: url(/decorations/pattern.png);
   background-repeat: repeat;
 
-  @screen sm {
+  @media (min-width: theme(--breakpoint-sm)) {
     @apply text-base;
   }
 }
@@ -25,21 +28,23 @@ h5,
 h6,
 .serif {
   letter-spacing: -0.5px;
-  font-family: "Cormorant", serif;
+  font-family: var(--font-cormorant), serif;
   line-height: 1;
   font-weight: 500;
 }
 
 .serif {
-  font-family: "Cormorant", serif;
+  font-family: var(--font-cormorant), serif;
 }
 
 code {
   @apply text-beige;
 }
 
-svg {
-  width: auto;
+@layer base {
+  svg {
+    width: auto;
+  }
 }
 
 .darken-img img {
@@ -53,7 +58,7 @@ svg {
     // @apply grid gap-y-8;
     // grid-template-columns: repeat(1, 1fr);
 
-    // @screen sm {
+    // @media (min-width: theme(--breakpoint-sm)) {
     //   grid-template-columns: repeat(2, 1fr);
     // }
 
@@ -117,7 +122,7 @@ svg {
   border: 2px solid;
   border-color: theme("colors.beige.darker");
   &.active {
-    border-color: theme("colors.beige.DEFAULT");
+    border-color: theme("colors.beige");
   }
   background-color: theme("colors.beige.darker");
   width: 56px;
@@ -158,7 +163,7 @@ section {
 
 .sidenav {
   ul {
-    @apply rounded-md border border-beige-dark border-opacity-30;
+    @apply rounded-md border border-beige-dark/30;
 
     > a,
     > li {
@@ -172,7 +177,7 @@ section {
 
       &:hover,
       &:focus {
-        @apply bg-opacity-80;
+        @apply bg-beige-darker/80;
 
         svg {
           @apply translate-x-0;
@@ -182,7 +187,7 @@ section {
   }
 }
 
-.underline-dotted {
+@utility underline-dotted {
   text-decoration: underline dotted;
 }
 
@@ -197,12 +202,6 @@ section {
 .bg-pattern {
   background-image: url(/decorations/pattern.png);
   background-repeat: repeat;
-}
-
-.event__poll iframe {
-  // This is for strawpoll embed to work properly.
-  height: 100% !important;
-  width: 100% !important;
 }
 
 .text-rarity-4 {
@@ -307,7 +306,7 @@ canvas {
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-  background: theme("colors.beige.DEFAULT");
+  background: theme("colors.beige");
 }
 
 /* Handle on hover */
@@ -321,7 +320,7 @@ canvas {
 
 .tiptap__menubar {
   button {
-    @apply rounded-lg border border-beige border-opacity-50 px-2;
+    @apply rounded-lg border border-beige/50 px-2;
 
     &.is-active {
       @apply bg-beige;
@@ -333,7 +332,7 @@ canvas {
   @apply border border-beige px-2 py-2 mt-2;
 
   .ProseMirror:focus {
-    @apply outline-none;
+    @apply outline-hidden;
   }
 
   .ProseMirror {
@@ -350,11 +349,11 @@ canvas {
   max-height: 33vh;
   overflow-y: auto;
   max-width: 500px;
-  border: 1px solid theme("colors.beige.DEFAULT");
+  border: 1px solid theme("colors.beige");
 }
 
 .vis-timeline {
-  border: 1px solid theme("colors.beige.DEFAULT") !important;
+  border: 1px solid theme("colors.beige") !important;
 }
 
 .vis-grid.vis-vertical {
@@ -367,7 +366,7 @@ canvas {
 
 .vis-text,
 .vis-label {
-  color: theme("colors.beige.DEFAULT") !important;
+  color: theme("colors.beige") !important;
 }
 
 .vis-item {
@@ -406,12 +405,12 @@ canvas {
   @apply z-50;
 
   .recharts-default-tooltip {
-    background: theme("colors.black.DEFAULT") !important;
+    background: theme("colors.black") !important;
   }
 }
 
 .costume-panel {
-  scrollbar-color: theme("colors.beige.DEFAULT") theme("colors.grey.dark");
+  scrollbar-color: theme("colors.beige") theme("colors.grey.dark");
   scrollbar-width: thin;
 }
 
@@ -419,8 +418,185 @@ canvas {
   z-index: 30 !important;
 }
 
+@keyframes popover-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes popover-out {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95) translateY(-4px);
+  }
+}
+
+@keyframes collapsible-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-collapsible-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes collapsible-up {
+  from {
+    height: var(--radix-collapsible-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+.animate-popover-in {
+  animation: popover-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-popover-out {
+  animation: popover-out 0.15s cubic-bezier(0.4, 0, 1, 1);
+}
+
+.animate-collapsible-down {
+  animation: collapsible-down 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-collapsible-up {
+  animation: collapsible-up 0.2s cubic-bezier(0.4, 0, 1, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-popover-in,
+  .animate-popover-out {
+    animation: none !important;
+  }
+
+  .animate-collapsible-down,
+  .animate-collapsible-up {
+    animation: none !important;
+  }
+}
+
 .karma-list {
   li:nth-child(3n) {
     margin-bottom: 2rem;
+  }
+}
+
+// ViewTab styles (shared between costume page and tierlists page)
+.view-tab[data-radix-collection-item] {
+  background-color: transparent;
+  color: #bda699;
+  transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.view-tab[data-radix-collection-item]:hover {
+  color: #e6e2cf;
+}
+.view-tab[data-radix-collection-item][data-state="active"] {
+  background-color: transparent;
+  color: #e6e2cf;
+}
+.view-tab .tab-medallion-border {
+  background-color: #4a4341;
+  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.view-tab[data-state="active"] .tab-medallion-border {
+  background-color: #e6e2cf;
+}
+.view-tab .tab-medallion-img {
+  filter: brightness(0.5);
+  transition: filter 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.view-tab[data-state="inactive"]:hover .tab-medallion-img {
+  filter: brightness(0.75);
+}
+.view-tab[data-state="active"] .tab-medallion-img {
+  filter: brightness(1);
+}
+.view-tab .tab-ornament {
+  position: relative;
+  height: 23px;
+  width: 6rem;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.view-tab .tab-ornament svg {
+  position: absolute;
+  top: 0;
+  height: 23px;
+  width: 298px;
+  max-width: none;
+}
+.view-tab .tab-ornament-left {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 45%);
+  mask-image: linear-gradient(to right, transparent, black 45%);
+}
+.view-tab .tab-ornament-left svg {
+  right: 0;
+}
+.view-tab .tab-ornament-right {
+  -webkit-mask-image: linear-gradient(to left, transparent, black 45%);
+  mask-image: linear-gradient(to left, transparent, black 45%);
+}
+.view-tab .tab-ornament-right svg {
+  left: 0;
+}
+.view-tab[data-state="active"] .tab-ornament {
+  opacity: 1;
+}
+.view-tab[data-state="inactive"]:hover .tab-ornament {
+  opacity: 0.4;
+}
+.view-tab .tab-underline {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translateX(-50%) rotate(45deg);
+  background-color: #bda699;
+  opacity: 0;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.view-tab[data-state="active"] .tab-underline {
+  opacity: 1;
+}
+.view-tab[data-state="inactive"]:hover .tab-underline {
+  opacity: 0.4;
+}
+.view-tab:focus-visible {
+  outline: 2px solid #e6e2cf;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .view-tab[data-radix-collection-item],
+  .view-tab .tab-medallion-border,
+  .view-tab .tab-medallion-img,
+  .view-tab .tab-ornament,
+  .view-tab .tab-underline {
+    transition: none;
   }
 }

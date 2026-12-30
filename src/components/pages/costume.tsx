@@ -1,14 +1,14 @@
-/* eslint-disable react-hooks/rules-of-hooks */
+"use client";
+
 import Meta from "@components/Meta";
 import Layout from "@components/Layout";
 import CostumeDetails from "@components/CharacterInfo";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentProps, type JSX } from "react";
 import CharacterCostumes from "@components/characters/CharacterCostumes";
-import CostumeSelect from "@components/characters/CostumeSelect";
+import CostumeViewTabs from "@components/characters/CostumeViewTabs";
 import slug from "slugg";
-import { useRouter } from "next/router";
+import classNames from "classnames";
 import { CDN_URL } from "@config/constants";
-import SVG from "react-inlinesvg";
 import {
   character,
   character_rank_bonus,
@@ -18,21 +18,19 @@ import {
   costume_skill,
   costume_skill_link,
   costume_stat,
+  debris,
   emblem,
-} from "@prisma/client";
-import { useSettingsStore } from "store/settings";
-import Slider from "rc-slider";
+} from "@generated/prisma-dump/client";
 import * as Tabs from "@radix-ui/react-tabs";
-import { Switch } from "@mui/material";
-import TierlistTab from "@components/tierlist/TierListTab";
-import Lines from "@components/decorations/Lines";
 import DebrisThumbnail from "@components/DebrisThumbnail";
-import { Chip } from "@mui/material";
-import { CharacterStory } from "pages/database/stories/characters";
-import { ExCharacterStory } from "pages/database/stories/ex-characters";
-import { RodCharacterStory } from "pages/database/stories/rod-characters";
-import { CharacterHiddenStory } from "pages/database/stories/hidden-stories";
-import HR from "@components/decorations/HR";
+import Squares from "@components/decorations/Squares";
+import OverlapTitle from "@components/decorations/OverlapTitle";
+import RankBonuses from "@components/characters/RankBonuses";
+import StoryViewTabs from "@components/stories/StoryViewTabs";
+import { CharacterStory } from "@components/stories/CharacterStory";
+import { ExCharacterStory } from "@components/stories/ExCharacterStory";
+import { RodCharacterStory } from "@components/stories/RodCharacterStory";
+import { CharacterHiddenStory } from "@components/stories/CharacterHiddenStory";
 
 type Costume = costume & {
   costume_ability_link: (costume_ability_link & {
@@ -51,7 +49,6 @@ type Costume = costume & {
 interface CharactersPageProps {
   currentCharacter: character;
   selectedCostume: costume;
-  characters: character[];
   costumes: Costume[];
   abilities;
   skills;
@@ -67,18 +64,10 @@ export default function CostumePage({
   skills,
   stats,
   rankBonus,
-  characters,
 }: CharactersPageProps): JSX.Element {
-  const router = useRouter();
-
-  const [currentCostume, setCurrentCostume] = useState<
-    Costume | costume | null
-  >(selectedCostume || costumes[0]);
-  const [skillLevel, setSkillLevel] = useState(14);
-  const [ascendLevel, setAscendLevel] = useState(4);
-
-  const isExalted = useSettingsStore((state) => state.isExalted);
-  const setIsExalted = useSettingsStore((state) => state.setIsExalted);
+  const [currentCostume, setCurrentCostume] = useState<Costume | null>(
+    (selectedCostume as Costume) || costumes[0],
+  );
 
   // Select the first costume if the character changes
   useEffect(() => {
@@ -86,17 +75,15 @@ export default function CostumePage({
     setCurrentCostume(costumes[0]);
   }, [costumes, currentCharacter]);
 
-  // Update current route
+  // Update current route without refetching the page or resetting local state.
   useEffect(() => {
     if (currentCharacter && currentCostume) {
-      router.push(
+      window.history.pushState(
+        null,
+        "",
         `/characters/${slug(currentCharacter.name)}/${slug(
           currentCostume.title
-        )}`,
-        undefined,
-        {
-          shallow: true,
-        }
+        )}`
       );
     }
   }, [currentCostume]);
@@ -111,69 +98,18 @@ export default function CostumePage({
         description={currentCostume.description}
       />
 
-      <nav className="flex flex-col items-start md:items-center gap-y-4 md:flex-row justify-between">
-        <a href="/characters" className="btn">
-          <SVG src="/decorations/arrow-left.svg" className="h-6" />
-          <span>Return to Characters</span>
-        </a>
-
-        <div className="flex flex-col-reverse sm:flex-row items-center gap-x-4 w-full md:w-auto">
-          <div className="flex items-center sm:items-start sm:flex-col h-9">
-            <label htmlFor="exalt" className="text-beige cursor-pointer">
-              Exalted Stats
-            </label>
-            <Switch
-              id="exalt"
-              size="small"
-              onChange={(e) => setIsExalted(e.target.checked)}
-              checked={isExalted}
-            />
-          </div>
-          <div className="hidden md:block mr-4 w-32">
-            <p className="text-beige">Skill Lv. {skillLevel + 1}</p>
-            <Slider
-              value={skillLevel}
-              className="mt-2 xl:mt-0 max-w-lg"
-              min={0}
-              max={14}
-              onChange={(value) => setSkillLevel(value)}
-            />
-          </div>
-          <div className="hidden md:block mr-4 w-32">
-            <p className="text-beige">Ascend Lv. {ascendLevel}</p>
-            <Slider
-              value={ascendLevel}
-              className="mt-2 xl:mt-0 max-w-lg"
-              min={0}
-              max={4}
-              onChange={(value) => setAscendLevel(value)}
-            />
-          </div>
-          <CostumeSelect
-            costumes={costumes.sort(
-              (a, b) => -b.character.name.localeCompare(a.character.name)
-            )}
-          />
-        </div>
-      </nav>
-
       <Tabs.Root className="mt-8" defaultValue="costume">
-        <Tabs.List className="grid grid-cols-2">
-          <TierlistTab className="w-full" index="costume">
-            <span className="text-base text-shadow text-white">Costume</span>
-          </TierlistTab>
-          <TierlistTab className="w-full" index="character">
-            <span className="text-base text-shadow text-white">Character</span>
-          </TierlistTab>
-        </Tabs.List>
+        <CostumeViewTabs
+          currentCharacter={currentCharacter}
+          currentCostume={currentCostume}
+        />
 
         <div className="mt-12 md:mt-0 md:col-span-10">
           <Tabs.Content value="costume">
             <div className="hidden md:block">
               <CharacterCostumes
-                currentCharacter={currentCharacter}
                 costumes={costumes.filter(
-                  (costume) =>
+                  () =>
                     currentCostume.character_id ===
                     currentCharacter.character_id
                 )}
@@ -186,61 +122,76 @@ export default function CostumePage({
               <CostumeDetails
                 key="details"
                 character={currentCharacter}
-                costume={currentCostume}
+                costume={currentCostume as ComponentProps<typeof CostumeDetails>["costume"]}
                 abilities={
-                  abilities?.[currentCostume.costume_id]?.sort(
+                  abilities?.[currentCostume.costume_id]?.toSorted(
                     (a, b) => a[0].ability_slot - b[0].ability_slot
                   ) || []
                 }
                 skill={skills[currentCostume.costume_id]}
                 stats={stats[currentCostume.costume_id]}
                 rankBonus={rankBonus}
-                ascendLevel={ascendLevel}
-                skillLevel={skillLevel}
               />
             )}
           </Tabs.Content>
 
-          <Tabs.Content className="flex flex-col gap-8" value="character">
-            {rankBonus && (
-              <div className="mt-1 flex flex-col">
-                <h3 className="text-2xl text-beige text-center my-4">
-                  Rank bonuses
-                </h3>
-                <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-                  {rankBonus.map((rank, index) => (
-                    <Chip
-                      key={`${rank.character_id}-${index}`}
-                      label={`${rank.description}`}
-                      variant="outlined"
-                    />
-                  ))}
-                </div>
-              </div>
-            )}
+          <Tabs.Content className="flex flex-col gap-8 md:mt-6" value="character">
+            <div className="relative bg-grey-dark bordered p-4 pt-8 md:p-6 md:pt-10">
+              <OverlapTitle>Stories</OverlapTitle>
 
-            <div>
-              <Lines
-                className="mb-2"
-                containerClass="justify-center"
-                svgClass="w-96 xl:w-42"
-              >
-                <h2 className="text-2xl text-center">
-                  Character Exalt Debris (Lv.100)
-                </h2>
-              </Lines>
-              <div className="flex gap-4 bg-grey-dark p-4 relative bordered">
+              <Tabs.Root defaultValue="character">
+                <StoryViewTabs />
+
+                <div className="mt-12 md:mt-0 md:col-span-10">
+                  <Tabs.Content className="flex flex-col gap-8" value="character">
+                    <CharacterStory
+                      character={currentCharacter}
+                      framed={false}
+                    />
+                  </Tabs.Content>
+                  <Tabs.Content className="flex flex-col gap-8" value="ex-story">
+                    <ExCharacterStory character={currentCharacter} />
+                  </Tabs.Content>
+                  <Tabs.Content className="flex flex-col gap-8" value="rod-story">
+                    <RodCharacterStory character={currentCharacter} />
+                  </Tabs.Content>
+                  <Tabs.Content
+                    className="flex flex-col gap-8"
+                    value="hidden-story"
+                  >
+                    <CharacterHiddenStory character={currentCharacter} />
+                  </Tabs.Content>
+                </div>
+              </Tabs.Root>
+            </div>
+
+            <div
+              className={classNames(
+                "grid grid-cols-1 gap-8",
+                rankBonus.length > 0 && "md:grid-cols-2"
+              )}
+            >
+              <RankBonuses rankBonus={rankBonus} />
+
+              <div className="relative bg-grey-dark bordered p-4 pt-8 md:p-6 md:pt-10">
+                <Squares />
+                <OverlapTitle>Character Exalt Debris</OverlapTitle>
                 <div className="flex items-center">
-                  <div className="relative mr-4">
+                  <div className="relative mr-4 shrink-0">
                     <DebrisThumbnail
-                      sizeClasses="h-16 w-16"
+                      sizeClasses="h-20 w-20"
                       {...currentCostume.character.debris}
                     />
                   </div>
                   <div className="flex flex-col items-start">
-                    <strong className="font-display text-2xl text-beige">
-                      {currentCostume.character.debris?.name ?? "WIP"}
-                    </strong>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <strong className="font-display text-2xl text-beige">
+                        {currentCostume.character.debris?.name ?? "WIP"}
+                      </strong>
+                      <span className="bg-brown px-2 py-1 text-xs">
+                        Lv. 100
+                      </span>
+                    </div>
                     <p className="text-beige-text">
                       <span>
                         {currentCostume.character.debris?.description_long ??
@@ -251,57 +202,6 @@ export default function CostumePage({
                 </div>
               </div>
             </div>
-
-            <Lines
-              className="mb-2"
-              containerClass="justify-center"
-              svgClass="w-96 xl:w-42"
-            >
-              <h2 className="text-2xl text-center">Stories</h2>
-            </Lines>
-
-            <Tabs.Root defaultValue="character">
-              <Tabs.List className="grid grid-cols-2 md:grid-cols-4">
-                <TierlistTab className="w-full" index="character">
-                  <span className="text-base text-shadow text-white">
-                    Character Story
-                  </span>
-                </TierlistTab>
-                <TierlistTab className="w-full" index="ex-story">
-                  <span className="text-base text-shadow text-white">
-                    EX Story
-                  </span>
-                </TierlistTab>
-                <TierlistTab className="w-full" index="rod-story">
-                  <span className="text-base text-shadow text-white">
-                    RoD Story
-                  </span>
-                </TierlistTab>
-                <TierlistTab className="w-full" index="hidden-story">
-                  <span className="text-base text-shadow text-white">
-                    Hidden Story
-                  </span>
-                </TierlistTab>
-              </Tabs.List>
-
-              <div className="mt-12 md:mt-0 md:col-span-10">
-                <Tabs.Content className="flex flex-col gap-8" value="character">
-                  <CharacterStory character={currentCharacter} />
-                </Tabs.Content>
-                <Tabs.Content className="flex flex-col gap-8" value="ex-story">
-                  <ExCharacterStory character={currentCharacter} />
-                </Tabs.Content>
-                <Tabs.Content className="flex flex-col gap-8" value="rod-story">
-                  <RodCharacterStory character={currentCharacter} />
-                </Tabs.Content>
-                <Tabs.Content
-                  className="flex flex-col gap-8"
-                  value="hidden-story"
-                >
-                  <CharacterHiddenStory character={currentCharacter} />
-                </Tabs.Content>
-              </div>
-            </Tabs.Root>
           </Tabs.Content>
         </div>
       </Tabs.Root>

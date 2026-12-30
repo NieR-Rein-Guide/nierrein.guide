@@ -14,7 +14,7 @@
   @apply bg-grey-lighter border-b border-beige transition ease-out-cubic p-4 w-full;
 
   &:focus {
-    @apply outline-none border-white;
+    @apply outline-hidden border-white;
   }
 }
 
@@ -31,5 +31,5 @@
   @apply leading-none;
 }
 .ais-Highlight-highlighted {
-  @apply bg-yellow-300 bg-opacity-30 px-1 not-italic;
+  @apply bg-yellow-300/30 px-1 not-italic;
 }

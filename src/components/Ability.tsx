@@ -3,6 +3,8 @@ import classNames from "classnames";
 import Link from "next/link";
 import SVG from "react-inlinesvg";
 
+import type { JSX } from "react";
+
 interface AbilityProps {
   name: string;
   description: string;
@@ -39,7 +41,7 @@ export default function Ability({
         isSmall ? "" : "p-4 bordered"
       )}
     >
-      {awakeningLevel && (
+      {awakeningLevel ? (
         <span className="absolute top-2 right-4 text-xs mt-2">
           <img
             src={
@@ -52,7 +54,7 @@ export default function Ability({
             {awakeningLevel}
           </span>
         </span>
-      )}
+      ) : null}
       {level > 0 && (
         <span
           className={classNames(

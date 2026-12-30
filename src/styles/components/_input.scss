@@ -24,7 +24,7 @@ textarea,
   @apply bg-beige-darker border border-beige px-2 py-4 w-full;
 
   &:focus {
-    @apply outline-none;
+    @apply outline-hidden;
   }
 }
 

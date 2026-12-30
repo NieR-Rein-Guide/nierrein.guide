@@ -1,5 +1,7 @@
 import SVG from "react-inlinesvg";
 
+import type { JSX } from "react";
+
 export default function Squares(): JSX.Element {
   return (
     <>

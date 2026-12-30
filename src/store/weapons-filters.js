@@ -1,13 +1,15 @@
-import produce from 'immer';
+import { produce } from 'immer';
 import { create } from 'zustand';
 
 export const useWeaponsFilters = create((set, get) => ({
+  characters: [],
   skills: [],
   isRefinable: false,
   isEX: false,
   isRD: false,
   isSubjugation: false,
   clear: () => set({
+    characters: [],
     skills: [],
     isRefinable: false,
     isEX: false,
@@ -17,6 +19,7 @@ export const useWeaponsFilters = create((set, get) => ({
   computed: {
     get hasFilters() {
       return !!get().skills.length > 0 ||
+      !!get().characters.length > 0 ||
       !!get().isRefinable ||
       !!get().isEX ||
       !!get().isRD ||
@@ -27,6 +30,9 @@ export const useWeaponsFilters = create((set, get) => ({
 
       if (!!get().skills.length > 0) {
         count = count + !!get().skills.length;
+      }
+      if (!!get().characters.length > 0) {
+        count = count + !!get().characters.length;
       }
 
       if (!!get().isRefinable) {
@@ -58,6 +64,21 @@ export const useWeaponsFilters = create((set, get) => ({
 
       return {
         skills: newSkills
+      };
+    }),
+  toggleCharacter: (character) =>
+    set((state) => {
+      const newCharacters = produce(state.characters, (draft) => {
+        const index = draft.findIndex((ch) => ch.name === character.name)
+        if (index > -1) {
+          draft.splice(index, 1);
+        } else {
+          draft.push(character);
+        }
+      });
+
+      return {
+        characters: newCharacters
       };
     }),
   setIsRefinable: (isRefinable) => set({ isRefinable }),

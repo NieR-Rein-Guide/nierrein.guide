@@ -2,6 +2,8 @@ import { FOOTER_NAVIGATION, OUR_SOCIALS } from "config/constants";
 import SVG from "react-inlinesvg";
 import Link from "next/link";
 
+import type { JSX } from "react";
+
 export default function Footer(): JSX.Element {
   return (
     <footer className="flex flex-col items-center justify-center w-full pt-14 relative overflow-hidden">

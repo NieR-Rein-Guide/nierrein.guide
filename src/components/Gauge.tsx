@@ -1,4 +1,4 @@
-import { Tooltip } from "@mui/material";
+import Tooltip from "@mui/material/Tooltip";
 import getGaugeLevel from "@utils/getGaugeLevel";
 import skillGaugeColors, {
   skillGaugeBorderColors,
@@ -48,7 +48,6 @@ export function Gauge({ cooldown_time, gauge_rise_speed }: GaugeProps) {
                 className={classNames(
                   "transform transition-transform ease-out-cubic"
                 )}
-                layout="fixed"
                 width={24}
                 height={24}
                 alt=""

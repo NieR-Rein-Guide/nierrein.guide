@@ -1,8 +1,9 @@
 import classNames from "classnames";
 import SVG from "react-inlinesvg";
-import { useEffect, useState } from "react";
-import { notification } from "@prisma/client";
-import { formatDistanceToNow } from "date-fns";
+import { useEffect, useState, type JSX } from "react";
+import { notification } from "@generated/prisma-dump/client";
+import { formatDistance, formatDistanceToNow } from "date-fns";
+import { useCurrentDate } from "@components/CurrentDateProvider";
 import Link from "next/link";
 
 export const EVENT_TYPES = {
@@ -18,26 +19,27 @@ export default function Notice({
   thumbnail_path,
   notification_id,
 }: notification): JSX.Element {
+  const currentDate = useCurrentDate();
   const [dateRelative, setDateRelative] = useState(
-    formatDistanceToNow(new Date(release_time), {
+    formatDistance(new Date(release_time), currentDate, {
       addSuffix: true,
-    })
+    }),
   );
 
   useEffect(() => {
     setDateRelative(
       formatDistanceToNow(new Date(release_time), {
         addSuffix: true,
-      })
+      }),
     );
   }, [release_time]);
 
   return (
-    <div className="group w-full relative cursor-pointer border border-beige border-opacity-20">
+    <div className="group w-full relative cursor-pointer border border-beige/20">
       <div
         className={classNames(
           "flex flex-col md:flex-row md:items-center gap-x-4 bg-beige-darker filter group-hover:bg-grey-dark transition ease-out-cubic",
-          !thumbnail_path && "pt-4 md:p-4"
+          !thumbnail_path && "pt-4 md:p-4",
         )}
       >
         {thumbnail_path && (
@@ -59,7 +61,7 @@ export default function Notice({
             Read notice
             <SVG
               className={classNames(
-                "absolute right-4 transform -scale-x-1 ease-out-cubic h-6 text-beige-accent"
+                "absolute right-4 transform -scale-x-1 ease-out-cubic h-6 text-beige-accent",
               )}
               src="/decorations/arrow-left.svg"
             />
@@ -68,7 +70,7 @@ export default function Notice({
         <div className="absolute right-4 hidden md:block">
           <SVG
             className={classNames(
-              "transform -scale-x-1 ease-out-cubic h-6 text-beige-accent"
+              "transform -scale-x-1 ease-out-cubic h-6 text-beige-accent",
             )}
             src="/decorations/arrow-left.svg"
           />
@@ -78,10 +80,9 @@ export default function Notice({
       <Link
         href={`/notice/${notification_id}`}
         passHref
-        className="absolute inset-0 z-10">
-
+        className="absolute inset-0 z-10"
+      >
         <span className="sr-only">See notice</span>
-
       </Link>
     </div>
   );

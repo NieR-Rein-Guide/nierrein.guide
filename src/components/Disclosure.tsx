@@ -1,5 +1,7 @@
-import React, { useState, useEffect } from "react";
-import { useSpring, animated } from "react-spring";
+"use client";
+
+import React, { useState, useEffect, type JSX } from "react";
+import { useSpring, animated } from "@react-spring/web";
 import { useMeasure } from "react-use";
 import classNames from "classnames";
 
@@ -33,11 +35,9 @@ const Disclosure = ({
   useEffect(() => {
     setContentHeight(height.toString());
 
-    // @ts-expect-error idk
-    window.addEventListener("resize", setContentHeight(height));
-
-    // @ts-expect-error idk
-    return window.removeEventListener("resize", setContentHeight(height));
+    const handleResize = () => setContentHeight(height.toString());
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, [height]);
 
   return (

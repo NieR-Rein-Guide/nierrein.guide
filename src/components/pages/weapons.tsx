@@ -1,23 +1,25 @@
-/* eslint-disable react-hooks/rules-of-hooks */
+"use client";
+
 import Meta from "@components/Meta";
-import React, { useEffect, useMemo, useState } from "react";
-import MaterialTable from "@material-table/core";
+import React, { useEffect, useMemo, useState, type JSX } from "react";
+import MaterialTable from "@components/MaterialTable";
 import Element from "@components/Element";
 import WeaponThumbnail from "@components/WeaponThumbnail";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import weaponsIcons from "@utils/weaponsIcons";
 import SVG from "react-inlinesvg";
 import Star from "@components/decorations/Star";
 import RARITY from "@utils/rarity";
 import {
   character,
+  costume,
   weapon,
   weapon_ability,
   weapon_ability_link,
   weapon_skill,
   weapon_skill_link,
   weapon_stat,
-} from "@prisma/client";
+} from "@generated/prisma-dump/client";
 import { useSettingsStore } from "@store/settings";
 import Link from "next/link";
 import { useInventoryStore } from "@store/inventory";
@@ -34,19 +36,18 @@ import AbilityThumbnail from "@components/AbilityThumbnail";
 import getBaseRarity from "@utils/getBaseRarity";
 import CostumeThumbnail from "@components/CostumeThumbnail";
 import SkillThumbnail from "@components/SkillThumbnail";
-import {
-  Button,
-  FormControl,
-  InputLabel,
-  MenuItem,
-  Modal,
-  Select,
-} from "@mui/material";
+import Button from "@mui/material/Button";
+import FormControl from "@mui/material/FormControl";
+import InputLabel from "@mui/material/InputLabel";
+import MenuItem from "@mui/material/MenuItem";
+import Modal from "@mui/material/Modal";
+import Select from "@mui/material/Select";
 import { MdFilterAlt } from "react-icons/md";
 import { useWeaponsFilters } from "@store/weapons-filters";
 import Stat from "@components/Stat";
-import { CostumesCharactersFilters } from "@components/pages/costumes";
 import DatabaseLayout from "@components/Layout/Database";
+import { useCurrentDate } from "@components/CurrentDateProvider";
+import ATTRIBUTES from "@utils/attributes";
 
 export type IWeapon = weapon & {
   weapon_ability_link: (weapon_ability_link & {
@@ -56,6 +57,7 @@ export type IWeapon = weapon & {
     weapon_skill: weapon_skill;
   })[];
   weapon_stat: weapon_stat[];
+  costume?: (costume & { character: character }) | null;
 };
 
 interface CharactersPageProps {
@@ -118,22 +120,21 @@ export function filterWeapons(
   {
     ownedWeapons = [],
     showInventory,
-    showUnreleasedContent,
-    region = "GLOBAL",
+    now,
     skills = [],
-    isRefinable,
-    isEX,
-    isRD,
-    isSubjugation,
-    filteredCharacters,
+    isRefinable = false,
+    isEX = false,
+    isRD = false,
+    isSubjugation = false,
+    filteredCharacters = [],
+    affinity = "all",
   },
 ) {
   let filteredWeapons: IWeapon[] = weapons;
 
-  if (!showUnreleasedContent) {
-    const now = new Date();
+  if (affinity !== "all") {
     filteredWeapons = filteredWeapons.filter((weapon) => {
-      return now >= new Date(weapon.release_time);
+      return weapon.attribute === affinity;
     });
   }
 
@@ -183,10 +184,7 @@ export default function WeaponsPage({
   abilitiesLookup,
   characters,
 }: CharactersPageProps): JSX.Element {
-  const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent,
-  );
-  const region = useSettingsStore((state) => state.region);
+  const currentDate = useCurrentDate();
   const showInventory = useSettingsStore((state) => state.showInventory);
   const ownedWeapons = useInventoryStore((state) => state.weapons);
   const order = useSettingsStore((state) => state.order);
@@ -199,31 +197,35 @@ export default function WeaponsPage({
   const setIsEX = useWeaponsFilters((state) => state.setIsEX);
   const setIsRD = useWeaponsFilters((state) => state.setIsRD);
   const setIsSubjugation = useWeaponsFilters((state) => state.setIsSubjugation);
+  const filteredCharacters = useWeaponsFilters((state) => state.characters);
+  const [affinity, setAffinity] = useState("all");
 
   const filteredWeapons = useMemo(
     () =>
       filterWeapons(weapons, {
         skills,
         showInventory,
-        showUnreleasedContent,
-        region,
         ownedWeapons,
         isRefinable,
         isEX,
         isRD,
         isSubjugation,
+        filteredCharacters,
+        affinity,
+        now: currentDate,
       }),
     [
       weapons,
       skills,
       showInventory,
-      showUnreleasedContent,
-      region,
       ownedWeapons,
       isRefinable,
       isEX,
       isRD,
       isSubjugation,
+      filteredCharacters,
+      affinity,
+      currentDate,
     ],
   );
 
@@ -252,11 +254,30 @@ export default function WeaponsPage({
       )}
       aside={
         <>
-          <CostumesCharactersFilters
+          <WeaponsCharactersFilters
             characters={characters || []}
             label="Filter weapons by character"
           />
           <WeaponsSkillsFilters />
+
+          <FormControl className="">
+            <InputLabel id="attribute-select-label">Affinity</InputLabel>
+            <Select
+              labelId="attribute-select-label"
+              value={affinity}
+              label="Attribute"
+              onChange={(e) => setAffinity(e.target.value)}
+            >
+              <MenuItem value="all">All</MenuItem>
+              {ATTRIBUTES.map((attribute) => (
+                <MenuItem key={attribute} value={attribute}>
+                  <Element size={24} type={attribute} />
+                  <span className="inline-block ml-1">{attribute}</span>
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+
           {displayType === "table" && (
             <FormControl className="bg-grey-dark">
               <InputLabel id="attribute-select-label">Highlight</InputLabel>
@@ -310,7 +331,7 @@ export default function WeaponsPage({
         )}
       >
         {showInventory && ownedWeapons.length === 0 && (
-          <div className="bg-grey-dark text-beige transition-colors w-full border-b border-beige-inactive border-opacity-50 p-8 text-center rounded-lg">
+          <div className="bg-grey-dark text-beige transition-colors w-full border-b border-beige-inactive/50 p-8 text-center rounded-lg">
             <img
               className="inline-block"
               src="/decorations/fio-confused.png"
@@ -353,22 +374,12 @@ export function WeaponsTable({
   weapons,
   abilitiesLookup,
   onRowClick = undefined,
-  showUnreleasedContent,
   valuedWeaponType = "none",
 }: {
-  weapons: (weapon & {
-    weapon_ability_link: (weapon_ability_link & {
-      weapon_ability: weapon_ability;
-    })[];
-    weapon_skill_link: (weapon_skill_link & {
-      weapon_skill: weapon_skill;
-    })[];
-    weapon_stat: weapon_stat[];
-  })[];
+  weapons: IWeapon[];
   abilitiesLookup;
   onRowClick?;
   title?: string;
-  showUnreleasedContent: boolean;
   valuedWeaponType?: string;
 }) {
   const refiningAbilitiesLookup = {};
@@ -386,11 +397,6 @@ export function WeaponsTable({
     <MaterialTable
       title={title ?? `${weapons.length} weapons in the database.`}
       data={weapons
-        .filter((weapon) => {
-          if (typeof window === "undefined") return true;
-          if (showUnreleasedContent) return true;
-          return new Date() > new Date(weapon.release_time);
-        })
         .map((weap) => ({
           ...weap,
           base_rarity: getBaseRarity({
@@ -406,7 +412,7 @@ export function WeaponsTable({
           type: "string",
           filterPlaceholder: "Search name...",
           render: (weapon) => (
-            <div className="flex items-center gap-x-4 w-80 relative bg-white bg-opacity-5 rounded-lg hover:bg-opacity-20 focus-within:bg-opacity-20 transition">
+            <div className="flex items-center gap-x-4 w-80 relative bg-white/5 rounded-lg hover:bg-white/20 focus-within:bg-white/20 transition">
               <WeaponThumbnail
                 element={weapon.attribute}
                 rarity={weapon.base_rarity}
@@ -779,12 +785,6 @@ export function WeaponsTable({
                 ),
               );
 
-            if (weapon.name.includes("horn")) {
-              console.log(
-                weapon.weapon_ability_link?.[3]?.weapon_ability?.name,
-              );
-            }
-
             return (
               <div
                 className={classNames(
@@ -878,7 +878,8 @@ export function WeaponsTable({
           render: (weapon) => (
             <div className="w-8">
               <Image
-                layout="responsive"
+                width={32}
+                height={32}
                 src={weaponsIcons[weapon.weapon_type]}
                 alt={weapon.weapon_type}
               />
@@ -915,20 +916,10 @@ export function WeaponsTable({
 
 export function WeaponsGrid({
   weapons,
-  showUnreleasedContent,
   isLibrary,
   isSmall = false,
 }: {
-  weapons: (weapon & {
-    weapon_ability_link: (weapon_ability_link & {
-      weapon_ability: weapon_ability;
-    })[];
-    weapon_skill_link: (weapon_skill_link & {
-      weapon_skill: weapon_skill;
-    })[];
-    weapon_stat: weapon_stat[];
-  })[];
-  showUnreleasedContent: boolean;
+  weapons: IWeapon[];
   isLibrary?: boolean;
   isSmall?: boolean;
 }) {
@@ -938,18 +929,13 @@ export function WeaponsGrid({
   return (
     <div
       className={classNames(
-        "relative grid mt-8",
+        "relative grid mt-8 [&>*]:[content-visibility:auto] [&>*]:[contain-intrinsic-size:auto_300px]",
         isSmall
           ? "grid-cols-3 xs:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 gap-4"
           : "grid-cols-2 xs:grid-cols-3 place-items-center md:grid-cols-4 lg:grid-cols-6 gap-8",
       )}
     >
       {weapons
-        .filter((weapon) => {
-          if (typeof window === "undefined") return true;
-          if (showUnreleasedContent) return true;
-          return new Date() > new Date(weapon.release_time);
-        })
         .sort((a, b) => {
           if (isLibrary) {
             return a.weapon_id - b.weapon_id;
@@ -969,12 +955,7 @@ export function WeaponsGrid({
           if (!isSmall) {
             return (
               <div
-                className={classNames(
-                  "relative flex flex-col items-center",
-                  isLibrary && !ownedWeapons.includes(weap.weapon_id)
-                    ? "opacity-50"
-                    : "",
-                )}
+                className="relative flex flex-col items-center"
                 key={weap.weapon_id}
               >
                 <div className="relative flex flex-col items-center justify-center gap-y-2 font-mono mb-2">
@@ -1008,7 +989,7 @@ export function WeaponsGrid({
                       </span>
                     </Link>
                   </div>
-                  <div className="bg-grey-dark border border-beige border-opacity-50 h-12 flex items-center pt-2 justify-center">
+                  <div className="bg-grey-dark border border-beige/50 h-12 flex items-center pt-2 justify-center">
                     <Checkbox
                       label={
                         ownedWeapons.includes(weap.weapon_id)
@@ -1026,12 +1007,7 @@ export function WeaponsGrid({
 
           return (
             <div
-              className={classNames(
-                "relative flex flex-col justify-between items-center",
-                isLibrary && !ownedWeapons.includes(weap.weapon_id)
-                  ? "opacity-50"
-                  : "",
-              )}
+              className="relative flex flex-col justify-between items-center"
               key={weap.weapon_id}
             >
               <div className="relative flex flex-col items-center justify-center gap-y-2 font-mono mb-2">
@@ -1107,6 +1083,86 @@ export function WeaponsSkillsFilters() {
                 isChecked={skills.some((sk) => sk.label === skill.label)}
                 setState={() => toggleSkill(skill)}
               />
+            ))}
+          </div>
+        </div>
+      </Modal>
+    </div>
+  );
+}
+
+export function WeaponsCharactersFilters({
+  characters,
+  label = "Filter weapons by Character",
+}: {
+  characters: character[];
+  label?: string;
+}) {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const filteredCharacters = useWeaponsFilters((state) => state.characters);
+  const toggleCharacter = useWeaponsFilters((state) => state.toggleCharacter);
+
+  return (
+    <div className="md:col-span-2">
+      <Button
+        className="w-full"
+        variant={filteredCharacters.length > 0 ? "contained" : "outlined"}
+        onClick={() => setIsOpen(true)}
+        component="label"
+        startIcon={
+          <img
+            className="h-5 w-auto"
+            height="20"
+            src="https://cdn.nierrein.guide/ui/actor/ch019001/ch019001_01_actor_icon.png"
+            alt="Filter by Character"
+          />
+        }
+      >
+        {(filteredCharacters.length > 0 && (
+          <span>
+            Characters: {filteredCharacters.map((ch) => ch.name).join(", ")}
+          </span>
+        )) || <span>Filter by Characters</span>}
+      </Button>
+      <Modal
+        open={isOpen}
+        onClose={() => setIsOpen(false)}
+        aria-labelledby="modal-modal-title"
+        aria-describedby="modal-modal-description"
+      >
+        <div className="bg-grey-dark p-8 absolute bordered top-0 left-0 md:top-1/2 md:left-1/2 transform md:-translate-x-1/2 md:-translate-y-1/2 w-full md:max-w-3xl space-y-8 overflow-y-auto pt-12 md:pt-8">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="flex items-center gap-x-2 text-2xl">
+                <MdFilterAlt /> {label}
+              </h3>
+            </div>
+            <button className="btn" onClick={() => setIsOpen(false)}>
+              Close
+            </button>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            {characters.map((character) => (
+              <div
+                key={character.character_id}
+                className="flex gap-x-2 items-center"
+              >
+                <img
+                  height="36"
+                  width="32"
+                  className="h-auto w-8"
+                  src={`${CDN_URL}${character.image_path}`}
+                  alt={character.name}
+                />
+                <Checkbox
+                  label={character.name}
+                  isChecked={filteredCharacters.some(
+                    (ch) => ch.name === character.name,
+                  )}
+                  setState={() => toggleCharacter(character)}
+                />
+              </div>
             ))}
           </div>
         </div>

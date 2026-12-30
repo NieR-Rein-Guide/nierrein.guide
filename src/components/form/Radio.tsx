@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import React, { Dispatch, SetStateAction } from "react";
+import React, { Dispatch, SetStateAction, type JSX } from "react";
 import SVG from "react-inlinesvg";
 
 interface CheckboxProps {

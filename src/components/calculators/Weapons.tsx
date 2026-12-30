@@ -1,6 +1,6 @@
-import { memo, useState, useEffect } from "react";
+import { memo, useState, useEffect, type JSX } from "react";
 import WeaponThumbnail from "@components/WeaponThumbnail";
-import Image from "next/legacy/image";
+import Image from "next/image";
 
 class Material {
   name: string;
@@ -175,7 +175,7 @@ function WeaponCalculator(): JSX.Element {
             Base Rarity:
             <input
               value={weaponRarity}
-              className="text-2xl h-8 w-20 px-2 bg-grey-dark border-b border-dotted border-beige-light border-opacity-50"
+              className="text-2xl h-8 w-20 px-2 bg-grey-dark border-b border-dotted border-beige-light/50"
               type="number"
               placeholder="0"
               min="2"
@@ -198,7 +198,7 @@ function WeaponCalculator(): JSX.Element {
               Current Level:
               <input
                 value={currentWeaponLevel}
-                className="text-2xl h-8 w-20 px-2 bg-grey-dark border-b border-dotted border-beige-light border-opacity-50"
+                className="text-2xl h-8 w-20 px-2 bg-grey-dark border-b border-dotted border-beige-light/50"
                 type="number"
                 placeholder="0"
                 min="1"
@@ -214,7 +214,7 @@ function WeaponCalculator(): JSX.Element {
               Target Level:
               <input
                 value={targetWeaponLevel}
-                className="text-2xl h-8 w-20 px-2 bg-grey-dark border-b border-dotted border-beige-light border-opacity-50"
+                className="text-2xl h-8 w-20 px-2 bg-grey-dark border-b border-dotted border-beige-light/50"
                 type="number"
                 placeholder="0"
                 min="1"

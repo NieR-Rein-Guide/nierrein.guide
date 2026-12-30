@@ -1,14 +1,17 @@
+"use client";
+
 import weaponsIcons from "@utils/weaponsIcons";
 import RARITY from "@utils/rarity";
 import classNames from "classnames";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import SVG from "react-inlinesvg";
 import Link from "next/link";
 import WeaponThumbnail from "./WeaponThumbnail";
 import getBaseRarity from "@utils/getBaseRarity";
-import { weapon } from "@prisma/client";
+import { weapon } from "@generated/prisma-dump/client";
 import Element from "@components/Element";
-import { ElementTypes } from "@models/types";
+import type { ElementTypes } from "@models/types";
+import { useState, type JSX } from "react";
 
 type WeaponType = "SWORD" | "BIG_SWORD" | "SPEAR" | "FIST" | "STAFF" | "GUN";
 
@@ -45,6 +48,7 @@ export default function CostumeThumbnail({
   weapon,
   attribute,
 }: CostumeThumbnailProps): JSX.Element {
+  const [isImageLoaded, setIsImageLoaded] = useState(false);
   const costumeRarity = typeof rarity === "number" ? rarity : RARITY[rarity];
   const emptyBackground = isLarge
     ? "/decorations/costume_empty_large.png"
@@ -64,7 +68,6 @@ export default function CostumeThumbnail({
         <div className="mt-1 ml-1">
           <Image
             className="z-10 pointer-events-none"
-            layout="fixed"
             width={148}
             height={328}
             src={`/decorations/corners_rarity_${costumeRarity}_large.png`}
@@ -110,15 +113,18 @@ export default function CostumeThumbnail({
           }}
         >
           <Image
-            layout="fill"
-            objectFit="cover"
-            objectPosition="top"
-            className={classNames("z-0", imgClasses)}
+            fill
+            sizes="156px"
+            style={{ objectFit: "cover", objectPosition: "top" }}
+            className={classNames(
+              "z-0 transition-opacity duration-500 ease-out",
+              isImageLoaded ? "opacity-100" : "opacity-0",
+              imgClasses,
+            )}
             src={src}
             alt={alt}
-            placeholder="blur"
             loading="lazy"
-            blurDataURL="/decorations/corners_rarity_4.png"
+            onLoad={() => setIsImageLoaded(true)}
           />
         </div>
       </div>
@@ -143,7 +149,8 @@ export default function CostumeThumbnail({
       {src && (
         <Image
           className="z-10"
-          layout="fill"
+          fill
+          sizes="80px"
           src={`/decorations/corners_rarity_${costumeRarity}.png`}
           alt=""
         />
@@ -156,7 +163,7 @@ export default function CostumeThumbnail({
             left: "1px",
           }}
         >
-          <Image layout="fill" src={weaponsIcons[weaponType]} alt={alt} />
+          <Image fill sizes="24px" src={weaponsIcons[weaponType]} alt={alt} />
         </div>
       )}
       {attribute && (
@@ -173,8 +180,9 @@ export default function CostumeThumbnail({
 
       <Image
         className={classNames("z-0 absolute top-0", imgClasses)}
-        layout="fill"
-        objectFit="contain"
+        fill
+        sizes="80px"
+        style={{ objectFit: "contain" }}
         src={src ?? emptyBackground}
         alt={alt}
       />

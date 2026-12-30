@@ -1,6 +1,6 @@
 import CostumeThumbnail from "@components/CostumeThumbnail";
-import { memo, useEffect, useState } from "react";
-import Image from "next/legacy/image";
+import { memo, useEffect, useState, type JSX } from "react";
+import Image from "next/image";
 
 class Material {
   name: string;
@@ -177,7 +177,7 @@ function CharacterCalculator(): JSX.Element {
             Base Rarity:
             <input
               value={characterRarity}
-              className="text-2xl h-8 w-20 px-2 bg-grey-dark border-b border-dotted border-beige-light border-opacity-50"
+              className="text-2xl h-8 w-20 px-2 bg-grey-dark border-b border-dotted border-beige-light/50"
               type="number"
               placeholder="0"
               min="2"
@@ -200,7 +200,7 @@ function CharacterCalculator(): JSX.Element {
               Current Level:
               <input
                 value={currentCharacterLevel}
-                className="text-2xl h-8 w-20 px-2 bg-grey-dark border-b border-dotted border-beige-light border-opacity-50"
+                className="text-2xl h-8 w-20 px-2 bg-grey-dark border-b border-dotted border-beige-light/50"
                 type="number"
                 placeholder="0"
                 min="1"
@@ -216,7 +216,7 @@ function CharacterCalculator(): JSX.Element {
               Target Level:
               <input
                 value={targetCharacterLevel}
-                className="text-2xl h-8 w-20 px-2 bg-grey-dark border-b border-dotted border-beige-light border-opacity-50"
+                className="text-2xl h-8 w-20 px-2 bg-grey-dark border-b border-dotted border-beige-light/50"
                 type="number"
                 placeholder="0"
                 min="1"

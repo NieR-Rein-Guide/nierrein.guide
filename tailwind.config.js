@@ -44,7 +44,7 @@ module.exports = {
       },
       fontFamily: {
         display: [
-          "Cormorant",
+          "var(--font-cormorant)",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
@@ -53,7 +53,7 @@ module.exports = {
           "sans-serif",
         ],
         labor: [
-          "Noto Sans",
+          "var(--font-noto-sans)",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
@@ -98,16 +98,7 @@ module.exports = {
       ...defaultTheme.screens,
     },
   },
-  variants: {
-    extend: {
-      scale: ["group-hover"],
-      translate: ["group-hover"],
-      brightness: ["hover"],
-    },
-  },
   plugins: [
     require("tailwindcss-easing"),
-    require("@tailwindcss/line-clamp"),
-    require("@tailwindcss/aspect-ratio"),
   ],
 };

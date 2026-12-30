@@ -1,0 +1,61 @@
+import type { Metadata } from "next";
+import Script from "next/script";
+import { Cormorant, Noto_Sans } from "next/font/google";
+import type { JSX } from "react";
+import "@styles/index.scss";
+import Providers from "./providers";
+import { env } from "../env";
+import { SITE_URL } from "@config/constants";
+import { CurrentDateProvider } from "@components/CurrentDateProvider";
+
+const cormorant = Cormorant({
+  subsets: ["latin"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+const notoSans = Noto_Sans({
+  subsets: ["latin"],
+  variable: "--font-noto-sans",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  manifest: "/app.webmanifest",
+  icons: {
+    icon: "/favicon.png",
+    apple: "/favicon.png",
+  },
+};
+
+export default async function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>): Promise<JSX.Element> {
+  return (
+    <html
+      lang="en"
+      className={`${cormorant.variable} ${notoSans.variable}`}
+    >
+      <head>
+        <link rel="shortcut icon" href="/favicon.png" />
+        <link rel="apple-touch-icon" sizes="64x64" href="/favicon.png" />
+        <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+      </head>
+      <body>
+        <CurrentDateProvider>
+          <Providers>{children}</Providers>
+        </CurrentDateProvider>
+        {env.NODE_ENV === "production" && (
+          <Script
+            async
+            defer
+            data-website-id="08a4d8e2-bbe0-42bf-bbc1-ecb59d36402b"
+            src="https://umami.keziahmoselle.fr/script.js"
+            strategy="afterInteractive"
+          />
+        )}
+      </body>
+    </html>
+  );
+}

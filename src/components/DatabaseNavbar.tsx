@@ -1,5 +1,7 @@
+"use client";
+
 import { useSettingsStore } from "@store/settings";
-import { useRouter } from "next/router";
+import { usePathname } from "next/navigation";
 import * as Popover from "@radix-ui/react-popover";
 
 import loadoutsIcon from "../../public/icons/loadout.png";
@@ -12,10 +14,12 @@ import emblemsIcon from "../../public/icons/emblems.png";
 import storiesIcon from "../../public/icons/stories.png";
 import noticesIcon from "../../public/icons/notices.png";
 import eventsIcon from "../../public/icons/events.png";
-import { Button } from "@mui/material";
+import Button from "@mui/material/Button";
 import Checkbox from "./form/Checkbox";
 import { FiFilter } from "react-icons/fi";
 import { useCostumesFilters } from "@store/costumes-filters";
+
+import type { JSX } from "react";
 
 const SUPPORTED_MULTIPLE_DISPLAY = ["/characters", "/weapons"];
 
@@ -79,19 +83,16 @@ export default function DatabaseNavbar({
   children?: JSX.Element[] | JSX.Element;
   middleChildren?: JSX.Element[] | JSX.Element;
 }) {
-  const router = useRouter();
+  const pathname = usePathname();
   const databaseDisplayType = useSettingsStore(
     (state) => state.databaseDisplayType,
-  );
-  const setDatabaseDisplayType = useSettingsStore(
-    (state) => state.setDatabaseDisplayType,
   );
   const order = useSettingsStore((state) => state.order);
   const setOrder = useSettingsStore((state) => state.setOrder);
   const hasFilters = useCostumesFilters((state) => state.computed.hasFilters);
   const activeCount = useCostumesFilters((state) => state.computed.activeCount);
 
-  if (SUPPORTED_MULTIPLE_DISPLAY.includes(router.asPath)) {
+  if (SUPPORTED_MULTIPLE_DISPLAY.includes(pathname)) {
     return (
       <div className="flex flex-col gap-y-4">
         <div className="flex items-center flex-col-reverse gap-y-4 sm:flex-row justify-between mb-2">
@@ -112,7 +113,7 @@ export default function DatabaseNavbar({
                 </Popover.Trigger>
                 <Popover.Portal>
                   <Popover.Content
-                    className="PopoverContent bg-grey-dark border border-beige border-opacity-50 p-4"
+                    className="PopoverContent bg-grey-dark border border-beige/50 p-4"
                     sideOffset={5}
                   >
                     <div className="grid md:grid-cols-2 gap-2 max-w-xl">

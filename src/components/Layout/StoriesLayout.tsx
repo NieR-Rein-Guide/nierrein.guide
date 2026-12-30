@@ -1,6 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import classNames from "classnames";
-import { useRouter } from "next/router";
+import { usePathname } from "next/navigation";
+
+import type { JSX } from "react";
 
 const ITEMS = [
   {
@@ -58,7 +62,7 @@ const ITEMS = [
 ];
 
 export default function StoriesLayout({ children }): JSX.Element {
-  const router = useRouter();
+  const pathname = usePathname();
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
@@ -69,7 +73,7 @@ export default function StoriesLayout({ children }): JSX.Element {
             href={item.href}
             className={classNames(
               "flex items-center justify-center text-center p-4 transition-colors ease-out-cubic relative bordered",
-              router.asPath.includes(item.href)
+              pathname.includes(item.href)
                 ? "active bg-beige active"
                 : "bg-grey-lighter"
             )}
@@ -77,7 +81,7 @@ export default function StoriesLayout({ children }): JSX.Element {
             <span
               className={classNames(
                 "font-display font-bold text-xl tracking-wider transition-colors ease-out-cubic",
-                router.asPath.includes(item.href)
+                pathname.includes(item.href)
                   ? "text-grey-lighter"
                   : "text-beige"
               )}

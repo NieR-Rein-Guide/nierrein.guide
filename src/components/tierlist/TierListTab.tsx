@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import * as Tabs from "@radix-ui/react-tabs";
 import classNames from "classnames";
 
@@ -18,16 +19,12 @@ export default function TierlistTab({
     <Tabs.Trigger
       value={index?.toString()}
       className={classNames(
-        "p-4 transition-colors ease-out-cubic relative bordered",
+        "p-4 transition-colors ease-out-cubic relative bordered cursor-pointer",
         className
       )}
       style={style}
     >
-      <span
-        className={classNames(
-          "font-display font-bold text-xl tracking-wider transition-colors ease-out-cubic line-clamp-1"
-        )}
-      >
+      <span className="font-display font-bold text-xl tracking-wider transition-colors ease-out-cubic line-clamp-1">
         {children}
       </span>
     </Tabs.Trigger>

@@ -1,8 +1,11 @@
 import { CDN_URL } from "@config/constants";
-import { Autocomplete, Box, TextField } from "@mui/material";
-import { character } from "@prisma/client";
-import { useSettingsStore } from "@store/settings";
+import Autocomplete from "@mui/material/Autocomplete";
+import Box from "@mui/material/Box";
+import TextField from "@mui/material/TextField";
+import { character } from "@generated/prisma-dump/client";
 import classNames from "classnames";
+
+import type { JSX } from "react";
 
 interface CostumeSelectRow {
   title: string;
@@ -29,18 +32,11 @@ export default function CostumeSelect({
   label?: string;
   classes?: string | string[];
 }): JSX.Element {
-  const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent
-  );
-
   return (
     <Autocomplete
       onChange={onSelect}
       className={classNames(classes)}
-      options={costumes.filter((costume) => {
-        if (showUnreleasedContent) return true;
-        return new Date() > new Date(costume.release_time);
-      })}
+      options={costumes}
       autoHighlight
       groupBy={(costume) => costume.character.name}
       getOptionLabel={(option) =>
@@ -64,9 +60,12 @@ export default function CostumeSelect({
         <TextField
           {...params}
           label={label}
-          inputProps={{
-            ...params.inputProps,
-            autoComplete: "new-password", // disable autocomplete and autofill
+          slotProps={{
+            ...params.slotProps,
+            htmlInput: {
+              ...params.slotProps.htmlInput,
+              autoComplete: "new-password", // disable autocomplete and autofill
+            },
           }}
         />
       )}

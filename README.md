@@ -30,10 +30,10 @@ You can join our Discord server to chat and contribute : https://discord.gg/swgH
 
 #### Front-end
 
-- [React 18](https://reactjs.org/)
-- [Next.js 13](https://nextjs.org/)
+- [React 19](https://reactjs.org/)
+- [Next.js 16](https://nextjs.org/)
 - [TypeScript](https://www.typescriptlang.org/)
-- [TailwindCSS](https://tailwindcss.com/)
+- [TailwindCSS 4](https://tailwindcss.com/)
 
 #### Back-end
 
@@ -50,7 +50,7 @@ You can join our Discord server to chat and contribute : https://discord.gg/swgH
 
 ### Requirements
 
-- Node.js (>18.13.x)
+- Node.js (^20.19.0 || ^22.12.0 || >=24.0.0)
 
 1. Copy the `.env.example` file to `.env`
 

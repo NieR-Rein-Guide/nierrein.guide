@@ -1,5 +1,8 @@
+import type { JSX } from "react";
 import { CDN_URL } from "@config/constants";
-import { Autocomplete, Box, TextField } from "@mui/material";
+import Autocomplete from "@mui/material/Autocomplete";
+import Box from "@mui/material/Box";
+import TextField from "@mui/material/TextField";
 import {
   weapon,
   weapon_ability,
@@ -7,8 +10,7 @@ import {
   weapon_skill,
   weapon_skill_link,
   weapon_stat,
-} from "@prisma/client";
-import { useSettingsStore } from "@store/settings";
+} from "@generated/prisma-dump/client";
 import classNames from "classnames";
 
 type WeaponSelectRow = weapon & {
@@ -40,19 +42,12 @@ export default function WeaponSelect({
   classes?: string | string[];
   defaultValue?: WeaponSelectRow;
 }): JSX.Element {
-  const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent
-  );
-
   return (
     <Autocomplete
       value={defaultValue}
       onChange={onSelect}
       className={classNames(classes)}
-      options={weapons.filter((weapon) => {
-        if (showUnreleasedContent) return true;
-        return new Date() > new Date(weapon.release_time);
-      })}
+      options={weapons}
       autoHighlight
       groupBy={(weapon) => weapon.weapon_type}
       getOptionLabel={(option) =>
@@ -77,9 +72,12 @@ export default function WeaponSelect({
         <TextField
           {...params}
           label={label}
-          inputProps={{
-            ...params.inputProps,
-            autoComplete: "new-password", // disable autocomplete and autofill
+          slotProps={{
+            ...params.slotProps,
+            htmlInput: {
+              ...params.slotProps.htmlInput,
+              autoComplete: "new-password", // disable autocomplete and autofill
+            },
           }}
         />
       )}

@@ -1,9 +1,10 @@
 import prisma from "@libs/prisma";
+import { cachedPrismaRead, normalizeCacheValue } from "@libs/cached-prisma";
 import tierlistSubjugation from "../data/tierlist_subjugation.json";
 import { FEATURED_TIERLISTS } from "@config/constants";
-import { tiers, tiers_items } from "@prisma/client-nrg";
+import { tiers, tiers_items } from "@generated/prisma-nrg/client";
 
-export async function getTierlist(where) {
+async function findTierlist(where) {
   const tierlist = await prisma.nrg.tierlists.findFirst({
     where,
     select: {
@@ -16,6 +17,8 @@ export async function getTierlist(where) {
       slug: true,
       attribute: true,
       votes: true,
+      edit_key: true,
+      is_unlisted: true,
       tiers: {
         include: {
           tiers_items: true,
@@ -24,14 +27,15 @@ export async function getTierlist(where) {
     },
   });
 
+  if (!tierlist) return { tierlist: null, items: [] };
+
   let items = [];
-  const ids = [];
-  for (const tier of tierlist.tiers) {
-    ids.push(...tier.tiers_items.map((tier) => tier.item_id));
-  }
+  const ids = tierlist.tiers.flatMap((tier) =>
+    tier.tiers_items.map((item) => item.item_id),
+  );
 
   if (tierlist.type === "costumes") {
-    items = await prisma.dump.costume.findMany({
+    items = await cachedPrismaRead("dump", "costume", "findMany", {
       include: {
         character: true,
         costume_stat: {
@@ -50,7 +54,7 @@ export async function getTierlist(where) {
   }
 
   if (tierlist.type === "weapons") {
-    items = await prisma.dump.weapon.findMany({
+    items = await cachedPrismaRead("dump", "weapon", "findMany", {
       where: {
         weapon_id: {
           in: ids,
@@ -70,20 +74,40 @@ export async function getTierlist(where) {
   return { tierlist, items };
 }
 
+async function getTierlistCached(where) {
+  // Cache removed — Next.js 16 "use cache" serialization caused
+  // RangeError: Maximum call stack size exceeded with Prisma 7 objects.
+  // Normalize raw Prisma 7 results to plain objects in a single pass
+  // (BigInt -> string, class instances -> toJSON) instead of a
+  // JSON.stringify/parse round-trip. Dates stay as Date objects,
+  // which the RSC serializer handles natively.
+  const result = await findTierlist(where);
+  return normalizeCacheValue(result) as Awaited<ReturnType<typeof findTierlist>>;
+}
+
+export async function getTierlist(where) {
+  return getTierlistCached(where);
+}
+
+// The builder/edit endpoint must always read current nrg data and edit keys.
+export async function getUncachedTierlist(where) {
+  return findTierlist(where);
+}
+
 async function getTiers() {
   const pveTierlists = await Promise.all(
     FEATURED_TIERLISTS.pve.map((tierlist_id) =>
       getTierlist({
         tierlist_id,
-      })
-    )
+      }),
+    ),
   );
   const pvpTierlists = await Promise.all(
     FEATURED_TIERLISTS.pvp.map((tierlist_id) =>
       getTierlist({
         tierlist_id,
-      })
-    )
+      }),
+    ),
   );
 
   /**

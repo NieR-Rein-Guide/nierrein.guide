@@ -1,10 +1,12 @@
+"use client";
+
 import { LOADOUT_TYPES } from "../store/loadout";
 import Link from "next/link";
 import Element from "./Element";
-import { loadouts } from "@prisma/client-nrg";
-import { Chip } from "@mui/material";
+import { loadouts } from "@generated/prisma-nrg/client";
+import Chip from "@mui/material/Chip";
 import axios from "axios";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import { FiThumbsUp } from "react-icons/fi";
 import Tooltip from "@mui/material/Tooltip";
 import { useLoadoutsVotes } from "@store/votes";
@@ -35,9 +37,7 @@ export default function LoadoutListinItem({
 
     addVote(loadout_id);
 
-    router.replace(router.asPath, undefined, {
-      scroll: false,
-    });
+    router.refresh();
   }
 
   return (
@@ -64,7 +64,7 @@ export default function LoadoutListinItem({
       <p className="text-xs text-beige mt-1 truncate">{description}</p>
 
       <div className="flex justify-between mt-4">
-        <div className="flex items-center text-sm px-2 bg-grey-lighter text-beige border border-beige-inactive border-opacity-50">
+        <div className="flex items-center text-sm px-2 bg-grey-lighter text-beige border border-beige-inactive/50">
           <span>{LOADOUT_TYPES[type].label}</span>
         </div>
 

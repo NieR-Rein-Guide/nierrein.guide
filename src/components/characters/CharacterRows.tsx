@@ -1,9 +1,9 @@
 import { CDN_URL } from "@config/constants";
-import React from "react";
+import React, { type JSX } from "react";
 import slug from "slugg";
-import { character } from "@prisma/client";
+import { character } from "@generated/prisma-dump/client";
 import { useSettingsStore } from "@store/settings";
-import { Tooltip } from "@mui/material";
+import Tooltip from "@mui/material/Tooltip";
 
 export function CharacterDiamond({
   character,

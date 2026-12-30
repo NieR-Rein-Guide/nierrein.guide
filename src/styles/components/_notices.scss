@@ -1,6 +1,6 @@
 .notice__body {
   section {
-    @apply bg-grey-dark border border-beige-inactive border-opacity-30 py-8;
+    @apply bg-grey-dark border border-beige-inactive/30 py-8;
   }
 
   img {

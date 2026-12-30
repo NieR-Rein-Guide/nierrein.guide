@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import homeIcon from "../../public/icons/home.png";
 import guidesIcon from "../../public/icons/guides.png";
 import loadoutsIcon from "../../public/icons/loadout.png";
@@ -263,7 +264,7 @@ export const GAME_TIMEZONE = "Pacific/Pitcairn";
 /**
  * URLs
  */
-export const CDN_URL = "https://assets.nierrein.guide/";
+export const CDN_URL = "https://cdn.nierrein.guide/";
 export const SITE_URL = "https://nierrein.guide";
 export const DISCORD_URL = "https://discord.gg/swgHJJdt7f";
 export const TWITTER_URL = "https://twitter.com/NierReinGuide";
@@ -547,7 +548,7 @@ export const STONE_TOWER_MONUMENT_SLABS = {
         description:
           "Grants a 2% greater chance that your normal attacks will be a 3-chain.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability300008/ability300008_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability300008/ability300008_standard.png",
       },
     ],
   },
@@ -565,7 +566,7 @@ export const STONE_TOWER_MONUMENT_SLABS = {
         description:
           "Grants a 2% greater chance that your normal attacks will be a 3-chain.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability300008/ability300008_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability300008/ability300008_standard.png",
       },
       {
         name: "Discipline (x4)",
@@ -573,7 +574,7 @@ export const STONE_TOWER_MONUMENT_SLABS = {
         description:
           "Grants a 2% greater chance that your normal attacks will be a 4-chain.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability300008/ability300008_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability300008/ability300008_standard.png",
       },
     ],
   },
@@ -591,7 +592,7 @@ export const STONE_TOWER_MONUMENT_SLABS = {
         description:
           "Grants a 5% greater chance that your normal attacks will be a 3-chain.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability300008/ability300008_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability300008/ability300008_standard.png",
       },
       {
         name: "Discipline (x4)",
@@ -599,7 +600,7 @@ export const STONE_TOWER_MONUMENT_SLABS = {
         description:
           "Grants a 5% greater chance that your normal attacks will be a 4-chain.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability300008/ability300008_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability300008/ability300008_standard.png",
       },
       {
         name: "Discipline (x5)",
@@ -607,7 +608,7 @@ export const STONE_TOWER_MONUMENT_SLABS = {
         description:
           "Grants a 4% greater chance that your normal attacks will be a 5-chain.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability300008/ability300008_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability300008/ability300008_standard.png",
       },
     ],
   },
@@ -638,7 +639,7 @@ export const CURSED_GOD_MONUMENT_SLABS = {
         description:
           "Increases the stats of equipped fire-affinity weapons by 3%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability100012/ability100012_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability100012/ability100012_standard.png",
       },
       {
         name: "Icewater Rush",
@@ -646,7 +647,7 @@ export const CURSED_GOD_MONUMENT_SLABS = {
         description:
           "Increases the stats of equipped water-affinity weapons by 3%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability100013/ability100013_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability100013/ability100013_standard.png",
       },
       {
         name: "Whirldwind Rush",
@@ -654,7 +655,7 @@ export const CURSED_GOD_MONUMENT_SLABS = {
         description:
           "Increases the stats of equipped wind-affinity weapons by 3%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability100014/ability100014_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability100014/ability100014_standard.png",
       },
       {
         name: "Luminous Rush",
@@ -662,7 +663,7 @@ export const CURSED_GOD_MONUMENT_SLABS = {
         description:
           "Increases the stats of equipped light-affinity weapons by 3%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability100015/ability100015_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability100015/ability100015_standard.png",
       },
       {
         name: "Void Rush",
@@ -670,42 +671,42 @@ export const CURSED_GOD_MONUMENT_SLABS = {
         description:
           "Increases the stats of equipped dark-affinity weapons by 3%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability100016/ability100016_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability100016/ability100016_standard.png",
       },
       {
         name: "Blaze Boon",
         level: 3,
         description: "Fire damage dealt up by 3%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability200001/ability200001_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability200001/ability200001_standard.png",
       },
       {
         name: "Liquid Boon",
         level: 3,
         description: "Water damage dealt up by 3%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability200002/ability200002_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability200002/ability200002_standard.png",
       },
       {
         name: "Tempest Boon",
         level: 3,
         description: "Increase wind damage by 3%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability200003/ability200003_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability200003/ability200003_standard.png",
       },
       {
         name: "Lucid Boon",
         level: 3,
         description: "Increase light damage by 3%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability200004/ability200004_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability200004/ability200004_standard.png",
       },
       {
         name: "Void Boon",
         level: 3,
         description: "Dark damage dealt up by 3%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability200005/ability200005_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability200005/ability200005_standard.png",
       },
     ],
   },
@@ -723,7 +724,7 @@ export const CURSED_GOD_MONUMENT_SLABS = {
         description:
           "Increases the stats of equipped fire-affinity weapons by 6%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability100012/ability100012_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability100012/ability100012_standard.png",
       },
       {
         name: "Icewater Rush",
@@ -731,7 +732,7 @@ export const CURSED_GOD_MONUMENT_SLABS = {
         description:
           "Increases the stats of equipped water-affinity weapons by 6%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability100013/ability100013_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability100013/ability100013_standard.png",
       },
       {
         name: "Whirldwind Rush",
@@ -739,7 +740,7 @@ export const CURSED_GOD_MONUMENT_SLABS = {
         description:
           "Increases the stats of equipped wind-affinity weapons by 6%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability100014/ability100014_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability100014/ability100014_standard.png",
       },
       {
         name: "Luminous Rush",
@@ -747,7 +748,7 @@ export const CURSED_GOD_MONUMENT_SLABS = {
         description:
           "Increases the stats of equipped light-affinity weapons by 6%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability100015/ability100015_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability100015/ability100015_standard.png",
       },
       {
         name: "Void Rush",
@@ -755,42 +756,42 @@ export const CURSED_GOD_MONUMENT_SLABS = {
         description:
           "Increases the stats of equipped dark-affinity weapons by 6%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability100016/ability100016_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability100016/ability100016_standard.png",
       },
       {
         name: "Blaze Boon",
         level: 6,
         description: "Fire damage dealt up by 6%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability200001/ability200001_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability200001/ability200001_standard.png",
       },
       {
         name: "Liquid Boon",
         level: 6,
         description: "Water damage dealt up by 6%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability200002/ability200002_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability200002/ability200002_standard.png",
       },
       {
         name: "Tempest Boon",
         level: 6,
         description: "Increase wind damage by 6%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability200003/ability200003_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability200003/ability200003_standard.png",
       },
       {
         name: "Lucid Boon",
         level: 6,
         description: "Increase light damage by 6%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability200004/ability200004_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability200004/ability200004_standard.png",
       },
       {
         name: "Void Boon",
         level: 6,
         description: "Dark damage dealt up by 6%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability200005/ability200005_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability200005/ability200005_standard.png",
       },
     ],
   },
@@ -808,7 +809,7 @@ export const CURSED_GOD_MONUMENT_SLABS = {
         description:
           "Increases the stats of equipped fire-affinity weapons by 9%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability100012/ability100012_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability100012/ability100012_standard.png",
       },
       {
         name: "Icewater Rush",
@@ -816,7 +817,7 @@ export const CURSED_GOD_MONUMENT_SLABS = {
         description:
           "Increases the stats of equipped water-affinity weapons by 9%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability100013/ability100013_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability100013/ability100013_standard.png",
       },
       {
         name: "Whirldwind Rush",
@@ -824,7 +825,7 @@ export const CURSED_GOD_MONUMENT_SLABS = {
         description:
           "Increases the stats of equipped wind-affinity weapons by 9%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability100014/ability100014_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability100014/ability100014_standard.png",
       },
       {
         name: "Luminous Rush",
@@ -832,7 +833,7 @@ export const CURSED_GOD_MONUMENT_SLABS = {
         description:
           "Increases the stats of equipped light-affinity weapons by 9%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability100015/ability100015_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability100015/ability100015_standard.png",
       },
       {
         name: "Void Rush",
@@ -840,42 +841,42 @@ export const CURSED_GOD_MONUMENT_SLABS = {
         description:
           "Increases the stats of equipped dark-affinity weapons by 9%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability100016/ability100016_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability100016/ability100016_standard.png",
       },
       {
         name: "Blaze Boon",
         level: 9,
         description: "Fire damage dealt up by 9%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability200001/ability200001_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability200001/ability200001_standard.png",
       },
       {
         name: "Liquid Boon",
         level: 9,
         description: "Water damage dealt up by 9%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability200002/ability200002_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability200002/ability200002_standard.png",
       },
       {
         name: "Tempest Boon",
         level: 9,
         description: "Increase wind damage by 9%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability200003/ability200003_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability200003/ability200003_standard.png",
       },
       {
         name: "Lucid Boon",
         level: 9,
         description: "Increase light damage by 9%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability200004/ability200004_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability200004/ability200004_standard.png",
       },
       {
         name: "Void Boon",
         level: 9,
         description: "Dark damage dealt up by 9%.",
         icon_url:
-          "https://assets.nierrein.guide/ui/ability/ability200005/ability200005_standard.png",
+          "https://cdn.nierrein.guide/ui/ability/ability200005/ability200005_standard.png",
       },
     ],
   },

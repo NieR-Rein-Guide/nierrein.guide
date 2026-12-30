@@ -1,14 +1,17 @@
+"use client";
+
 import Link from "next/link";
 import Element from "./Element";
-import { tierlists } from "@prisma/client-nrg";
-import { Chip } from "@mui/material";
+import { tierlists } from "@generated/prisma-nrg/client";
+import Chip from "@mui/material/Chip";
 import axios from "axios";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import { FiThumbsUp } from "react-icons/fi";
 import Tooltip from "@mui/material/Tooltip";
 import { useTierlistsVotes } from "@store/tierlist-votes";
-import { formatDistanceToNow } from "date-fns";
-import Image from "next/legacy/image";
+import { formatDistance } from "date-fns";
+import { useCurrentDate } from "@components/CurrentDateProvider";
+import Image from "next/image";
 import { CDN_URL } from "@config/constants";
 
 export default function TierlistListingItem({
@@ -18,9 +21,9 @@ export default function TierlistListingItem({
   type,
   slug,
   votes,
-  created_at,
   updated_at,
 }: tierlists) {
+  const currentDate = useCurrentDate();
   const router = useRouter();
   const localVotes = useTierlistsVotes((state) => state.votes);
   const addVote = useTierlistsVotes((state) => state.addVote);
@@ -38,9 +41,7 @@ export default function TierlistListingItem({
 
     addVote(tierlist_id);
 
-    router.replace(router.asPath, undefined, {
-      scroll: false,
-    });
+    router.refresh();
   }
 
   return (
@@ -66,7 +67,7 @@ export default function TierlistListingItem({
       <h3 className="text-xl truncate md:pr-12">{title}</h3>
 
       <div className="flex justify-between mt-4">
-        <div className="flex items-center justify-center w-7 h-7 bg-grey-lighter text-beige border border-beige-inactive border-opacity-50 rounded-full">
+        <div className="flex items-center justify-center w-7 h-7 bg-grey-lighter text-beige border border-beige-inactive/50 rounded-full">
           {type === "costumes" && (
             <Image
               src={`${CDN_URL}ui/character/character001004/character001004_standard.png`}
@@ -111,7 +112,7 @@ export default function TierlistListingItem({
 
         <p className="text-xs text-beige">
           updated{" "}
-          {formatDistanceToNow(new Date(updated_at), {
+          {formatDistance(new Date(updated_at), currentDate, {
             addSuffix: true,
           })}
         </p>
@@ -121,10 +122,9 @@ export default function TierlistListingItem({
         href={`/tierlist/${slug}`}
         passHref
         title={title}
-        className="absolute inset-0 z-10">
-
+        className="absolute inset-0 z-10"
+      >
         <span className="sr-only">See more about {title}</span>
-
       </Link>
     </div>
   );

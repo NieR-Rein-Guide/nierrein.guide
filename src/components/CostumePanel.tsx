@@ -13,9 +13,9 @@ import {
   debris,
   emblem,
   weapon,
-} from "@prisma/client";
-import { Event } from "@models/types";
-import Image from "next/legacy/image";
+} from "@generated/prisma-dump/client";
+import type { Event } from "@models/types";
+import Image from "next/image";
 import weaponsIcons from "@utils/weaponsIcons";
 import classNames from "classnames";
 import { CDN_URL } from "@config/constants";
@@ -81,7 +81,7 @@ export function CostumePanel({ costumeId }) {
   return (
     <div
       className={classNames(
-        "costume-panel relative h-full bg-grey-dark border border-beige border-opacity-50 rounded-tl-3xl rounded-tr-3xl p-4 max-w-sm overflow-y-auto",
+        "costume-panel relative h-full bg-grey-dark border border-beige/50 rounded-tl-3xl rounded-tr-3xl p-4 max-w-sm overflow-y-auto",
         isCollapsed ? "max-h-24" : "max-h-[550px]"
       )}
     >
@@ -111,7 +111,7 @@ export function CostumePanel({ costumeId }) {
           <div className="flex w-64">
             <CostumeThumbnail
               href={`/characters/${costume.character.slug}/${costume.slug}`}
-              src={`${CDN_URL}${costume.image_path_base}standard.png`}
+              src={`${CDN_URL}${costume.image_path_base}battle.png`}
               alt={costume.title}
               weaponType={costume.weapon_type}
               rarity={costume.rarity}
@@ -121,7 +121,8 @@ export function CostumePanel({ costumeId }) {
               <span className="inline-flex items-center gap-x-2">
                 <span className="inline-block w-8">
                   <Image
-                    layout="responsive"
+                    width={32}
+                    height={32}
                     src={weaponsIcons[costume.weapon_type]}
                     alt={costume.weapon_type}
                   />
@@ -158,7 +159,6 @@ export function CostumePanel({ costumeId }) {
                 <SVG src="/decorations/frame.svg" className="h-16 w-16" />
                 <div className="h-8 w-8 absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
                   <Image
-                    layout="fixed"
                     width={32}
                     height={32}
                     alt=""

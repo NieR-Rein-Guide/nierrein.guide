@@ -1,8 +1,8 @@
-import prisma from "@libs/prisma";
-import alterWeaponToAddCostume from "@utils/alterWeaponToAddCostume";
+import { batchAlterWeaponsToAddCostumes } from "@utils/alterWeaponToAddCostume";
+import { cachedPrismaRead } from "@libs/cached-prisma";
 
 export async function getAllWeapons() {
-  const weapons = await prisma.dump.weapon.findMany({
+  const weapons = await cachedPrismaRead("dump", "weapon", "findMany", {
     orderBy: {
       release_time: "desc",
     },
@@ -49,7 +49,7 @@ export async function getAllWeapons() {
     },
   });
 
-  const exWeapons = await prisma.dump.weapon.findMany({
+  const exWeapons = await cachedPrismaRead("dump", "weapon", "findMany", {
     orderBy: {
       release_time: "desc",
     },
@@ -101,22 +101,25 @@ export async function getAllWeapons() {
   const allWeapons = [...weapons, ...exWeapons];
   allWeapons.sort(
     // @ts-expect-error date sorting.
-    (a, b) => new Date(b.release_time) - new Date(a.release_time)
+    (a, b) => new Date(b.release_time) - new Date(a.release_time),
   );
 
-  for (const weapon of allWeapons) {
-    await alterWeaponToAddCostume(weapon);
-  }
+  await batchAlterWeaponsToAddCostumes(allWeapons);
 
-  const abilitiesLookupData = await prisma.dump.weapon_ability.findMany({
-    orderBy: {
-      name: "asc",
+  const abilitiesLookupData = await cachedPrismaRead(
+    "dump",
+    "weapon_ability",
+    "findMany",
+    {
+      orderBy: {
+        name: "asc",
+      },
+      select: {
+        name: true,
+      },
+      distinct: ["name"],
     },
-    select: {
-      name: true,
-    },
-    distinct: ["name"],
-  });
+  );
 
   const abilitiesLookup = abilitiesLookupData.reduce((acc, current) => {
     acc[current.name] = current.name;

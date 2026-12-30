@@ -1,19 +1,29 @@
+"use client";
+
 import { Swiper, SwiperSlide } from "swiper/react";
-import { A11y, Scrollbar } from "swiper";
+import { A11y, Scrollbar } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/scrollbar";
 import Link from "next/link";
-import { useSettingsStore } from "@store/settings";
 import slug from "slugg";
 import { useMedia } from "react-use";
 import WeaponArtwork from "./WeaponArtwork";
-import { weapon } from "@prisma/client";
+import { character, costume, weapon } from "@generated/prisma-dump/client";
 import Element from "./Element";
-import { formatDistanceToNow } from "date-fns";
+import { formatDistance } from "date-fns";
+import { useCurrentDate } from "@components/CurrentDateProvider";
 import SVG from "react-inlinesvg";
 
-export default function NewWeapons({ weapons }: { weapons: weapon[] }) {
-  const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent
-  );
+type WeaponWithCostume = weapon & {
+  costume?: (costume & { character: character }) | null;
+};
+
+export default function NewWeapons({
+  weapons,
+}: {
+  weapons: WeaponWithCostume[];
+}) {
+  const currentDate = useCurrentDate();
 
   const isMobile = useMedia("(max-width: 1279px)", true);
 
@@ -30,11 +40,6 @@ export default function NewWeapons({ weapons }: { weapons: weapon[] }) {
           className="cursor-move"
         >
           {weapons
-            .filter((weapon) => {
-              if (typeof window === "undefined") return true;
-              if (showUnreleasedContent) return true;
-              return new Date() > new Date(weapon.release_time);
-            })
             .map((weapon) => (
               <SwiperSlide key={weapon.weapon_id}>
                 <div className="relative">
@@ -51,19 +56,22 @@ export default function NewWeapons({ weapons }: { weapons: weapon[] }) {
                     </div>
                     <span className="text-sm text-beige-text">
                       Added{" "}
-                      {formatDistanceToNow(new Date(weapon.release_time), {
-                        addSuffix: true,
-                      })}
+                      {formatDistance(
+                        new Date(weapon.release_time),
+                        currentDate,
+                        {
+                          addSuffix: true,
+                        },
+                      )}
                     </span>
                   </div>
                   <WeaponArtwork weapon={weapon} />
                   <Link
                     href={`/weapons/${slug(weapon.name)}`}
                     passHref
-                    className="btn absolute z-50 -bottom-2 transform -translate-x-1/2 left-1/2">
-                    
-                      See weapon
-                    
+                    className="btn absolute z-50 -bottom-2 transform -translate-x-1/2 left-1/2"
+                  >
+                    See weapon
                   </Link>
                 </div>
               </SwiperSlide>
@@ -72,10 +80,8 @@ export default function NewWeapons({ weapons }: { weapons: weapon[] }) {
       </div>
       <div className="absolute left-1/2 transform -translate-x-1/2 md:left-auto md:translate-x-0 mt-11">
         <Link href="/weapons" passHref className="btn">
-
           <span>See all weapons</span>
           <SVG src="/decorations/arrow-right.svg" className="h-6" />
-
         </Link>
       </div>
     </div>

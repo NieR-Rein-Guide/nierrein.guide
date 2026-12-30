@@ -1,4 +1,4 @@
-import { CostumeRarity } from '@models/types'
+import type { CostumeRarity } from '@models/types'
 
 interface LevelsByRarity {
   base: number;

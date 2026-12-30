@@ -1,9 +1,12 @@
 import React from "react";
 
-export default class ErrorBoundary extends React.Component {
+export default class ErrorBoundary extends React.Component<
+  React.PropsWithChildren,
+  { hasError: boolean; error: unknown }
+> {
   state = {
     hasError: false,
-    error: null,
+    error: null as unknown,
   };
 
   constructor(props) {
@@ -16,7 +19,7 @@ export default class ErrorBoundary extends React.Component {
 
   render(): React.ReactNode {
     if (this.state.hasError) {
-      console.log(this.state.error);
+      console.error("Error in ErrorBoundary:", this.state.error);
 
       return (
         <div className="flex flex-col items-center justify-center mt-12 text-center">

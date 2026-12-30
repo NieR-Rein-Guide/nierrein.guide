@@ -1,5 +1,8 @@
+import Link from "next/link";
 import Squares from "@components/decorations/Squares";
 import classNames from "classnames";
+
+import type { JSX } from "react";
 
 export default function BtnSecondary({
   children = null,
@@ -18,9 +21,9 @@ export default function BtnSecondary({
 
   if (href) {
     return (
-      <a href={href} className={classes} {...props}>
+      <Link href={href} className={classes} {...props}>
         {ButtonContent}
-      </a>
+      </Link>
     );
   }
 

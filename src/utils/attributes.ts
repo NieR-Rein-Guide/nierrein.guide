@@ -1,4 +1,4 @@
-import { ElementTypes } from "@models/types";
+import type { ElementTypes } from "@models/types";
 
 const ATTRIBUTES: ElementTypes[] = [
   "DARK",

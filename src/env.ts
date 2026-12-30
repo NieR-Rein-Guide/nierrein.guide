@@ -1,3 +1,4 @@
+import "server-only";
 import { envsafe, str, url } from "envsafe";
 
 export const env = envsafe({
@@ -17,6 +18,9 @@ export const env = envsafe({
   }),
   S3_ENDPOINT: str({
     default: "s3.eu-central-1.wasabisys.com",
+  }),
+  S3_REGION: str({
+    default: "eu-central-1",
   }),
 
   /**
@@ -39,6 +43,9 @@ export const env = envsafe({
    */
   DATABASE_URL: str({
     desc: "Dump database (weapons, costumes...)",
+  }),
+  DATABASE_URL_JP: str({
+    desc: "Japanese dump database (weapons, costumes...)",
   }),
   NIERREINGUIDE_DATABASE_URL: str({
     desc: "Main database (loadouts...)",

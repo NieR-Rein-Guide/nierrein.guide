@@ -1,6 +1,7 @@
-/* eslint-disable react-hooks/rules-of-hooks */
+"use client";
+
 import Meta from "@components/Meta";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type JSX } from "react";
 import {
   character,
   costume,
@@ -10,14 +11,15 @@ import {
   costume_skill_link,
   costume_stat,
   emblem,
-} from "@prisma/client";
-import { costumes_link } from "@prisma/client-nrg";
+  weapon,
+} from "@generated/prisma-dump/client";
+import { costumes_link } from "@generated/prisma-nrg/client";
 import { CDN_URL, SKILLS_TYPES } from "@config/constants";
 import CostumeThumbnail from "@components/CostumeThumbnail";
 import RARITY from "@utils/rarity";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import SVG from "react-inlinesvg";
-import MaterialTable from "@material-table/core";
+import MaterialTable from "@components/MaterialTable";
 import weaponsIcons from "@utils/weaponsIcons";
 import Star from "@components/decorations/Star";
 import { useSettingsStore } from "../../store/settings";
@@ -26,16 +28,14 @@ import { usePanelStore } from "../../store/panels";
 import Link from "next/link";
 import Checkbox from "@components/form/Checkbox";
 import classNames from "classnames";
-import {
-  Button,
-  FormControl,
-  InputLabel,
-  ListItemText,
-  MenuItem,
-  Modal,
-  Select,
-  Checkbox as MuiCheckbox,
-} from "@mui/material";
+import Button from "@mui/material/Button";
+import FormControl from "@mui/material/FormControl";
+import InputLabel from "@mui/material/InputLabel";
+import ListItemText from "@mui/material/ListItemText";
+import MenuItem from "@mui/material/MenuItem";
+import Modal from "@mui/material/Modal";
+import Select from "@mui/material/Select";
+import MuiCheckbox from "@mui/material/Checkbox";
 import AbilityThumbnail from "@components/AbilityThumbnail";
 import Stat from "@components/Stat";
 import WeaponThumbnail from "@components/WeaponThumbnail";
@@ -51,6 +51,7 @@ import { Gauge } from "@components/Gauge";
 import DatabaseLayout from "@components/Layout/Database";
 import ATTRIBUTES from "@utils/attributes";
 import Element from "@components/Element";
+import { useCurrentDate } from "@components/CurrentDateProvider";
 
 export type ICostume = costume & {
   costume_ability_link: (costume_ability_link & {
@@ -63,6 +64,7 @@ export type ICostume = costume & {
   character: character;
   emblem: emblem;
   link: costumes_link;
+  weapon?: weapon | null;
 };
 
 interface CharactersPageProps {
@@ -129,7 +131,7 @@ export function filterCostumes(
     skills = [],
     ownedCostumes = [],
     showInventory,
-    showUnreleasedContent,
+    now,
     rod,
     affinity,
   },
@@ -146,12 +148,6 @@ export function filterCostumes(
   }
 
   let filteredCostumes: ICostume[] = costumes;
-
-  if (!showUnreleasedContent) {
-    filteredCostumes = filteredCostumes.filter((costume) => {
-      return new Date() >= new Date(costume.release_time);
-    });
-  }
 
   if (affinity !== "all") {
     filteredCostumes = filteredCostumes.filter((cost) => {
@@ -203,9 +199,7 @@ export default function CharactersPage({
   charactersLookup,
   characters,
 }: CharactersPageProps): JSX.Element {
-  const showUnreleasedContent = useSettingsStore(
-    (state) => state.showUnreleasedContent,
-  );
+  const currentDate = useCurrentDate();
   const showInventory = useSettingsStore((state) => state.showInventory);
   const order = useSettingsStore((state) => state.order);
   const ownedCostumes = useInventoryStore((state) => state.costumes);
@@ -231,9 +225,9 @@ export default function CharactersPage({
         skills,
         ownedCostumes,
         showInventory,
-        showUnreleasedContent,
         rod,
         affinity,
+        now: currentDate,
       }),
     [
       costumes,
@@ -245,31 +239,21 @@ export default function CharactersPage({
       skills,
       ownedCostumes,
       showInventory,
-      showUnreleasedContent,
       rod,
       affinity,
+      currentDate,
     ],
   );
 
-  /**
-   * Using a state and useEffect here because Next.js is
-   * complaining about differences between Server/Client
-   * And cause rehydration issues that breaks the layout.
-   */
-  const [displayType, setDisplayType] = useState("grid");
   const databaseDisplayType = useSettingsStore(
     (state) => state.databaseDisplayType,
   );
 
-  useEffect(() => {
-    setDisplayType(databaseDisplayType);
-  }, [databaseDisplayType]);
-
   return (
     <DatabaseLayout
       title="Costumes"
-      hasContainer={displayType === "table" ? false : true}
-      className={classNames(displayType === "table" ? "overflow-x-auto" : "")}
+      hasContainer={databaseDisplayType === "table" ? false : true}
+      className={classNames(databaseDisplayType === "table" ? "overflow-x-auto" : "")}
       aside={
         <>
           <CostumesCharactersFilters characters={characters} />
@@ -328,11 +312,11 @@ export default function CharactersPage({
       <div
         className={classNames(
           "mx-auto",
-          displayType !== "table" ? "w-full" : "",
+          databaseDisplayType !== "table" ? "w-full" : "",
         )}
       >
         {showInventory && ownedCostumes.length === 0 && (
-          <div className="bg-grey-dark text-beige transition-colors w-full border-b border-beige-inactive border-opacity-50 p-8 text-center rounded-lg">
+          <div className="bg-grey-dark text-beige transition-colors w-full border-b border-beige-inactive/50 p-8 text-center rounded-lg">
             <img
               className="inline-block"
               src="/decorations/fio-confused.png"
@@ -348,27 +332,82 @@ export default function CharactersPage({
           </div>
         )}
 
-        {displayType === "table" && (
+        {databaseDisplayType === "table" && (
           <CostumesTable
             costumes={filteredCostumes}
             abilitiesLookup={abilitiesLookup}
             charactersLookup={charactersLookup}
-            showUnreleasedContent={showUnreleasedContent}
           />
         )}
 
-        {["grid", "compact"].includes(displayType) && (
+        {["grid", "compact"].includes(databaseDisplayType) && (
           <CostumesGrid
             costumes={filteredCostumes}
             abilitiesLookup={abilitiesLookup}
             charactersLookup={charactersLookup}
-            showUnreleasedContent={showUnreleasedContent}
-            isSmall={displayType === "compact"}
+            isSmall={databaseDisplayType === "compact"}
             isLibrary={order === "library"}
           />
         )}
       </div>
     </DatabaseLayout>
+  );
+}
+
+function GaugeFilterComponent({ columnDef, onFilterChanged }) {
+  const colDef = columnDef as any;
+  const [selectedFilter, setSelectedFilter] = useState(
+    colDef.tableData.filterValue || [],
+  );
+
+  useEffect(() => {
+    const newValue = colDef.tableData.filterValue || [];
+    setSelectedFilter((prev) =>
+      JSON.stringify(prev) === JSON.stringify(newValue) ? prev : newValue,
+    );
+  }, [colDef.tableData.filterValue]);
+
+  return (
+    <FormControl style={{ width: "100%" }}>
+      <InputLabel
+        htmlFor={"select-multiple-checkbox" + colDef.tableData.id}
+        style={{ marginTop: -16 }}
+      ></InputLabel>
+      <Select
+        multiple
+        value={selectedFilter}
+        onClose={() => {
+          if (colDef.filterOnItemSelect !== true) {
+            onFilterChanged(colDef.tableData.id, selectedFilter);
+          }
+        }}
+        onChange={(event) => {
+          setSelectedFilter(event.target.value);
+          if (colDef.filterOnItemSelect === true) {
+            onFilterChanged(
+              colDef.tableData.id,
+              event.target.value,
+            );
+          }
+        }}
+        labelId={"select-multiple-checkbox" + colDef.tableData.id}
+        renderValue={(selectedArr) =>
+          selectedArr
+            .map((selected) => gaugeLookup[selected])
+            .join(", ")
+        }
+        style={{ marginTop: 0 }}
+      >
+        {Object.keys(gaugeLookup).map((key) => (
+          <MenuItem key={key} value={key}>
+            <MuiCheckbox
+              checked={selectedFilter.indexOf(key.toString()) > -1}
+            />
+            <ListItemText primary={gaugeLookup[key]} />
+          </MenuItem>
+        ))}
+      </Select>
+    </FormControl>
   );
 }
 
@@ -379,7 +418,6 @@ export function CostumesTable({
   onRowClick = undefined,
 }: {
   costumes: ICostume[];
-  showUnreleasedContent?: boolean;
   charactersLookup;
   abilitiesLookup;
   onRowClick?;
@@ -403,13 +441,13 @@ export function CostumesTable({
             <div className="flex items-center gap-x-2">
               <button
                 onClick={() => addCostumePanel(costume.costume_id)}
-                className="flex gap-x-1 rounded-full bg-brown px-2 py-1 transition hover:bg-opacity-80 z-40 umami--click--pin-costume-button"
+                className="flex gap-x-1 rounded-full bg-brown px-2 py-1 transition hover:bg-brown/80 z-40 umami--click--pin-costume-button"
               >
                 <span className="text-xs">PIN</span>
                 <AiOutlinePushpin />
               </button>
 
-              <div className="flex items-center gap-x-4 w-80 relative bg-white bg-opacity-5 rounded-lg hover:bg-opacity-20 focus-within:bg-opacity-20 transition">
+              <div className="flex items-center gap-x-4 w-80 relative bg-white/5 rounded-lg hover:bg-white/20 focus-within:bg-white/20 transition">
                 <CostumeThumbnail
                   src={`${CDN_URL}${costume.image_path_base}battle.png`}
                   alt={`${costume.title} thumbnail`}
@@ -425,7 +463,10 @@ export function CostumesTable({
                     )}
                     <span>{costume.character.name}</span>
                     {costume?.link?.is_limited && (
-                      <LimitedCostume isSmall events={costume.link.events} />
+                      <LimitedCostume
+                        isSmall
+                        events={(costume.link.events ?? []) as number[]}
+                      />
                     )}
                   </span>
                   <span className="text-sm inline-block pr-12 line-clamp-2">
@@ -450,6 +491,8 @@ export function CostumesTable({
                       rarity={getBaseRarity(costume?.weapon)}
                       alt={costume?.weapon.name}
                       image_path={costume?.weapon.image_path}
+                      type={costume?.weapon.weapon_type}
+                      element={costume?.weapon.attribute}
                       sizeClasses="w-10 h-10"
                     />
                   </div>
@@ -669,58 +712,7 @@ export function CostumesTable({
           field: "costume_skill_link[0].costume_skill.cooldown_time",
           title: "CS Gauge",
           type: "numeric",
-          filterComponent: ({ columnDef, onFilterChanged }) => {
-            const [selectedFilter, setSelectedFilter] = useState(
-              columnDef.tableData.filterValue || [],
-            );
-
-            useEffect(() => {
-              setSelectedFilter(columnDef.tableData.filterValue || []);
-            }, [columnDef.tableData.filterValue]);
-
-            return (
-              <FormControl style={{ width: "100%" }}>
-                <InputLabel
-                  htmlFor={"select-multiple-checkbox" + columnDef.tableData.id}
-                  style={{ marginTop: -16 }}
-                ></InputLabel>
-                <Select
-                  multiple
-                  value={selectedFilter}
-                  onClose={() => {
-                    if (columnDef.filterOnItemSelect !== true) {
-                      onFilterChanged(columnDef.tableData.id, selectedFilter);
-                    }
-                  }}
-                  onChange={(event) => {
-                    setSelectedFilter(event.target.value);
-                    if (columnDef.filterOnItemSelect === true) {
-                      onFilterChanged(
-                        columnDef.tableData.id,
-                        event.target.value,
-                      );
-                    }
-                  }}
-                  labelId={"select-multiple-checkbox" + columnDef.tableData.id}
-                  renderValue={(selectedArr) =>
-                    selectedArr
-                      .map((selected) => gaugeLookup[selected])
-                      .join(", ")
-                  }
-                  style={{ marginTop: 0 }}
-                >
-                  {Object.keys(gaugeLookup).map((key) => (
-                    <MenuItem key={key} value={key}>
-                      <MuiCheckbox
-                        checked={selectedFilter.indexOf(key.toString()) > -1}
-                      />
-                      <ListItemText primary={gaugeLookup[key]} />
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-            );
-          },
+          filterComponent: GaugeFilterComponent,
           customFilterAndSearch: (term, costume) => {
             if (term.length === 0) return true;
             return term.includes(
@@ -748,7 +740,8 @@ export function CostumesTable({
           render: (weapon) => (
             <div className="w-8 mx-auto">
               <Image
-                layout="responsive"
+                width={32}
+                height={32}
                 src={weaponsIcons[weapon.weapon_type]}
                 alt={weapon.weapon_type}
               />
@@ -786,22 +779,10 @@ export function CostumesTable({
 
 export function CostumesGrid({
   costumes,
-  showUnreleasedContent = true,
   isLibrary = false,
   isSmall = false,
 }: {
-  costumes: (costume & {
-    costume_ability_link: (costume_ability_link & {
-      costume_ability: costume_ability;
-    })[];
-    costume_skill_link: (costume_skill_link & {
-      costume_skill: costume_skill;
-    })[];
-    costume_stat: costume_stat[];
-    character: character;
-    emblem: emblem;
-  })[];
-  showUnreleasedContent?: boolean;
+  costumes: ICostume[];
   isLibrary?: boolean;
   charactersLookup;
   abilitiesLookup;
@@ -812,38 +793,36 @@ export function CostumesGrid({
   const ownedCostumes = useInventoryStore((state) => state.costumes);
   const toggleFromInventory = useInventoryStore((state) => state.toggleCostume);
 
+  const ownedCostumesSet = useMemo(
+    () => new Set(ownedCostumes),
+    [ownedCostumes],
+  );
+
+  const visibleCostumes = useMemo(() => {
+    const filtered = [...costumes];
+
+    if (isLibrary) {
+      filtered.sort((a, b) => a.character_id - b.character_id);
+    }
+
+    return filtered;
+  }, [costumes, isLibrary]);
+
   return (
     <div
       className={classNames(
-        "grid mt-8",
+        "grid mt-8 [&>*]:[content-visibility:auto] [&>*]:[contain-intrinsic-size:auto_300px]",
         isSmall
           ? "grid-cols-3 xs:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 gap-4"
           : "grid-cols-2 xs:grid-cols-3 place-items-center md:grid-cols-4 lg:grid-cols-6 gap-8",
       )}
     >
-      {costumes
-        .filter((costume) => {
-          if (typeof window === "undefined") return true;
-          if (showUnreleasedContent) return true;
-          return new Date() > new Date(costume.release_time);
-        })
-        .sort((a, b) => {
-          if (isLibrary) {
-            return a.character_id - b.character_id;
-          }
-
-          return;
-        })
+      {visibleCostumes
         .map((cost) => {
           if (!isSmall) {
             return (
               <div
-                className={classNames(
-                  "group relative",
-                  isLibrary && !ownedCostumes.includes(cost.costume_id)
-                    ? "opacity-50"
-                    : "",
-                )}
+                className="group relative"
                 key={cost.costume_id}
               >
                 <div className="relative flex flex-col items-center justify-center gap-y-2 font-mono mb-2">
@@ -858,7 +837,7 @@ export function CostumesGrid({
                   </span>
                   <button
                     onClick={() => addCostumePanel(cost.costume_id)}
-                    className="absolute bottom-1 flex gap-x-1 rounded-full bg-brown px-2 py-1 transition hover:bg-opacity-80 ease-out-cubic translate-y-3 opacity-0 group-hover:opacity-100 group-hover:translate-y-2 umami--click--pin-costume-button"
+                    className="absolute bottom-1 flex gap-x-1 rounded-full bg-brown px-2 py-1 transition hover:bg-brown/80 ease-out-cubic translate-y-3 opacity-0 group-hover:opacity-100 group-hover:translate-y-2 umami--click--pin-costume-button"
                   >
                     <AiOutlinePushpin />
                     <span className="text-xs">PIN</span>
@@ -884,14 +863,14 @@ export function CostumesGrid({
                     <span className="sr-only">See more about {cost.title}</span>
                   </Link>
                 </CostumeThumbnail>
-                <div className="bg-grey-dark border border-beige border-opacity-50 h-12 flex items-center pt-2 justify-center">
+                <div className="bg-grey-dark border border-beige/50 h-12 flex items-center pt-2 justify-center">
                   <Checkbox
                     label={
-                      ownedCostumes.includes(cost.costume_id)
+                      ownedCostumesSet.has(cost.costume_id)
                         ? "Owned"
                         : "Owned?"
                     }
-                    isChecked={ownedCostumes.includes(cost.costume_id)}
+                    isChecked={ownedCostumesSet.has(cost.costume_id)}
                     setState={() => toggleFromInventory(cost.costume_id)}
                   />
                 </div>
@@ -901,12 +880,7 @@ export function CostumesGrid({
 
           return (
             <div
-              className={classNames(
-                "group flex flex-col items-center gap-y-2 relative font-mono",
-                isLibrary && !ownedCostumes.includes(cost.costume_id)
-                  ? "opacity-50"
-                  : "",
-              )}
+              className="group flex flex-col items-center gap-y-2 relative font-mono"
               key={cost.costume_id}
             >
               <CostumeThumbnail
@@ -929,7 +903,7 @@ export function CostumesGrid({
               </span>
               <button
                 onClick={() => addCostumePanel(cost.costume_id)}
-                className="absolute bottom-0 flex gap-x-1 rounded-full bg-brown px-2 py-1 transition hover:bg-opacity-80 ease-out-cubic translate-y-3 opacity-0 group-hover:opacity-100 group-hover:translate-y-2 umami--click--pin-costume-button"
+                className="absolute bottom-0 flex gap-x-1 rounded-full bg-brown px-2 py-1 transition hover:bg-brown/80 ease-out-cubic translate-y-3 opacity-0 group-hover:opacity-100 group-hover:translate-y-2 umami--click--pin-costume-button"
               >
                 <AiOutlinePushpin />
                 <span className="text-xs">PIN</span>
@@ -1023,7 +997,7 @@ export function CostumesCharactersFilters({
           <img
             className="h-5 w-auto"
             height="20"
-            src="https://assets.nierrein.guide/ui/actor/ch019001/ch019001_01_actor_icon.png"
+            src="https://cdn.nierrein.guide/ui/actor/ch019001/ch019001_01_actor_icon.png"
             alt="Filter by Character"
           />
         }
