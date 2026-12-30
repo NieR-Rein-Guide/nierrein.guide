@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import StoryPage from "./StoryPage";
 import { getStory } from "@models/stories";
+export const instant = false;
 
 interface StoryPageProps {
   params: Promise<{ slug: string }>;

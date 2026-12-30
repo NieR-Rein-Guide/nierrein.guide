@@ -33,8 +33,6 @@ export async function GET(request: Request, context: Context) {
       },
     });
 
-    console.log(weapon);
-
     let sources = [];
 
     /**

@@ -2,6 +2,7 @@ import CostumeAbilityPage from "./CostumeAbilityPage";
 import slug from "slugg";
 import { notFound } from "next/navigation";
 import { cachedPrismaRead } from "@libs/cached-prisma";
+export const instant = false;
 
 export default async function Page({
   params,

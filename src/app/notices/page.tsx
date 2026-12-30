@@ -1,9 +1,8 @@
 import NoticesPage from "./NoticesPage";
 import { cachedPrismaRead } from "@libs/cached-prisma";
+export const instant = false;
 
 export default async function Page() {
-  console.log("Revalidating notices data props.");
-
   const notifications = await cachedPrismaRead(
     "nrg",
     "notification",

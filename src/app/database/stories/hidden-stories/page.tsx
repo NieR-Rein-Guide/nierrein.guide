@@ -1,5 +1,6 @@
 import HiddenStoriesPage from "./HiddenStoriesPage";
 import { cachedPrismaRead } from "@libs/cached-prisma";
+export const instant = false;
 
 export default async function Page() {
   const characters = await cachedPrismaRead("dump", "character", "findMany");

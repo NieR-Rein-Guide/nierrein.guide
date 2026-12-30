@@ -2,6 +2,7 @@ import EventsPage from "./EventsPage";
 import { getAllEvents } from "@models/event";
 import { eventsTypes } from "@utils/eventsTypes";
 import type { Event } from "@models/types";
+export const instant = false;
 
 export default async function Page() {
   const events = await getAllEvents({});

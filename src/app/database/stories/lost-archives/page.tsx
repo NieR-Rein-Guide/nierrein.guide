@@ -1,5 +1,6 @@
 import LostArchivesStoriesPage from "./LostArchivesStoriesPage";
 import { cachedPrismaRead } from "@libs/cached-prisma";
+export const instant = false;
 
 export default async function Page() {
   const lostArchives = await cachedPrismaRead(
@@ -7,8 +8,6 @@ export default async function Page() {
     "lost_archive",
     "findMany",
   );
-
-  console.log(lostArchives);
 
   const props = JSON.parse(
     JSON.stringify({

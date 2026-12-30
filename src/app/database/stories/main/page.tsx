@@ -1,5 +1,6 @@
 import MainStoryPage from "./MainStoryPage";
 import { cachedPrismaRead } from "@libs/cached-prisma";
+export const instant = false;
 
 export default async function Page() {
   const main_quest_season = await cachedPrismaRead(

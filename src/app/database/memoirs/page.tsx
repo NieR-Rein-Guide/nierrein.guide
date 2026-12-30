@@ -2,6 +2,7 @@ import MemoirsPage from "./MemoirsPage";
 import { CDN_URL } from "@config/constants";
 import { getEventById } from "@models/event";
 import { cachedPrismaRead } from "@libs/cached-prisma";
+export const instant = false;
 
 const dungeons = [
   {

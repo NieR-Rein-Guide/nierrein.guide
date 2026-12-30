@@ -9,7 +9,6 @@ export default async function Page() {
   let props = {};
 
   try {
-    console.time("Homepage props");
     const [events, recentCostumes, notificationsData, loadouts, recentWeapons] =
       await Promise.all([
         getAllEvents({}),
@@ -64,8 +63,6 @@ export default async function Page() {
       throw new Error("Database is empty.");
     }
 
-    console.timeEnd("Homepage props");
-
     props = {
       events,
       recentCostumes,
@@ -73,8 +70,8 @@ export default async function Page() {
       recentWeapons,
       loadouts,
     };
-  } catch (error) {
-    console.log("Homepage: ", error.message);
+  } catch {
+    // Render with empty props so the page still loads on failure.
   }
 
   return <HomePage {...props} />;

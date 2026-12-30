@@ -1,6 +1,7 @@
 import EmblemsPage from "./EmblemsPage";
 import { cachedPrismaRead } from "@libs/cached-prisma";
 import { getCachedCurrentDate } from "@libs/cached-date";
+export const instant = false;
 
 export default async function Page() {
   const currentDate = await getCachedCurrentDate();

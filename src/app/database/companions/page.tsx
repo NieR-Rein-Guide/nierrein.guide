@@ -1,5 +1,6 @@
 import CompanionsPage from "./CompanionsPage";
 import { cachedPrismaRead } from "@libs/cached-prisma";
+export const instant = false;
 
 export default async function Page() {
   const companions = await cachedPrismaRead("dump", "companion", "findMany", {

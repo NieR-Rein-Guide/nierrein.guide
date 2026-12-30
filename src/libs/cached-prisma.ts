@@ -41,8 +41,12 @@ async function resolveRegionDatabase(
   skipRegion = false,
 ): Promise<Database> {
   if (database !== "dump" || skipRegion) return database;
-  const store = await cookies();
-  if (store.get("region")?.value === "JP") return "dumpJp";
+  try {
+    const store = await cookies();
+    if (store.get("region")?.value === "JP") return "dumpJp";
+  } catch {
+    // During prerendering, cookies() rejects — fall back to the default database.
+  }
   return database;
 }
 

@@ -26,8 +26,7 @@ async function handler(request: Request, context: Context) {
     });
 
     return Response.json(items, { status: 200 });
-  } catch (error) {
-    console.log(error);
+  } catch {
     return Response.json(
       {
         error: "Failed to fetch tierlist item.",

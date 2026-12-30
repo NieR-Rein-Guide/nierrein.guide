@@ -1,5 +1,6 @@
 import AbilitiesPage from "./AbilitiesPage";
 import { cachedPrismaRead } from "@libs/cached-prisma";
+export const instant = false;
 
 export default async function Page() {
   const [weaponAbilities, costumeAbilities] = await Promise.all([

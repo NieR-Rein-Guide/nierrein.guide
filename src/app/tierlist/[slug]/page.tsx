@@ -2,6 +2,7 @@ import TierListPage from "./TierListPage";
 import { notFound } from "next/navigation";
 import { getTierlist } from "@models/tiers";
 import { cachedPrismaRead } from "@libs/cached-prisma";
+export const instant = false;
 
 interface TierListPageProps {
   params: Promise<{ slug: string }>;

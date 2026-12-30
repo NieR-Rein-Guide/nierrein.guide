@@ -785,12 +785,6 @@ export function WeaponsTable({
                 ),
               );
 
-            if (weapon.name.includes("horn")) {
-              console.log(
-                weapon.weapon_ability_link?.[3]?.weapon_ability?.name,
-              );
-            }
-
             return (
               <div
                 className={classNames(
