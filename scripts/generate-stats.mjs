@@ -600,28 +600,40 @@ async function main() {
 
   if (pools.dump) {
     tasks.push(
-      collectDumpStats(pools.dump, "GLOBAL").then((s) => {
-        stats.global = s;
-        console.log("  GLOBAL dump stats collected.");
-      }),
+      collectDumpStats(pools.dump, "GLOBAL")
+        .then((s) => {
+          stats.global = s;
+          console.log("  GLOBAL dump stats collected.");
+        })
+        .catch((error) => {
+          console.warn(`  GLOBAL dump stats failed: ${error.message || String(error)}`);
+        }),
     );
   }
 
   if (pools.dumpJp) {
     tasks.push(
-      collectDumpStats(pools.dumpJp, "JP").then((s) => {
-        stats.jp = s;
-        console.log("  JP dump stats collected.");
-      }),
+      collectDumpStats(pools.dumpJp, "JP")
+        .then((s) => {
+          stats.jp = s;
+          console.log("  JP dump stats collected.");
+        })
+        .catch((error) => {
+          console.warn(`  JP dump stats failed: ${error.message || String(error)}`);
+        }),
     );
   }
 
   if (pools.nrg) {
     tasks.push(
-      collectNrgStats(pools.nrg).then((s) => {
-        stats.community = s;
-        console.log("  Community (NRG) stats collected.");
-      }),
+      collectNrgStats(pools.nrg)
+        .then((s) => {
+          stats.community = s;
+          console.log("  Community (NRG) stats collected.");
+        })
+        .catch((error) => {
+          console.warn(`  Community (NRG) stats failed: ${error.message || String(error)}`);
+        }),
     );
   }
 
@@ -654,14 +666,16 @@ async function main() {
 
   await Promise.all(tasks);
 
-  if (!stats.umami) {
-    try {
-      const existing = JSON.parse(readFileSync(OUTPUT_PATH, "utf-8"));
-      if (existing.umami) {
-        stats.umami = existing.umami;
-        console.log("  Preserved existing Umami data (fetch failed).");
-      }
-    } catch {}
+  let existing = {};
+  try {
+    existing = JSON.parse(readFileSync(OUTPUT_PATH, "utf-8"));
+  } catch {}
+
+  for (const key of ["global", "jp", "community", "s3", "github", "umami"]) {
+    if (!stats[key] && existing[key]) {
+      stats[key] = existing[key];
+      console.log(`  Preserved existing ${key} data (fetch failed).`);
+    }
   }
 
   if (stats.global?.timeline?.firstRelease) {
