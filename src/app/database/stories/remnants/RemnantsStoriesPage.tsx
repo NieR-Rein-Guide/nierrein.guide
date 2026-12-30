@@ -3,18 +3,13 @@
 import type { JSX } from "react";
 import Layout from "@components/Layout";
 import Meta from "@components/Meta";
-import Link from "next/link";
-import SVG from "react-inlinesvg";
 import type { remnant } from "@generated/prisma-dump/client";
 import { CDN_URL } from "@config/constants";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import FormControl from "@mui/material/FormControl";
-import InputLabel from "@mui/material/InputLabel";
-import MenuItem from "@mui/material/MenuItem";
-import Select from "@mui/material/Select";
-import Squares from "@components/decorations/Squares";
+import classNames from "classnames";
 import StoriesLayout from "@components/Layout/StoriesLayout";
+import { StoryContent } from "@components/stories/StoryContent";
 
 interface Props {
   remnants: remnant[];
@@ -35,11 +30,9 @@ export default function RemnantsStoriesPage({
   const [remnantIndex, setRemnantIndex] = useState(() =>
     resolveRemnantId(initialRemnantId),
   );
-  const [prevInitialRemnantId, setPrevInitialRemnantId] = useState(
-    initialRemnantId,
-  );
+  const [prevInitialRemnantId, setPrevInitialRemnantId] =
+    useState(initialRemnantId);
 
-  // Sync the selection when the URL changes (shared links, back/forward).
   if (prevInitialRemnantId !== initialRemnantId) {
     setPrevInitialRemnantId(initialRemnantId);
     setRemnantIndex(resolveRemnantId(initialRemnantId));
@@ -50,6 +43,16 @@ export default function RemnantsStoriesPage({
     router.push(`/database/stories/remnants?remnant=${id}`);
   }
 
+  const currentRemnant = remnants.find((r) => r.id === remnantIndex);
+  const currentStories = currentRemnant?.story
+    ? [
+        {
+          story: currentRemnant.story,
+          image_path: currentRemnant.image_path ?? "",
+        },
+      ]
+    : [];
+
   return (
     <Layout>
       <Meta
@@ -58,66 +61,63 @@ export default function RemnantsStoriesPage({
         cover="https://nierrein.guide/cover-stories.jpg"
       />
 
-      <nav className="mb-16">
-        <Link href="/database" passHref={true} className="btn">
-          <SVG src="/decorations/arrow-left.svg" className="h-6" />
-          <span>Return to Database</span>
-        </Link>
-      </nav>
-
       <StoriesLayout>
-        <div className="relative">
-          <div className="flex items-center gap-y-4 gap-x-4 bg-grey-dark border border-beige/50 p-4 mb-8">
-            <FormControl className="flex-1">
-              <InputLabel id="season-index">Remnants</InputLabel>
-              <Select
-                labelId="season-index"
-                value={remnantIndex}
-                label="Type"
-                onChange={(e) => {
-                  handleRemnantChange(e.target.value);
-                }}
+        <div>
+          <div
+            className="entity-grid"
+            role="tablist"
+            aria-label="Select a remnant"
+          >
+            {remnants.map((remnant) => (
+              <button
+                key={remnant.id}
+                role="tab"
+                aria-selected={remnant.id === remnantIndex}
+                className={classNames(
+                  "entity-grid__item",
+                  remnant.id === remnantIndex && "entity-grid__item--active",
+                )}
+                onClick={() => handleRemnantChange(remnant.id)}
               >
-                {remnants.map((lostArchive) => (
-                  <MenuItem
-                    className="flex items-center justify-between"
-                    key={lostArchive.id}
-                    value={lostArchive.id}
-                  >
-                    <span>{lostArchive.name}</span>
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-          </div>
-
-          <article className="relative bordered bg-grey-dark p-4 rounded-lg">
-            <Squares />
-            {remnants
-              .filter((lostArchive) => lostArchive.id === remnantIndex)
-              .map((lostArchive) => (
-                <div key={lostArchive.id}>
+                {remnant.image_path && (
                   <img
-                    className="mb-4 p-12"
-                    src={`${CDN_URL}${lostArchive.image_path}`}
-                    alt={`${lostArchive.name} image`}
+                    className="entity-grid__image"
+                    src={`${CDN_URL}${remnant.image_path}`}
+                    alt=""
                     loading="lazy"
                   />
-                  {(lostArchive.story && (
-                    <p
-                      className="whitespace-pre-wrap mb-4 pl-4"
-                      dangerouslySetInnerHTML={{
-                        __html: lostArchive.story,
-                      }}
-                    ></p>
-                  )) || (
-                    <p className="text-center">
-                      No story yet for this remnant.
-                    </p>
-                  )}
+                )}
+                <span className="entity-grid__name">
+                  {remnant.name ?? "Untitled"}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          {currentRemnant && (
+            <article className="relative bordered bg-grey-dark p-6 md:p-10">
+              {currentStories.length > 0 ? (
+                <StoryContent
+                  stories={currentStories}
+                  title={currentRemnant.name ?? "Untitled"}
+                  subtitle="Remnant"
+                />
+              ) : (
+                <div className="story-reader">
+                  <h2 className="story-reader__title">
+                    {currentRemnant.name ?? "Untitled"}
+                  </h2>
+                  <p className="story-reader__subtitle">Remnant</p>
+                  <p
+                    className="story-segment__text"
+                    style={{ textAlign: "center", color: "#94918b" }}
+                  >
+                    No story yet for this remnant.
+                  </p>
                 </div>
-              ))}
-          </article>
+              )}
+            </article>
+          )}
         </div>
       </StoriesLayout>
     </Layout>

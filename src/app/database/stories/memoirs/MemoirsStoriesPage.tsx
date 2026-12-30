@@ -3,14 +3,12 @@
 import type { JSX } from "react";
 import Layout from "@components/Layout";
 import Meta from "@components/Meta";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import type { memoir, memoir_series } from "@generated/prisma-dump/client";
-import Autocomplete from "@mui/material/Autocomplete";
-import TextField from "@mui/material/TextField";
-import { useRouter } from "next/navigation";
-import { Box } from "@mui/system";
+import { CDN_URL } from "@config/constants";
 import MemoirThumbnail from "@components/MemoirThumbnail";
 import StoriesLayout from "@components/Layout/StoriesLayout";
+import classNames from "classnames";
 
 interface DatabaseStoriesMemoirsProps {
   memoirs: (memoir & {
@@ -23,28 +21,14 @@ export default function MemoirsStoriesPage({
   memoirs,
   memoirsSeries,
 }: DatabaseStoriesMemoirsProps): JSX.Element {
-  const router = useRouter();
-  const firstUpdate = useRef(true);
-
   const [serieId, setSerieId] = useState<number | string>("all");
 
-  useEffect(() => {
-    if (firstUpdate.current) return;
-    const params = new URLSearchParams();
-
-    if (serieId !== "all") {
-      params.append("memoir_series_id", serieId.toString());
-    }
-
-    router.push(`/database/stories/memoirs?${params.toString()}`);
-  }, [serieId]);
-
-  useEffect(() => {
-    if (firstUpdate.current) {
-      firstUpdate.current = false;
-      return;
-    }
-  }, []);
+  const filteredMemoirs =
+    serieId === "all"
+      ? memoirs
+      : memoirs.filter(
+          (memoir) => memoir.memoir_series.memoir_series_id === serieId,
+        );
 
   return (
     <Layout>
@@ -55,67 +39,83 @@ export default function MemoirsStoriesPage({
       />
 
       <StoriesLayout>
-        <div className="flex flex-col items-center md:flex-row gap-y-4 gap-x-4 bg-grey-dark border border-beige/50 p-4 mb-8">
-          <Autocomplete
-            onChange={(e, serie: memoir_series) => {
-              if (!serie) {
-                setSerieId("all");
-                return;
-              }
-              setSerieId(serie.memoir_series_id);
-            }}
-            className="w-full md:w-72"
-            options={memoirsSeries}
-            getOptionLabel={(option) =>
-              typeof option === "object" && `${option.name}`
-            }
-            autoHighlight
-            renderOption={(props, option) => (
-              <Box
-                component="li"
-                sx={{ "& > img": { mr: 2, flexShrink: 0 } }}
-                {...props}
-              >
-                <p className="ml-2">{option.name}</p>
-              </Box>
+        <div
+          className="arc-pills mb-8"
+          role="tablist"
+          aria-label="Memoir series"
+        >
+          <button
+            role="tab"
+            aria-selected={serieId === "all"}
+            className={classNames(
+              "arc-pill",
+              serieId === "all" && "arc-pill--active",
             )}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="Search memoir serie..."
-                slotProps={{
-                  ...params.slotProps,
-                  htmlInput: {
-                    ...params.slotProps.htmlInput,
-                    autoComplete: "new-password", // disable autocomplete and autofill
-                  },
-                }}
-              />
-            )}
-          />
+            onClick={() => setSerieId("all")}
+          >
+            All
+          </button>
+          {memoirsSeries.map((series) => (
+            <button
+              key={series.memoir_series_id}
+              role="tab"
+              aria-selected={serieId === series.memoir_series_id}
+              className={classNames(
+                "arc-pill",
+                serieId === series.memoir_series_id && "arc-pill--active",
+              )}
+              onClick={() => setSerieId(series.memoir_series_id)}
+            >
+              {series.name}
+            </button>
+          ))}
         </div>
 
-        <div>
-          {memoirs.map((memoir) => (
-            <div
+        <div className="flex flex-col gap-6">
+          {filteredMemoirs.map((memoir) => (
+            <article
               key={memoir.memoir_id}
-              className="lg:col-start-3 lg:col-span-8 flex flex-col md:flex-row gap-x-4 bg-grey-dark bordered relative p-4"
+              className="story-card relative bordered bg-grey-dark p-6 md:p-8"
             >
-              <div className="ml-auto mr-auto mb-4 md:mb-0 md:ml-0 md:mr-0">
-                <MemoirThumbnail {...memoir} />
+              {memoir.image_path_base && (
+                <img
+                  className="story-card__bg"
+                  src={`${CDN_URL}${memoir.image_path_base}full.png`}
+                  alt=""
+                  loading="lazy"
+                  aria-hidden="true"
+                />
+              )}
+              <div className="story-card__content flex flex-col md:flex-row gap-6">
+                <div className="flex-shrink-0 mx-auto md:mx-0">
+                  <MemoirThumbnail {...memoir} />
+                </div>
+                <div className="story-reader" style={{ maxWidth: "none" }}>
+                  <h3
+                    className="story-reader__title"
+                    style={{
+                      textAlign: "left",
+                      fontSize: "1.5rem",
+                      marginBottom: "0.25rem",
+                    }}
+                  >
+                    {memoir.name}
+                  </h3>
+                  <p
+                    className="story-reader__subtitle"
+                    style={{ textAlign: "left", marginBottom: "1rem" }}
+                  >
+                    {memoir.memoir_series.name}
+                  </p>
+                  <div
+                    className="story-segment__text"
+                    dangerouslySetInnerHTML={{
+                      __html: memoir.story.replaceAll("\\n", "<br>"),
+                    }}
+                  />
+                </div>
               </div>
-              <div>
-                <h3 className="font-labor text-center md:text-left md:text-lg text-beige mb-1">
-                  {memoir.name} [{memoir.memoir_series.name}]
-                </h3>
-                <div
-                  className="text-beige-text whitespace-pre-wrap text-base mt-2 mb-4"
-                  dangerouslySetInnerHTML={{
-                    __html: memoir.story.replaceAll("\\n", "<br>"),
-                  }}
-                ></div>
-              </div>
-            </div>
+            </article>
           ))}
         </div>
       </StoriesLayout>

@@ -6,7 +6,8 @@ import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { NAVIGATION } from "config/constants";
-import { useEffect, useState, type JSX } from "react";
+import { useEffect, useRef, useState, type JSX } from "react";
+import type { AnimationItem } from "lottie-web";
 import SVG from "react-inlinesvg";
 import { FaYoutube } from "react-icons/fa";
 import SettingsDropdown from "@components/SettingsDropdown";
@@ -29,7 +30,7 @@ export default function Header(): JSX.Element {
   const pathname = usePathname();
   const defaultAnimationPosition = 18;
   const [isAnimating, setIsAnimating] = useState(false);
-  const [animationPosition] = useState(defaultAnimationPosition);
+  const lottieRef = useRef<AnimationItem | undefined>(undefined);
   const [logoData, setLogoData] = useState<object | null>(null);
   const [isLogoLoaded, setIsLogoLoaded] = useState(false);
   const [isMac, setIsMac] = useState(false);
@@ -89,97 +90,97 @@ export default function Header(): JSX.Element {
       >
         <div className="relative py-2 bg-grey-lighter text-beige w-full border-b border-beige-inactive/20">
           <div className="container flex items-center">
-            <div className="flex flex-nowrap gap-x-1 items-center flex-1 justify-between">
-          <span className="text-xs text-beige/50 uppercase tracking-wider px-2 py-1 select-none">Story</span>
-          <a
-            href="https://nier.fandom.com/wiki/NieR_Reincarnation"
-            className={classNames(
-              "group flex items-center gap-x-1 text-xs px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
-              umamiClick("external-link-nier-wiki"),
-            )}
-          >
-            <img
-              src="/icons/favicon-nier-wiki.png"
-              alt=""
-              className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity duration-200"
-            />
-            NieR Wiki
-          </a>
-          <a
-            href="https://reinlibrary.neocities.org/"
-            className={classNames(
-              "group flex items-center gap-x-1 text-xs px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
-              umamiClick("external-link-rein-library"),
-            )}
-          >
-            <img
-              src="/icons/favicon-reinlibrary.png"
-              alt=""
-              className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity duration-200"
-            />
-            Re[in] Library
-          </a>
-          <a
-            href="https://nierrein.com/"
-            className={classNames(
-              "group flex items-center gap-x-1 text-xs px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
-              umamiClick("external-link-nierrein-com"),
-            )}
-          >
-            <img
-              src="/icons/favicon-nierrein.png"
-              alt=""
-              className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity duration-200"
-            />
-            nierrein.com
-          </a>
-          <a
-            href="https://www.youtube.com/@BillyCoolGR/featured"
-            className={classNames(
-              "group flex items-center gap-x-1 text-xs px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
-              umamiClick("external-link-youtube-billycool"),
-            )}
-          >
-            BillyCool <FaYoutube className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity duration-200" />
-          </a>
-          <a
-            href="https://www.youtube.com/@naotohex/videos"
-            className={classNames(
-              "group flex items-center gap-x-1 text-xs px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
-              umamiClick("external-link-youtube-naotohex"),
-            )}
-          >
-            Naoto Hex <FaYoutube className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity duration-200" />
-          </a>
-          <span className="text-xs text-beige/50 uppercase tracking-wider px-2 py-1 ml-1 select-none">Playing the Game</span>
-          <a
-            href="https://lunar-tear.com/"
-            className={classNames(
-              "group flex items-center gap-x-1 text-xs px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
-              umamiClick("external-link-lunar-tear"),
-            )}
-          >
-            <img
-              src="/icons/favicon-lunar-tear.png"
-              alt=""
-              className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity duration-200"
-            />
-            Lunar Tear
-          </a>
-          <a
-            href="https://veritr1x.github.io/bunker/"
-            className={classNames(
-              "group flex items-center gap-x-1 text-xs px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
-              umamiClick("external-link-bunker"),
-            )}
-          >
-            <img
-              src="/icons/bunker.png"
-              alt=""
-              className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity duration-200"
-            />
-            Bunker
-          </a>
+            <div className="flex flex-nowrap gap-x-1 items-center flex-1">
+              <a
+                href="https://nier.fandom.com/wiki/NieR_Reincarnation"
+                className={classNames(
+                  "group flex items-center gap-x-1 text-base px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
+                  umamiClick("external-link-nier-wiki"),
+                )}
+              >
+                <img
+                  src="/icons/favicon-nier-wiki.png"
+                  alt=""
+                  className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity duration-200"
+                />
+                NieR Wiki
+              </a>
+              <a
+                href="https://reinlibrary.neocities.org/"
+                className={classNames(
+                  "group flex items-center gap-x-1 text-base px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
+                  umamiClick("external-link-rein-library"),
+                )}
+              >
+                <img
+                  src="/icons/favicon-reinlibrary.png"
+                  alt=""
+                  className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity duration-200"
+                />
+                Re[in] Library
+              </a>
+              <a
+                href="https://nierrein.com/"
+                className={classNames(
+                  "group flex items-center gap-x-1 text-base px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
+                  umamiClick("external-link-nierrein-com"),
+                )}
+              >
+                <img
+                  src="/icons/favicon-nierrein.png"
+                  alt=""
+                  className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity duration-200"
+                />
+                nierrein.com
+              </a>
+              <a
+                href="https://www.youtube.com/@BillyCoolGR/featured"
+                className={classNames(
+                  "group flex items-center gap-x-1 text-base px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
+                  umamiClick("external-link-youtube-billycool"),
+                )}
+              >
+                <FaYoutube className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity duration-200" />
+                BillyCool
+              </a>
+              <a
+                href="https://www.youtube.com/@naotohex/videos"
+                className={classNames(
+                  "group flex items-center gap-x-1 text-base px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
+                  umamiClick("external-link-youtube-naotohex"),
+                )}
+              >
+                <FaYoutube className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity duration-200" />
+                Naoto Hex
+              </a>
+              <a
+                href="https://lunar-tear.com/"
+                className={classNames(
+                  "group flex items-center gap-x-1 text-base px-2 py-1 ml-3 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200 relative before:absolute before:left-[-8px] before:top-[-8px] before:bottom-[-8px] before:w-0 before:border-l before:border-beige-inactive/20 before:content-['']",
+                  umamiClick("external-link-lunar-tear"),
+                )}
+              >
+                <img
+                  src="/icons/favicon-lunar-tear.png"
+                  alt=""
+                  className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity duration-200"
+                />
+                Lunar Tear
+              </a>
+              <a
+                href="https://veritr1x.github.io/bunker/"
+                className={classNames(
+                  "group flex items-center gap-x-1 text-base px-2 py-1 ml-3 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
+                  umamiClick("external-link-bunker"),
+                )}
+              >
+                <img
+                  src="/icons/bunker.png"
+                  alt=""
+                  className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity duration-200"
+                />
+                Bunker
+              </a>
             </div>
 
             <div className="flex items-center gap-x-1 ml-2 shrink-0">
@@ -195,7 +196,10 @@ export default function Header(): JSX.Element {
           <Link
             href="/"
             passHref={true}
-            className={classNames("flex items-center relative group", umamiClick("nav-logo-home"))}
+            className={classNames(
+              "flex items-center relative group",
+              umamiClick("nav-logo-home"),
+            )}
             onMouseEnter={start}
             onMouseLeave={done}
           >
@@ -214,11 +218,14 @@ export default function Header(): JSX.Element {
               />
               {logoData && (
                 <Lottie
+                  ref={lottieRef}
                   animationData={logoData}
                   play={isAnimating}
-                  goTo={animationPosition}
                   speed={0.7}
-                  onLoad={() => setIsLogoLoaded(true)}
+                  onLoad={() => {
+                    lottieRef.current?.goToAndStop(defaultAnimationPosition, true);
+                    setIsLogoLoaded(true);
+                  }}
                   aria-hidden="true"
                   className={classNames(
                     "absolute inset-0 h-16 w-16 transition-opacity duration-200",
@@ -258,7 +265,9 @@ export default function Header(): JSX.Element {
                         "flex flex-col items-center justify-center",
                         pathname === nav.href ? "active" : null,
                         pathname !== nav.href ? "inactive" : null,
-                        umamiClick(`nav-desktop-${nav.label.toLowerCase().replace(/\s+/g, "-")}`),
+                        umamiClick(
+                          `nav-desktop-${nav.label.toLowerCase().replace(/\s+/g, "-")}`,
+                        ),
                       )}
                     >
                       <div className="h-16 w-16 md:h-20 md:w-20 lg:h-24 lg:w-24 xl:h-16 xl:w-16">
@@ -310,10 +319,7 @@ export default function Header(): JSX.Element {
           </nav>
 
           <div className="flex gap-x-2 items-center xl:hidden">
-            <SettingsDropdown
-              iconSize={22}
-              triggerClassName="mr-2 p-2"
-            />
+            <SettingsDropdown iconSize={22} triggerClassName="mr-2 p-2" />
             <button
               onClick={() => {
                 trackEvent("nav-mobile-toggle", { opened: !isNavOpened });
@@ -347,7 +353,9 @@ export default function Header(): JSX.Element {
                 pathname === item.href
                   ? "text-white pointer-events-none"
                   : "text-beige",
-                umamiClick(`nav-mobile-${item.label.toLowerCase().replace(/\s+/g, "-")}`),
+                umamiClick(
+                  `nav-mobile-${item.label.toLowerCase().replace(/\s+/g, "-")}`,
+                ),
               )}
             >
               <Image
@@ -406,7 +414,9 @@ export default function Header(): JSX.Element {
               pathname === item.href
                 ? "text-white pointer-events-none"
                 : "text-beige",
-              umamiClick(`nav-database-${item.label.toLowerCase().replace(/\s+/g, "-")}`),
+              umamiClick(
+                `nav-database-${item.label.toLowerCase().replace(/\s+/g, "-")}`,
+              ),
             )}
           >
             <Image
@@ -425,9 +435,6 @@ export default function Header(): JSX.Element {
           </Link>
         ))}
 
-        <div className="xl:hidden mt-4 pt-2 border-t border-beige/50">
-          <h3 className="text-beige text-xl text-center">Story</h3>
-        </div>
         <div className="grid grid-cols-2 gap-3 xl:hidden">
           <a
             href="https://nier.fandom.com/wiki/NieR_Reincarnation"
@@ -491,9 +498,6 @@ export default function Header(): JSX.Element {
           </a>
         </div>
 
-        <div className="xl:hidden mt-4 pt-2 border-t border-beige/50">
-          <h3 className="text-beige text-xl text-center">Playing the Game</h3>
-        </div>
         <div className="grid grid-cols-2 gap-3 xl:hidden">
           <a
             href="https://lunar-tear.com/"

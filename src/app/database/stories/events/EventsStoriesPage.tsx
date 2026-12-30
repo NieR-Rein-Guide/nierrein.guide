@@ -3,18 +3,13 @@
 import type { JSX } from "react";
 import Layout from "@components/Layout";
 import Meta from "@components/Meta";
-import Link from "next/link";
-import SVG from "react-inlinesvg";
 import type { event } from "@generated/prisma-dump/client";
 import { CDN_URL } from "@config/constants";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import FormControl from "@mui/material/FormControl";
-import InputLabel from "@mui/material/InputLabel";
-import MenuItem from "@mui/material/MenuItem";
-import Select from "@mui/material/Select";
-import Squares from "@components/decorations/Squares";
+import classNames from "classnames";
 import StoriesLayout from "@components/Layout/StoriesLayout";
+import { StoryContent } from "@components/stories/StoryContent";
 
 interface Props {
   events: event[];
@@ -33,8 +28,7 @@ export default function EventsStoriesPage({
   const [eventIndex, setEventIndex] = useState(() =>
     resolveEventId(initialEventId),
   );
-  const [prevInitialEventId, setPrevInitialEventId] =
-    useState(initialEventId);
+  const [prevInitialEventId, setPrevInitialEventId] = useState(initialEventId);
 
   // Sync the selection when the URL changes (shared links, back/forward).
   if (prevInitialEventId !== initialEventId) {
@@ -47,6 +41,12 @@ export default function EventsStoriesPage({
     router.push(`/database/stories/events?event=${id}`);
   }
 
+  const currentEvent = events.find((e) => e.id === eventIndex);
+  const currentStories = (currentEvent?.stories ?? []) as {
+    story: string;
+    image_path: string;
+  }[];
+
   return (
     <Layout>
       <Meta
@@ -55,71 +55,46 @@ export default function EventsStoriesPage({
         cover="https://nierrein.guide/cover-stories.jpg"
       />
 
-      <nav className="mb-16">
-        <Link href="/database" passHref={true} className="btn">
-          <SVG src="/decorations/arrow-left.svg" className="h-6" />
-          <span>Return to Database</span>
-        </Link>
-      </nav>
-
       <StoriesLayout>
-        <div className="relative">
-          <div className="flex items-center gap-y-4 gap-x-4 bg-grey-dark border border-beige/50 p-4 mb-8">
-            <FormControl className="flex-1">
-              <InputLabel id="season-index">Event</InputLabel>
-              <Select
-                labelId="season-index"
-                value={eventIndex}
-                label="Type"
-                onChange={(e) => {
-                  handleEventChange(e.target.value);
-                }}
+        <div>
+          <div
+            className="entity-grid"
+            role="tablist"
+            aria-label="Select an event"
+          >
+            {events.map((event) => (
+              <button
+                key={event.id}
+                role="tab"
+                aria-selected={event.id === eventIndex}
+                className={classNames(
+                  "entity-grid__item",
+                  event.id === eventIndex && "entity-grid__item--active",
+                )}
+                onClick={() => handleEventChange(event.id)}
               >
-                {events.map((event) => (
-                  <MenuItem
-                    className="flex items-center justify-between"
-                    key={event.id}
-                    value={event.id}
-                  >
-                    <span>{event.name}</span>
-                    <img
-                      className="h-16"
-                      src={`${CDN_URL}${event.image_path}.png`}
-                      alt={event.name}
-                      loading="lazy"
-                    />
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
+                {event.image_path && (
+                  <img
+                    className="entity-grid__image"
+                    src={`${CDN_URL}${event.image_path}.png`}
+                    alt=""
+                    loading="lazy"
+                  />
+                )}
+                <span className="entity-grid__name">{event.name}</span>
+              </button>
+            ))}
           </div>
 
-          <article className="relative bordered bg-grey-dark p-4 rounded-lg">
-            <Squares />
-            {events
-              .filter((event) => event.id === eventIndex)
-              .map((event) => (
-                <div key={event.id}>
-                  {((event.stories ?? []) as { story: string; image_path: string }[]).map(
-                    ({ story, image_path }, index) => (
-                    <div key={index} className="my-4">
-                      <img
-                        className="mb-4"
-                        src={`${CDN_URL}${image_path}`}
-                        alt={`Story ${index + 1} image`}
-                        loading="lazy"
-                      />
-                      <p
-                        className="whitespace-pre-wrap mb-4 pl-4"
-                        dangerouslySetInnerHTML={{
-                          __html: story,
-                        }}
-                      ></p>
-                    </div>
-                  ))}
-                </div>
-              ))}
-          </article>
+          {currentEvent && currentStories.length > 0 && (
+            <article className="relative bordered bg-grey-dark p-6 md:p-10">
+              <StoryContent
+                stories={currentStories}
+                title={currentEvent.name}
+                subtitle="Event story"
+              />
+            </article>
+          )}
         </div>
       </StoriesLayout>
     </Layout>

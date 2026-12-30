@@ -3,18 +3,20 @@
 import type { JSX } from "react";
 import Layout from "@components/Layout";
 import Meta from "@components/Meta";
-import Link from "next/link";
-import SVG from "react-inlinesvg";
 import type { character } from "@generated/prisma-dump/client";
+import { CDN_URL } from "@config/constants";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import FormControl from "@mui/material/FormControl";
-import InputLabel from "@mui/material/InputLabel";
-import MenuItem from "@mui/material/MenuItem";
-import Select from "@mui/material/Select";
-import Squares from "@components/decorations/Squares";
 import StoriesLayout from "@components/Layout/StoriesLayout";
-import { CharacterHiddenStory } from "@components/stories/CharacterHiddenStory";
+import { StoryDivider } from "@components/stories/StoryContent";
+import StaggeredDiamondGrid from "@components/stories/StaggeredDiamondGrid";
+
+type HiddenStoryEntry = {
+  Name: string;
+  Number: number;
+  story: string;
+  image_path: string;
+};
 
 interface Props {
   characters: character[];
@@ -35,11 +37,9 @@ export default function HiddenStoriesPage({
   const [characterIndex, setCharacterIndex] = useState(() =>
     resolveCharacterId(initialCharacterId),
   );
-  const [prevInitialCharacterId, setPrevInitialCharacterId] = useState(
-    initialCharacterId,
-  );
+  const [prevInitialCharacterId, setPrevInitialCharacterId] =
+    useState(initialCharacterId);
 
-  // Sync the selection when the URL changes (shared links, back/forward).
   if (prevInitialCharacterId !== initialCharacterId) {
     setPrevInitialCharacterId(initialCharacterId);
     setCharacterIndex(resolveCharacterId(initialCharacterId));
@@ -50,6 +50,12 @@ export default function HiddenStoriesPage({
     router.push(`/database/stories/hidden-stories?character=${id}`);
   }
 
+  const currentCharacter = characters.find(
+    (c) => c.character_id === characterIndex,
+  );
+  const hiddenStories = (currentCharacter?.hidden_stories ??
+    []) as HiddenStoryEntry[];
+
   return (
     <Layout>
       <Meta
@@ -58,49 +64,55 @@ export default function HiddenStoriesPage({
         cover="https://nierrein.guide/cover-stories.jpg"
       />
 
-      <nav className="mb-16">
-        <Link href="/database" passHref={true} className="btn">
-          <SVG src="/decorations/arrow-left.svg" className="h-6" />
-          <span>Return to Database</span>
-        </Link>
-      </nav>
-
       <StoriesLayout>
-        <div className="relative">
-          <div className="flex items-center gap-y-4 gap-x-4 bg-grey-dark border border-beige/50 p-4 mb-8">
-            <FormControl className="flex-1">
-              <InputLabel id="season-index">Character</InputLabel>
-              <Select
-                labelId="season-index"
-                value={characterIndex}
-                label="Type"
-                onChange={(e) => {
-                  handleCharacterChange(e.target.value);
-                }}
-              >
-                {characters.map((character) => (
-                  <MenuItem
-                    key={character.character_id}
-                    value={character.character_id}
-                  >
-                    {character.name}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-          </div>
+        <div>
+          <StaggeredDiamondGrid
+            items={characters.map((character) => ({
+              id: character.character_id,
+              name: character.name,
+              imagePath: character.image_path,
+            }))}
+            selectedId={characterIndex}
+            onSelect={handleCharacterChange}
+            ariaLabel="Select a character"
+          />
 
-          <article className="relative bordered bg-grey-dark p-4 rounded-lg">
-            <Squares />
-            {characters
-              .filter((character) => character.character_id === characterIndex)
-              .map((character) => (
-                <CharacterHiddenStory
-                  key={character.character_id}
-                  character={character}
-                />
-              ))}
-          </article>
+          {currentCharacter && hiddenStories.length > 0 && (
+            <article className="relative bordered bg-grey-dark p-6 md:p-10">
+              <div className="story-reader">
+                <h2 className="story-reader__title">{currentCharacter.name}</h2>
+                <p className="story-reader__subtitle">Hidden stories</p>
+
+                {hiddenStories.map(
+                  ({ Name, Number, story, image_path }, index) => (
+                    <div key={index}>
+                      {index > 0 && <StoryDivider />}
+                      <div className="story-segment">
+                        <h3
+                          className="story-reader__title"
+                          style={{ fontSize: "1.5rem", marginBottom: "1.5rem" }}
+                        >
+                          {Name} ({Number})
+                        </h3>
+                        {image_path && (
+                          <img
+                            className="story-segment__image"
+                            src={`${CDN_URL}${image_path}`}
+                            alt={`Story illustration ${index + 1}`}
+                            loading="lazy"
+                          />
+                        )}
+                        <div
+                          className="story-segment__text"
+                          dangerouslySetInnerHTML={{ __html: story }}
+                        />
+                      </div>
+                    </div>
+                  ),
+                )}
+              </div>
+            </article>
+          )}
         </div>
       </StoriesLayout>
     </Layout>

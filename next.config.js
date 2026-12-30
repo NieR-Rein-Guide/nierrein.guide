@@ -1,5 +1,6 @@
 module.exports = {
   reactStrictMode: false,
+  reactCompiler: true,
   cacheComponents: true,
   // Preserve the existing link prefetch behavior while adopting Cache Components.
   partialPrefetching: false,

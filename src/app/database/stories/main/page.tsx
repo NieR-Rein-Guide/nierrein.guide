@@ -24,8 +24,15 @@ export default async function Page({ searchParams }: PageProps) {
       },
       include: {
         main_quest_route: {
+          orderBy: {
+            order: "asc",
+          },
           include: {
-            main_quest_chapter: true,
+            main_quest_chapter: {
+              orderBy: {
+                order: "asc",
+              },
+            },
           },
         },
       },

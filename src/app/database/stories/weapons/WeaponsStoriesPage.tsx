@@ -3,7 +3,7 @@
 import type { JSX } from "react";
 import Layout from "@components/Layout";
 import Meta from "@components/Meta";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import type {
   weapon,
   weapon_story,
@@ -11,10 +11,6 @@ import type {
 } from "@generated/prisma-dump/client";
 import { CDN_URL } from "@config/constants";
 import RARITY from "@utils/rarity";
-import Autocomplete from "@mui/material/Autocomplete";
-import TextField from "@mui/material/TextField";
-import { useRouter } from "next/navigation";
-import { Box } from "@mui/system";
 import WeaponThumbnail from "@components/WeaponThumbnail";
 import StoriesLayout from "@components/Layout/StoriesLayout";
 
@@ -24,43 +20,16 @@ interface DatabaseStoriesWeaponsProps {
       weapon_story: weapon_story;
     })[];
   })[];
-  selectWeapons: {
-    slug: string;
-    name: string;
-    image_path: string;
-  }[];
 }
 
 export default function WeaponsStoriesPage({
   weapons,
-  selectWeapons,
 }: DatabaseStoriesWeaponsProps): JSX.Element {
-  const router = useRouter();
-  const firstUpdate = useRef(true);
+  const [search, setSearch] = useState("");
 
-  const [weaponSlug, setWeaponSlug] = useState("all");
-
-  useEffect(() => {
-    if (firstUpdate.current) return;
-    const params = new URLSearchParams();
-
-    if (weaponSlug !== "all") {
-      params.append("weapon", weaponSlug);
-    }
-
-    router.push(`/database/stories/weapons?${params.toString()}`);
-  }, [weaponSlug]);
-
-  useEffect(() => {
-    if (firstUpdate.current) {
-      firstUpdate.current = false;
-      return;
-    }
-  }, []);
-
-  function resetFilters() {
-    setWeaponSlug("all");
-  }
+  const filteredWeapons = weapons.filter((weapon) =>
+    weapon.name.toLowerCase().includes(search.toLowerCase()),
+  );
 
   return (
     <Layout>
@@ -71,60 +40,31 @@ export default function WeaponsStoriesPage({
       />
 
       <StoriesLayout>
-        <div className="flex flex-col items-center md:flex-row gap-y-4 gap-x-4 bg-grey-dark border border-beige/50 p-4 mb-8">
-          <Autocomplete
-            onChange={(e, weapon) => {
-              if (!weapon) {
-                setWeaponSlug("all");
-                return;
-              }
-              setWeaponSlug(weapon.slug);
-            }}
-            className="w-full md:w-72"
-            options={selectWeapons}
-            getOptionLabel={(option) =>
-              typeof option === "object" && `${option.name}`
-            }
-            autoHighlight
-            renderOption={(props, option) => (
-              <Box
-                component="li"
-                sx={{ "& > img": { mr: 2, flexShrink: 0 } }}
-                {...props}
-              >
-                <img
-                  loading="lazy"
-                  width="40"
-                  height="40"
-                  src={`${CDN_URL}${option.image_path}standard.png`}
-                />
-                {option.name}
-              </Box>
-            )}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="Search weapon..."
-                slotProps={{
-                  ...params.slotProps,
-                  htmlInput: {
-                    ...params.slotProps.htmlInput,
-                    autoComplete: "new-password", // disable autocomplete and autofill
-                  },
-                }}
-              />
-            )}
-          />
-        </div>
+        <input
+          type="text"
+          className="entity-search"
+          placeholder="Search weapons..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
 
-        <div>
-          {weapons
-            .map((weapon) => (
-              <div
-                key={weapon.weapon_id}
-                className="lg:col-start-3 lg:col-span-8 flex flex-col md:flex-row gap-x-4 bg-grey-dark bordered relative p-4"
-              >
-                <div className="ml-auto mr-auto mb-4 md:mb-0 md:ml-0 md:mr-0">
+        <div className="flex flex-col gap-6">
+          {filteredWeapons.map((weapon) => (
+            <article
+              key={weapon.weapon_id}
+              className="story-card relative bordered bg-grey-dark p-6 md:p-8"
+            >
+              {weapon.image_path && (
+                <img
+                  className="story-card__bg"
+                  src={`${CDN_URL}${weapon.image_path}full.png`}
+                  alt=""
+                  loading="lazy"
+                  aria-hidden="true"
+                />
+              )}
+              <div className="story-card__content flex flex-col md:flex-row gap-6">
+                <div className="flex-shrink-0 mx-auto md:mx-0">
                   <WeaponThumbnail
                     href={`/weapons/${weapon.slug}`}
                     image_path={weapon.image_path}
@@ -135,28 +75,36 @@ export default function WeaponsStoriesPage({
                     element={weapon.attribute}
                   />
                 </div>
-                <div>
-                  <h3 className="font-labor text-center md:text-left md:text-lg text-beige mb-1">
+                <div className="story-reader" style={{ maxWidth: "none" }}>
+                  <h3
+                    className="story-reader__title"
+                    style={{
+                      textAlign: "left",
+                      fontSize: "1.5rem",
+                      marginBottom: "1rem",
+                    }}
+                  >
                     {weapon.name}
                   </h3>
                   {weapon.weapon_story_link.map((story) => (
                     <div
                       key={story.weapon_story_id}
-                      className="text-beige-text whitespace-pre-wrap text-base mt-2 mb-4"
+                      className="story-segment__text"
                       dangerouslySetInnerHTML={{
                         __html: story.weapon_story.story.replaceAll(
                           "\\n",
                           "<br>",
                         ),
                       }}
-                    ></div>
+                    />
                   ))}
                 </div>
               </div>
-            ))}
+            </article>
+          ))}
 
-          {weapons.length === 0 && (
-            <div className="bg-grey-dark text-beige transition-colors w-full border-b border-beige-inactive/50 p-8 text-center rounded-lg">
+          {filteredWeapons.length === 0 && (
+            <div className="bg-grey-dark text-beige w-full border border-beige-inactive/50 p-8 text-center">
               <img
                 className="inline-block"
                 src="/decorations/fio-confused.png"
@@ -164,8 +112,8 @@ export default function WeaponsStoriesPage({
               />
               <p className="mt-4">Sorry, no weapons found.</p>
               <div className="flex justify-center mt-4">
-                <button onClick={resetFilters} className="btn">
-                  Try resetting filters
+                <button onClick={() => setSearch("")} className="btn">
+                  Clear search
                 </button>
               </div>
             </div>

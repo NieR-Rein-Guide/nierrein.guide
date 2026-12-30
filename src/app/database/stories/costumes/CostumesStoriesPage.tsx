@@ -3,76 +3,29 @@
 import type { JSX } from "react";
 import Layout from "@components/Layout";
 import Meta from "@components/Meta";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import type { character, costume } from "@generated/prisma-dump/client";
 import { CDN_URL } from "@config/constants";
 import CostumeThumbnail from "@components/CostumeThumbnail";
 import RARITY from "@utils/rarity";
-import Autocomplete from "@mui/material/Autocomplete";
-import TextField from "@mui/material/TextField";
-import CostumeSelect from "@components/characters/CostumeSelect";
-import { useRouter } from "next/navigation";
-import { Box } from "@mui/system";
 import StoriesLayout from "@components/Layout/StoriesLayout";
 
 interface DatabaseStoriesCostumesProps {
   costumes: (costume & {
     character: character;
   })[];
-  selectCostumes: {
-    release_time: Date;
-    slug: string;
-    title: string;
-    image_path_base: string;
-    character: character;
-  }[];
-  selectCharacters: {
-    slug: string;
-    name: string;
-    image_path: string;
-  }[];
 }
 
 export default function CostumesStoriesPage({
   costumes,
-  selectCostumes,
-  selectCharacters,
 }: DatabaseStoriesCostumesProps): JSX.Element {
-  const router = useRouter();
-  const firstUpdate = useRef(true);
+  const [search, setSearch] = useState("");
 
-  const [costumeSlug, setCostumeSlug] = useState("all");
-  const [characterSlug, setCharacterSlug] = useState("all");
-
-  useEffect(() => {
-    if (firstUpdate.current) return;
-    const params = new URLSearchParams();
-
-    if (characterSlug !== "all" && costumeSlug === "all") {
-      params.append("character", characterSlug);
-    }
-    if (costumeSlug !== "all") {
-      params.append("costume", costumeSlug);
-    }
-    if (costumeSlug !== "all" && characterSlug !== "all") {
-      setCharacterSlug("all");
-      return;
-    }
-
-    router.push(`/database/stories/costumes?${params.toString()}`);
-  }, [characterSlug, costumeSlug]);
-
-  useEffect(() => {
-    if (firstUpdate.current) {
-      firstUpdate.current = false;
-      return;
-    }
-  }, []);
-
-  function resetFilters() {
-    setCostumeSlug("all");
-    setCharacterSlug("all");
-  }
+  const filteredCostumes = costumes.filter(
+    (costume) =>
+      costume.title.toLowerCase().includes(search.toLowerCase()) ||
+      costume.character.name.toLowerCase().includes(search.toLowerCase()),
+  );
 
   return (
     <Layout>
@@ -83,70 +36,31 @@ export default function CostumesStoriesPage({
       />
 
       <StoriesLayout>
-        <div className="flex flex-col items-center md:flex-row gap-y-4 gap-x-4 bg-grey-dark border border-beige/50 p-4 mb-8">
-          <Autocomplete
-            onChange={(e, character) => {
-              if (!character) {
-                setCharacterSlug("all");
-                return;
-              }
-              setCharacterSlug(character.slug);
-            }}
-            className="w-full md:w-72"
-            options={selectCharacters}
-            getOptionLabel={(option) =>
-              typeof option === "object" && `${option.name}`
-            }
-            autoHighlight
-            renderOption={(props, option) => (
-              <Box
-                component="li"
-                sx={{ "& > img": { mr: 2, flexShrink: 0 } }}
-                {...props}
-              >
+        <input
+          type="text"
+          className="entity-search"
+          placeholder="Search costumes or characters..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+
+        <div className="flex flex-col gap-6">
+          {filteredCostumes.map((costume) => (
+            <article
+              key={costume.costume_id}
+              className="story-card relative bordered bg-grey-dark p-6 md:p-8"
+            >
+              {costume.image_path_base && (
                 <img
+                  className="story-card__bg"
+                  src={`${CDN_URL}${costume.image_path_base}battle.png`}
+                  alt=""
                   loading="lazy"
-                  width="40"
-                  height="40"
-                  src={`${CDN_URL}${option.image_path}`}
+                  aria-hidden="true"
                 />
-                {option.name}
-              </Box>
-            )}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="Search character..."
-                slotProps={{
-                  ...params.slotProps,
-                  htmlInput: {
-                    ...params.slotProps.htmlInput,
-                    autoComplete: "new-password", // disable autocomplete and autofill
-                  },
-                }}
-              />
-            )}
-          />
-          <p>or</p>
-          <CostumeSelect
-            costumes={selectCostumes}
-            onSelect={(e, costume) => {
-              if (!costume) {
-                setCostumeSlug("all");
-                return;
-              }
-              setCostumeSlug(costume.slug);
-            }}
-          />
-        </div>
-        <div>
-          {costumes
-            .map((costume) => (
-              <div
-                key={costume.costume_id}
-                className="flex flex-col md:flex-row gap-x-4 bg-grey-dark bordered relative p-4"
-              >
-                <div className="ml-auto mr-auto mb-4 md:mb-0 md:ml-0 md:mr-0">
+              )}
+              <div className="story-card__content flex flex-col md:flex-row gap-6">
+                <div className="flex-shrink-0 mx-auto md:mx-0">
                   <CostumeThumbnail
                     href={`/characters/${costume.character.slug}/${costume.slug}`}
                     src={`${CDN_URL}${costume.image_path_base}battle.png`}
@@ -154,24 +68,36 @@ export default function CostumesStoriesPage({
                     rarity={RARITY[costume.rarity]}
                   />
                 </div>
-                <div className="text-beige-text whitespace-pre-wrap text-base mb-4">
-                  <h3 className="font-labor text-center md:text-left md:text-lg text-beige mb-1">
+                <div className="story-reader" style={{ maxWidth: "none" }}>
+                  <h3
+                    className="story-reader__title"
+                    style={{
+                      textAlign: "left",
+                      fontSize: "1.5rem",
+                      marginBottom: "0.25rem",
+                    }}
+                  >
                     {costume.title}
                   </h3>
+                  <p
+                    className="story-reader__subtitle"
+                    style={{ textAlign: "left", marginBottom: "1rem" }}
+                  >
+                    {costume.character.name}
+                  </p>
                   <div
+                    className="story-segment__text"
                     dangerouslySetInnerHTML={{
-                      __html: `${costume.description.replaceAll(
-                        "\\n",
-                        "<br>",
-                      )}`,
+                      __html: costume.description.replaceAll("\\n", "<br>"),
                     }}
                   />
                 </div>
               </div>
-            ))}
+            </article>
+          ))}
 
-          {costumes.length === 0 && (
-            <div className="bg-grey-dark text-beige transition-colors w-full border-b border-beige-inactive/50 p-8 text-center rounded-lg">
+          {filteredCostumes.length === 0 && (
+            <div className="bg-grey-dark text-beige w-full border border-beige-inactive/50 p-8 text-center">
               <img
                 className="inline-block"
                 src="/decorations/fio-confused.png"
@@ -179,8 +105,11 @@ export default function CostumesStoriesPage({
               />
               <p className="mt-4">Sorry, no costumes found.</p>
               <div className="flex justify-center mt-4">
-                <button onClick={resetFilters} className="btn">
-                  Try resetting filters
+                <button
+                  onClick={() => setSearch("")}
+                  className="btn"
+                >
+                  Clear search
                 </button>
               </div>
             </div>

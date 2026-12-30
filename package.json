@@ -45,6 +45,7 @@
     "@tiptap/starter-kit": "^3.35.3",
     "@types/three": "^0.188.0",
     "axios": "^1.23.0",
+    "babel-plugin-react-compiler": "^1.0.0",
     "classnames": "^2.5.1",
     "date-fns": "^4.4.0",
     "date-fns-tz": "^3.2.0",

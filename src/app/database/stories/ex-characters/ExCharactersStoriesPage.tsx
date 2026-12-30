@@ -3,18 +3,12 @@
 import type { JSX } from "react";
 import Layout from "@components/Layout";
 import Meta from "@components/Meta";
-import Link from "next/link";
-import SVG from "react-inlinesvg";
 import type { character } from "@generated/prisma-dump/client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import FormControl from "@mui/material/FormControl";
-import InputLabel from "@mui/material/InputLabel";
-import MenuItem from "@mui/material/MenuItem";
-import Select from "@mui/material/Select";
-import Squares from "@components/decorations/Squares";
 import StoriesLayout from "@components/Layout/StoriesLayout";
-import { ExCharacterStory } from "@components/stories/ExCharacterStory";
+import { StoryContent } from "@components/stories/StoryContent";
+import StaggeredDiamondGrid from "@components/stories/StaggeredDiamondGrid";
 
 interface Props {
   characters: character[];
@@ -35,11 +29,9 @@ export default function ExCharactersStoriesPage({
   const [characterIndex, setCharacterIndex] = useState(() =>
     resolveCharacterId(initialCharacterId),
   );
-  const [prevInitialCharacterId, setPrevInitialCharacterId] = useState(
-    initialCharacterId,
-  );
+  const [prevInitialCharacterId, setPrevInitialCharacterId] =
+    useState(initialCharacterId);
 
-  // Sync the selection when the URL changes (shared links, back/forward).
   if (prevInitialCharacterId !== initialCharacterId) {
     setPrevInitialCharacterId(initialCharacterId);
     setCharacterIndex(resolveCharacterId(initialCharacterId));
@@ -50,6 +42,14 @@ export default function ExCharactersStoriesPage({
     router.push(`/database/stories/ex-characters?character=${id}`);
   }
 
+  const currentCharacter = characters.find(
+    (c) => c.character_id === characterIndex,
+  );
+  const currentStories = (currentCharacter?.ex_stories ?? []) as {
+    story: string;
+    image_path: string;
+  }[];
+
   return (
     <Layout>
       <Meta
@@ -58,49 +58,28 @@ export default function ExCharactersStoriesPage({
         cover="https://nierrein.guide/cover-stories.jpg"
       />
 
-      <nav className="mb-16">
-        <Link href="/database" passHref={true} className="btn">
-          <SVG src="/decorations/arrow-left.svg" className="h-6" />
-          <span>Return to Database</span>
-        </Link>
-      </nav>
-
       <StoriesLayout>
-        <div className="relative">
-          <div className="flex items-center gap-y-4 gap-x-4 bg-grey-dark border border-beige/50 p-4 mb-8">
-            <FormControl className="flex-1">
-              <InputLabel id="season-index">EX Character</InputLabel>
-              <Select
-                labelId="season-index"
-                value={characterIndex}
-                label="Type"
-                onChange={(e) => {
-                  handleCharacterChange(e.target.value);
-                }}
-              >
-                {characters.map((character) => (
-                  <MenuItem
-                    key={character.character_id}
-                    value={character.character_id}
-                  >
-                    {character.name}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-          </div>
+        <div>
+          <StaggeredDiamondGrid
+            items={characters.map((character) => ({
+              id: character.character_id,
+              name: character.name,
+              imagePath: character.image_path,
+            }))}
+            selectedId={characterIndex}
+            onSelect={handleCharacterChange}
+            ariaLabel="Select a character"
+          />
 
-          <article className="relative bordered bg-grey-dark p-4 rounded-lg">
-            <Squares />
-            {characters
-              .filter((character) => character.character_id === characterIndex)
-              .map((character) => (
-                <ExCharacterStory
-                  key={character.character_id}
-                  character={character}
-                />
-              ))}
-          </article>
+          {currentCharacter && currentStories.length > 0 && (
+            <article className="relative bordered bg-grey-dark p-6 md:p-10">
+              <StoryContent
+                stories={currentStories}
+                title={currentCharacter.name}
+                subtitle="EX story"
+              />
+            </article>
+          )}
         </div>
       </StoriesLayout>
     </Layout>

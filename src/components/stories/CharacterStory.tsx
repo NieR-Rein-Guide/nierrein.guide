@@ -41,7 +41,7 @@ export function CharacterStory({
   if (!framed) return content;
 
   return (
-    <article className="relative bordered bg-grey-dark p-4 rounded-lg">
+    <article className="relative bordered bg-grey-dark p-4">
       <Squares />
       {content}
     </article>
