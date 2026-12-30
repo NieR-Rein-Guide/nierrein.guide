@@ -1,7 +1,6 @@
 import Notice from "@components/Notice";
 import { notification } from "@generated/prisma-dump/client";
-import Link from "next/link";
-import { BtnSecondary } from "./btn";
+import BtnSecondary from "./btn/secondary";
 
 import type { JSX } from "react";
 
@@ -32,9 +31,7 @@ export default function Notifications({
 
       {hasBtn && (
         <div className="flex justify-center mt-8">
-          <Link href="/notices" passHref legacyBehavior>
-            <BtnSecondary>See more notices</BtnSecondary>
-          </Link>
+          <BtnSecondary href="/notices">See more notices</BtnSecondary>
         </div>
       )}
     </div>

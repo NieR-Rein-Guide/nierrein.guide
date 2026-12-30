@@ -1,3 +1,5 @@
+"use client";
+
 import weaponsIcons from "@utils/weaponsIcons";
 import RARITY from "@utils/rarity";
 import classNames from "classnames";

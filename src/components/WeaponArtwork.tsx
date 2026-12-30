@@ -21,6 +21,8 @@ export default function WeaponArtwork({ weapon }: { weapon: Weapon }) {
             className="absolute top-1/2 left-1/2 transform -translate-y-1/2 -translate-x-1/2"
             src={`${CDN_URL}${weapon.image_path}full.png`}
             alt={`${weapon.name} thumbnail`}
+            loading="lazy"
+            decoding="async"
           />
         </div>
 

@@ -24,7 +24,7 @@ import {
   rarityLookup as debrisRarityLookup,
 } from "@components/database/debris";
 import MemoirThumbnail from "@components/MemoirThumbnail";
-import { BtnSecondary } from "@components/btn";
+import BtnSecondary from "@components/btn/secondary";
 import toast from "react-hot-toast";
 import axios from "axios";
 import { useRouter } from "next/navigation";

@@ -5,8 +5,6 @@ import Layout from "@components/Layout";
 import React, { useState, type JSX } from "react";
 import { CDN_URL } from "@config/constants";
 import WeaponInfo from "@components/WeaponInfo";
-import Link from "next/link";
-import SVG from "react-inlinesvg";
 import {
   weapon,
   weapon_ability,
@@ -18,10 +16,7 @@ import {
   weapon_story_link,
 } from "@generated/prisma-dump/client";
 import Radio from "@components/form/Radio";
-import Slider from "rc-slider";
-import "rc-slider/assets/index.css";
 import { Event } from "../../models/types";
-import Switch from "@mui/material/Switch";
 import { useSettingsStore } from "@store/settings";
 
 interface CharactersPageProps {
@@ -45,11 +40,9 @@ export default function WeaponPage({
   events,
 }: CharactersPageProps): JSX.Element {
   const lastStageWeapon = weapon[weapon.length - 1];
-  const [skillLevel, setSkillLevel] = useState(15);
   const [evolutionStage, setEvolutionStage] = useState(weapon.length - 1);
-
-  const isExalted = useSettingsStore((state) => state.isExalted);
-  const setIsExalted = useSettingsStore((state) => state.setIsExalted);
+  // Settings store is 0-indexed (0 = Lv. 1); WeaponInfo expects 1-15.
+  const skillLevel = useSettingsStore((state) => state.skillLevel) + 1;
 
   return (
     <Layout>
@@ -60,35 +53,7 @@ export default function WeaponPage({
       />
 
       <nav className="flex flex-col md:flex-row items-center justify-between gap-2 mb-4">
-        <Link href="/weapons" passHref={true} className="btn">
-          <SVG src="/decorations/arrow-left.svg" className="h-6" />
-          <span>Return to Weapons</span>
-        </Link>
-
         <div className="flex items-center flex-wrap justify-around gap-4 bg-grey-dark px-4 py-6 mb-6 bordered relative">
-          <div className="flex items-center sm:items-start sm:flex-col h-9">
-            <label htmlFor="exalt" className="text-beige cursor-pointer">
-              Refined Stats
-            </label>
-            <Switch
-              id="exalt"
-              size="small"
-              onChange={(e) => setIsExalted(e.target.checked)}
-              checked={isExalted}
-            />
-          </div>
-
-          <div className="hidden md:block mr-4 w-32">
-            <p className="text-beige">Skill Lv. {skillLevel}</p>
-            <Slider
-              value={skillLevel}
-              className="mt-2 xl:mt-0 max-w-lg"
-              min={1}
-              max={15}
-              onChange={(value) => setSkillLevel(value as number)}
-            />
-          </div>
-
           {(weapon[0].is_ex_weapon && (
             <>
               <Radio

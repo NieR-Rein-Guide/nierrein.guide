@@ -51,7 +51,7 @@ export function EventsListing({
       <div
         className={classNames(
           cardContainerClasses,
-          "[&>*]:[content-visibility:auto] [&>*]:[contain-intrinsic-size:auto_400px]",
+          "[&>*]:min-w-0 [&>*]:[content-visibility:auto] [&>*]:[contain-intrinsic-size:auto_400px]",
         )}
       >
         {events.map((event) => (

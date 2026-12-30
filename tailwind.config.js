@@ -44,7 +44,7 @@ module.exports = {
       },
       fontFamily: {
         display: [
-          "Cormorant",
+          "var(--font-cormorant)",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
@@ -53,7 +53,7 @@ module.exports = {
           "sans-serif",
         ],
         labor: [
-          "Noto Sans",
+          "var(--font-noto-sans)",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",

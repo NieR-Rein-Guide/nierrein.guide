@@ -39,9 +39,9 @@ import Modal from "@mui/material/Modal";
 import TextField from "@mui/material/TextField";
 import Tooltip from "@mui/material/Tooltip";
 import Select from "@mui/material/Select";
-import { BtnSecondary } from "@components/btn";
+import BtnSecondary from "@components/btn/secondary";
 import axios from "axios";
-import Wysiwyg from "@components/Wysiwyg";
+import dynamic from "next/dynamic";
 import toast from "react-hot-toast";
 import { useRouter, useSearchParams } from "next/navigation";
 import CostumeSelect from "@components/characters/CostumeSelect";
@@ -50,6 +50,16 @@ import { RANK_THUMBNAILS } from "@utils/rankThumbnails";
 import ATTRIBUTES from "@utils/attributes";
 import Element from "@components/Element";
 import { useCurrentDate } from "@components/CurrentDateProvider";
+
+const Wysiwyg = dynamic(() => import("@components/Wysiwyg"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex flex-col wysiwyg" aria-hidden="true">
+      <div className="tiptap__menubar h-7" />
+      <div className="tiptap__editor min-h-[118px]" />
+    </div>
+  ),
+});
 
 const DEFAULT_DESCRIPTION = "<p>My awesome (and objective) tierlist.</p>";
 

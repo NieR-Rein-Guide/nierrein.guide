@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, type JSX } from "react";
 import RARITY from "@utils/rarity";
 import classNames from "classnames";

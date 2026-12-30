@@ -28,13 +28,13 @@ h5,
 h6,
 .serif {
   letter-spacing: -0.5px;
-  font-family: "Cormorant", serif;
+  font-family: var(--font-cormorant), serif;
   line-height: 1;
   font-weight: 500;
 }
 
 .serif {
-  font-family: "Cormorant", serif;
+  font-family: var(--font-cormorant), serif;
 }
 
 code {
@@ -502,5 +502,101 @@ canvas {
 .karma-list {
   li:nth-child(3n) {
     margin-bottom: 2rem;
+  }
+}
+
+// ViewTab styles (shared between costume page and tierlists page)
+.view-tab[data-radix-collection-item] {
+  background-color: transparent;
+  color: #bda699;
+  transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.view-tab[data-radix-collection-item]:hover {
+  color: #e6e2cf;
+}
+.view-tab[data-radix-collection-item][data-state="active"] {
+  background-color: transparent;
+  color: #e6e2cf;
+}
+.view-tab .tab-medallion-border {
+  background-color: #4a4341;
+  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.view-tab[data-state="active"] .tab-medallion-border {
+  background-color: #e6e2cf;
+}
+.view-tab .tab-medallion-img {
+  filter: brightness(0.5);
+  transition: filter 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.view-tab[data-state="inactive"]:hover .tab-medallion-img {
+  filter: brightness(0.75);
+}
+.view-tab[data-state="active"] .tab-medallion-img {
+  filter: brightness(1);
+}
+.view-tab .tab-ornament {
+  position: relative;
+  height: 23px;
+  width: 6rem;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.view-tab .tab-ornament svg {
+  position: absolute;
+  top: 0;
+  height: 23px;
+  width: 298px;
+  max-width: none;
+}
+.view-tab .tab-ornament-left {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 45%);
+  mask-image: linear-gradient(to right, transparent, black 45%);
+}
+.view-tab .tab-ornament-left svg {
+  right: 0;
+}
+.view-tab .tab-ornament-right {
+  -webkit-mask-image: linear-gradient(to left, transparent, black 45%);
+  mask-image: linear-gradient(to left, transparent, black 45%);
+}
+.view-tab .tab-ornament-right svg {
+  left: 0;
+}
+.view-tab[data-state="active"] .tab-ornament {
+  opacity: 1;
+}
+.view-tab[data-state="inactive"]:hover .tab-ornament {
+  opacity: 0.4;
+}
+.view-tab .tab-underline {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translateX(-50%) rotate(45deg);
+  background-color: #bda699;
+  opacity: 0;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.view-tab[data-state="active"] .tab-underline {
+  opacity: 1;
+}
+.view-tab[data-state="inactive"]:hover .tab-underline {
+  opacity: 0.4;
+}
+.view-tab:focus-visible {
+  outline: 2px solid #e6e2cf;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .view-tab[data-radix-collection-item],
+  .view-tab .tab-medallion-border,
+  .view-tab .tab-medallion-img,
+  .view-tab .tab-ornament,
+  .view-tab .tab-underline {
+    transition: none;
   }
 }

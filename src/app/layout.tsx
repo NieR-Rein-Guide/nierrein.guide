@@ -1,12 +1,24 @@
-/* eslint-disable @next/next/no-page-custom-font -- Fonts are global in the App Router root layout. */
 import type { Metadata } from "next";
 import Script from "next/script";
+import { Cormorant, Noto_Sans } from "next/font/google";
 import type { JSX } from "react";
 import "@styles/index.scss";
 import Providers from "./providers";
 import { env } from "../env";
 import { SITE_URL } from "@config/constants";
 import { CurrentDateProvider } from "@components/CurrentDateProvider";
+
+const cormorant = Cormorant({
+  subsets: ["latin"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+const notoSans = Noto_Sans({
+  subsets: ["latin"],
+  variable: "--font-noto-sans",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -21,21 +33,11 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>): Promise<JSX.Element> {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${cormorant.variable} ${notoSans.variable}`}
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/icon?family=Material+Icons"
-        />
         <link rel="shortcut icon" href="/favicon.png" />
         <link rel="apple-touch-icon" sizes="64x64" href="/favicon.png" />
         <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />

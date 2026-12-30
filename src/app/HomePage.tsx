@@ -3,24 +3,21 @@
 import type { JSX } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import Image from "next/image";
 import Layout from "@components/Layout";
 import JoinUs from "@components/JoinUs";
 import Meta from "@components/Meta";
 import { Guide, Event } from "@models/types";
-import { BtnSecondary } from "@components/btn";
+import BtnSecondary from "@components/btn/secondary";
 import type { character, costume, notification, weapon } from "@generated/prisma-dump/client";
 import type { loadouts } from "@generated/prisma-nrg/client";
 import LoadoutListingItem from "@components/LoadoutListingItem";
 import NewCostumes from "@components/NewCostumes";
 import NewWeapons from "@components/NewWeapons";
 import NewNotices from "@components/NewNotices";
+import EventsHeader from "@components/EventsHeader";
 import { MAMA_INVITE_URL } from "@config/constants";
-import { useSettingsStore } from "@store/settings";
-import classNames from "classnames";
-import ToggleButton from "@mui/material/ToggleButton";
-import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
-import { MdViewList } from "react-icons/md";
-import { CiViewTimeline } from "react-icons/ci";
+import { RiGithubFill } from "react-icons/ri";
 
 const EventsTimeline = dynamic(() => import("@components/EventsTimeline"), {
   ssr: false,
@@ -28,6 +25,8 @@ const EventsTimeline = dynamic(() => import("@components/EventsTimeline"), {
 const DailyInfoWithNoSSR = dynamic(() => import("@components/DailyQuests"), {
   ssr: false,
 });
+
+const EMPTY_ARRAY: never[] = [];
 
 type Costume = costume & {
   character: character;
@@ -48,19 +47,12 @@ interface HomeProps {
 }
 
 export default function HomePage({
-  events = [],
-  recentCostumes = [],
-  recentWeapons = [],
-  notifications = [],
-  loadouts = [],
+  events = EMPTY_ARRAY,
+  recentCostumes = EMPTY_ARRAY,
+  recentWeapons = EMPTY_ARRAY,
+  notifications = EMPTY_ARRAY,
+  loadouts = EMPTY_ARRAY,
 }: HomeProps): JSX.Element {
-  const eventsDisplayType = useSettingsStore(
-    (state) => state.eventsDisplayType,
-  );
-  const setEventsDisplayType = useSettingsStore(
-    (state) => state.setEventsDisplayType,
-  );
-
   return (
     <Layout hasContainer={false}>
       <Meta />
@@ -74,10 +66,12 @@ export default function HomePage({
                   <span className="absolute left-12 inline-block text-2xl -top-5">
                     Notices
                   </span>
-                  <img
-                    className="max-w-none"
+                  <Image
+                    className="max-w-none w-[200px] h-auto"
                     src="/decorations/parts_decoration_head.png"
                     alt=""
+                    width={134}
+                    height={29}
                   />
                 </h3>
               </div>
@@ -89,31 +83,7 @@ export default function HomePage({
         </div>
 
         <div className="container">
-          <div
-            className={classNames(
-              "hidden lg:flex items-center justify-between",
-              eventsDisplayType === "timeline" ? "mb-4" : "",
-            )}
-          >
-            <Link href="/events" passHref className="btn">
-              See all events
-            </Link>
-
-            <ToggleButtonGroup
-              className="mb-6"
-              value={eventsDisplayType}
-              exclusive
-              onChange={(e, newValue) => setEventsDisplayType(newValue)}
-              aria-label="View"
-            >
-              <ToggleButton value="listing" aria-label="listing">
-                <MdViewList /> <p className="ml-2">Listing</p>
-              </ToggleButton>
-              <ToggleButton value="timeline" aria-label="timeline">
-                <CiViewTimeline /> <p className="ml-2">Timeline</p>
-              </ToggleButton>
-            </ToggleButtonGroup>
-          </div>
+          <EventsHeader />
           <EventsTimeline items={events} />
         </div>
 
@@ -133,10 +103,12 @@ export default function HomePage({
             <div className="grid grid-cols-1 place-items-center md:grid-cols-2 lg:grid-cols-3 gap-8">
               {loadouts.length === 0 && (
                 <div className="bg-grey-dark text-beige transition-colors w-full border-b border-beige-inactive/50 p-8 text-center rounded-lg md:col-span-2 lg:col-span-3">
-                  <img
+                  <Image
                     className="inline-block"
                     src="/decorations/fio-confused.png"
                     alt="Fio confused"
+                    width={120}
+                    height={120}
                   />
 
                   <p className="mt-4">Sorry, no loadouts found.</p>
@@ -158,9 +130,7 @@ export default function HomePage({
             </div>
           </section>
           <div className="flex justify-center mt-8">
-            <Link href="/loadouts" passHref legacyBehavior>
-              <BtnSecondary>See all loadouts</BtnSecondary>
-            </Link>
+            <BtnSecondary href="/loadouts">See all loadouts</BtnSecondary>
           </div>
         </div>
 
@@ -174,36 +144,56 @@ export default function HomePage({
             <div className="text-center md:max-w-md">
               <div className="p-4 pb-6 bg-grey-dark max-w-xs mx-auto rounded-xl">
                 <div className="flex items-center justify-center mb-6">
-                  <img
+                  <Image
                     className="h-10 w-10"
                     src="/images/mama-direct.png"
                     alt="Mama"
+                    width={40}
+                    height={40}
                   />
 
                   <h4 className="text-xl ml-2">
                     Mama
-                    <span className="inline-block p-1 bg-[#5865F2] rounded-md text-xs font-labor ml-2">
+                    <span className="inline-block p-1 bg-[#5865F2] rounded-md text-xs font-labor ml-2 text-white">
                       BOT
                     </span>
                   </h4>
                 </div>
-                <a
-                  href={MAMA_INVITE_URL}
-                  className="rounded-xs bg-[#5865F2] hover:bg-[#5865F2]/80 focus:bg-[#5865F2]/60 transition ease-out-cubic text-sm py-2 px-8 text-center -mt-12"
-                >
-                  Add to Server
-                </a>
+                <div className="flex items-center justify-center gap-x-3">
+                  <a
+                    href={MAMA_INVITE_URL}
+                    className="rounded-xs bg-[#5865F2] hover:bg-[#5865F2]/80 focus:bg-[#5865F2]/60 transition ease-out-cubic text-sm py-2 px-8 text-center text-white"
+                  >
+                    Add to Server
+                  </a>
+                  <a
+                    href="https://github.com/NieR-Rein-Guide/mama-discord-bot"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-x-2 rounded-xs border border-beige/20 bg-grey-dark hover:border-beige/50 text-beige-inactive hover:text-beige transition ease-out-cubic text-sm py-2 px-4"
+                    aria-label="Mama Discord Bot GitHub repository"
+                  >
+                    <RiGithubFill className="w-4 h-4" />
+                    <span>GitHub</span>
+                  </a>
+                </div>
               </div>
-              <img
-                className="w-full px-8 md:px-0 mt-8 rounded-lg transition-transform transform hover:-translate-y-2"
+              <Image
+                className="w-full h-auto px-8 md:px-0 mt-8 rounded-lg transition-transform transform hover:-translate-y-2"
                 src="/images/mama-costume.jpg"
                 alt="Mama Costume Embed"
+                width={497}
+                height={623}
+                sizes="(min-width: 768px) 50vw, 100vw"
               />
             </div>
-            <img
-              className="w-full px-8 md:px-0 rounded-lg transition-transform transform hover:-translate-y-2 "
+            <Image
+              className="w-full h-auto px-8 md:px-0 rounded-lg transition-transform transform hover:-translate-y-2"
               src="/images/mama-weapon.jpg"
               alt="Mama Weapon Embed"
+              width={581}
+              height={606}
+              sizes="(min-width: 768px) 50vw, 100vw"
             />
           </div>
         </div>

@@ -2,9 +2,8 @@
 
 import type { Event } from "@models/types";
 import { useEffect, useRef } from "react";
-import { Timeline } from "vis-timeline/standalone";
-import Link from "next/link";
-import { BtnSecondary } from "./btn";
+import type { Timeline } from "vis-timeline/standalone";
+import BtnSecondary from "./btn/secondary";
 import { useMedia } from "react-use";
 import { EventsListing } from "@components/events/EventsListing";
 import { useSettingsStore } from "@store/settings";
@@ -84,21 +83,38 @@ export default function EventsTimeline({
       return;
     }
 
-    const timeline = new Timeline(visualization.current, visItems, {
-      start: visItems[visItems.length - 1].end,
-      horizontalScroll: true,
-      zoomKey: "ctrlKey",
-      orientation: "top",
-      zoomMax: 31 * 24 * 60 * 60 * 1000,
-      dataAttributes: ["image"],
-      template: (item) => {
-        return `<a href="/event/${item.slug}">
-          <h4>${item.content}</h4>
-          <img src="${item.image}" />
-        </a>`;
-      },
-    });
-    timeline.setGroups(groups);
+    let cancelled = false;
+    let timeline: Timeline | undefined;
+
+    async function createTimeline() {
+      const { Timeline: TimelineConstructor } = await import(
+        "vis-timeline/standalone"
+      );
+      if (cancelled || !visualization.current) return;
+
+      timeline = new TimelineConstructor(visualization.current, visItems, {
+        start: visItems[visItems.length - 1].end,
+        horizontalScroll: true,
+        zoomKey: "ctrlKey",
+        orientation: "top",
+        zoomMax: 31 * 24 * 60 * 60 * 1000,
+        dataAttributes: ["image"],
+        template: (item) => {
+          return `<a href="/event/${item.slug}">
+            <h4>${item.content}</h4>
+            <img src="${item.image}" />
+          </a>`;
+        },
+      });
+      timeline.setGroups(groups);
+    }
+
+    createTimeline();
+
+    return () => {
+      cancelled = true;
+      timeline?.destroy();
+    };
   }, [visualization, eventsDisplayType, isMobile]);
 
   if (isMobile || eventsDisplayType === "listing") {
@@ -115,7 +131,7 @@ export default function EventsTimeline({
               containerClasses="my-8"
               cardClasses="grid grid-cols-1"
               type={group}
-              cardContainerClasses="grid lg:grid-cols-2 gap-16"
+              cardContainerClasses="grid grid-cols-1 lg:grid-cols-2 gap-16"
             />
           );
         })}
@@ -128,9 +144,7 @@ export default function EventsTimeline({
       <div className="min-h-[10rem]" ref={visualization}></div>
       {hasBtn && (
         <div className="flex justify-center mt-8">
-          <Link href="/events" passHref legacyBehavior>
-            <BtnSecondary>See all events</BtnSecondary>
-          </Link>
+          <BtnSecondary href="/events">See all events</BtnSecondary>
         </div>
       )}
     </div>

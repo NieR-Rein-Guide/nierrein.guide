@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useEffect, type JSX } from "react";
 import { useSpring, animated } from "@react-spring/web";
 import { useMeasure } from "react-use";

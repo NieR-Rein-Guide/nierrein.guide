@@ -1,3 +1,5 @@
+"use client";
+
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Scrollbar } from "swiper/modules";
 import "swiper/css";

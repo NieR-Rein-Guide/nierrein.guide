@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, type JSX } from "react";
+import { type JSX } from "react";
 import * as Tabs from "@radix-ui/react-tabs";
 import Layout from "@components/Layout";
 import TierListTab from "@components/tierlist/TierListTab";
+import ViewTab from "@components/decorations/ViewTab";
 import Meta from "@components/Meta";
 import CommunityTierlists from "@components/CommunityTierlists";
 import Link from "next/link";
@@ -34,8 +35,8 @@ export default function TierlistsTabs({
   tierlists,
   characters,
 }: TierlistsTabsProps): JSX.Element {
-  const [tabIndex] = useState(defaultTab);
-  const [pvpTabIndex] = useState(defaultPvpTab);
+  const tabIndex = defaultTab;
+  const pvpTabIndex = defaultPvpTab;
 
   const handleTabsChange = (index) => {
     if (TABS_MAPPING[index]) {
@@ -115,14 +116,22 @@ export default function TierlistsTabs({
           defaultValue={tabIndex?.toString()}
           onValueChange={handleTabsChange}
         >
-          <Tabs.List className="relative bordered bg-grey-dark p-4 grid grid-cols-2 md:grid-cols-3 gap-y-2 gap-x-8">
-            <TierListTab index={0}>PvE</TierListTab>
-
-            <TierListTab index={1}>PvP</TierListTab>
-
-            <TierListTab className="col-span-2 md:col-span-1" index={2}>
-              Community
-            </TierListTab>
+          <Tabs.List className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <ViewTab
+              value="0"
+              imageSrc="/icons/tower.png"
+              label="PvE"
+            />
+            <ViewTab
+              value="1"
+              imageSrc="/decorations/arena-emblem.png"
+              label="PvP"
+            />
+            <ViewTab
+              value="2"
+              imageSrc="/icons/fancontent.png"
+              label="Community"
+            />
           </Tabs.List>
 
           {/* PvE */}

@@ -1,3 +1,5 @@
+"use client";
+
 import { GAME_TIMEZONE } from "@config/constants";
 import { toZonedTime } from "date-fns-tz";
 import React, { type JSX } from "react";
