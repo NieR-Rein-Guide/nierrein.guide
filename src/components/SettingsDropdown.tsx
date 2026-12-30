@@ -60,7 +60,7 @@ export default function SettingsDropdown({
           sideOffset={8}
           align="end"
           className={classNames(
-            "z-50 bg-grey-dark border border-beige/30 p-6 shadow-2xl",
+            "z-[10000] bg-grey-dark border border-beige/30 p-6 shadow-2xl",
             "w-[min(90vw,360px)] max-h-[70vh] overflow-y-auto",
             reducedMotion
               ? ""

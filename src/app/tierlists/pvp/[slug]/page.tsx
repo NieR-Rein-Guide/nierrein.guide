@@ -1,19 +1,18 @@
-import TierlistsRoute from "../../TierlistsRoute";
-import type { TierlistsSearchParams } from "../../data";
+import { Suspense } from "react";
+import Loading from "../../loading";
+import TierlistsPageClient from "../../TierlistsPageClient";
 
 export const instant = false;
 
 interface PvpTierlistPageProps {
   params: Promise<{ slug: string }>;
-  searchParams: TierlistsSearchParams;
 }
 
-export default async function Page({
-  params,
-  searchParams,
-}: PvpTierlistPageProps) {
+export default async function Page({ params }: PvpTierlistPageProps) {
   const { slug } = await params;
   return (
-    <TierlistsRoute searchParams={searchParams} defaultTab={1} pvpSlug={slug} />
+    <Suspense fallback={<Loading />}>
+      <TierlistsPageClient defaultTab={1} pvpSlug={slug} />
+    </Suspense>
   );
 }

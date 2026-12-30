@@ -4,7 +4,7 @@ import tierlistSubjugation from "../data/tierlist_subjugation.json";
 import { FEATURED_TIERLISTS } from "@config/constants";
 import { tiers, tiers_items } from "@generated/prisma-nrg/client";
 
-async function findTierlist(where) {
+async function findTierlist(where, region?: "GLOBAL" | "JP") {
   const tierlist = await prisma.nrg.tierlists.findFirst({
     where,
     select: {
@@ -50,7 +50,7 @@ async function findTierlist(where) {
           in: ids,
         },
       },
-    });
+    }, false, region);
   }
 
   if (tierlist.type === "weapons") {
@@ -68,25 +68,25 @@ async function findTierlist(where) {
           take: 1,
         },
       },
-    });
+    }, false, region);
   }
 
   return { tierlist, items };
 }
 
-async function getTierlistCached(where) {
+async function getTierlistCached(where, region?: "GLOBAL" | "JP") {
   // Cache removed — Next.js 16 "use cache" serialization caused
   // RangeError: Maximum call stack size exceeded with Prisma 7 objects.
   // Normalize raw Prisma 7 results to plain objects in a single pass
   // (BigInt -> string, class instances -> toJSON) instead of a
   // JSON.stringify/parse round-trip. Dates stay as Date objects,
   // which the RSC serializer handles natively.
-  const result = await findTierlist(where);
+  const result = await findTierlist(where, region);
   return normalizeCacheValue(result) as Awaited<ReturnType<typeof findTierlist>>;
 }
 
-export async function getTierlist(where) {
-  return getTierlistCached(where);
+export async function getTierlist(where, region?: "GLOBAL" | "JP") {
+  return getTierlistCached(where, region);
 }
 
 // The builder/edit endpoint must always read current nrg data and edit keys.
@@ -94,19 +94,25 @@ export async function getUncachedTierlist(where) {
   return findTierlist(where);
 }
 
-async function getTiers() {
+async function getTiers(region?: "GLOBAL" | "JP") {
   const pveTierlists = await Promise.all(
     FEATURED_TIERLISTS.pve.map((tierlist_id) =>
-      getTierlist({
-        tierlist_id,
-      }),
+      getTierlist(
+        {
+          tierlist_id,
+        },
+        region,
+      ),
     ),
   );
   const pvpTierlists = await Promise.all(
     FEATURED_TIERLISTS.pvp.map((tierlist_id) =>
-      getTierlist({
-        tierlist_id,
-      }),
+      getTierlist(
+        {
+          tierlist_id,
+        },
+        region,
+      ),
     ),
   );
 

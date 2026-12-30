@@ -47,6 +47,7 @@ import { useCostumesFilters } from "@store/costumes-filters";
 import getCostumeLevelsByRarity from "@utils/getCostumeLevelsByRarity";
 import { LimitedCostume } from "@components/LimitedCostume";
 import { Gauge } from "@components/Gauge";
+import VirtualGrid from "@components/VirtualGrid";
 import DatabaseLayout from "@components/Layout/Database";
 import ATTRIBUTES from "@utils/attributes";
 import Element from "@components/Element";
@@ -811,110 +812,102 @@ export function CostumesGrid({
     return filtered;
   }, [costumes, isLibrary]);
 
-  return (
-    <div
-      className={classNames(
-        "grid mt-8 [&>*]:[content-visibility:auto] [&>*]:[contain-intrinsic-size:auto_300px]",
-        isSmall
-          ? "grid-cols-3 xs:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 gap-4"
-          : "grid-cols-2 xs:grid-cols-3 place-items-center md:grid-cols-4 lg:grid-cols-6 gap-8",
-      )}
-    >
-      {visibleCostumes
-        .map((cost) => {
-          if (!isSmall) {
-            return (
-              <div
-                className="group relative"
-                key={cost.costume_id}
-              >
-                <div className="relative flex flex-col items-center justify-center gap-y-2 font-mono mb-2">
-                  <p className="text-center text-sm mb-0 leading-none">
-                    {cost.is_ex_costume && (
-                      <span className="text-rarity-4">EX </span>
-                    )}
-                    {cost.character.name}
-                  </p>
-                  <span className="text-xs text-center text-beige line-clamp-1 leading-none transition-opacity ease-out-cubic group-hover:opacity-0 -mt-1 pb-2">
-                    {cost.title}
-                  </span>
-                  <button
-                    onClick={() => addCostumePanel(cost.costume_id)}
-                    className="absolute bottom-1 flex gap-x-1 rounded-full bg-brown px-2 py-1 transition hover:bg-brown/80 ease-out-cubic translate-y-3 opacity-0 group-hover:opacity-100 group-hover:translate-y-2 umami--click--pin-costume-button"
-                  >
-                    <AiOutlinePushpin />
-                    <span className="text-xs">PIN</span>
-                  </button>
-                </div>
-                <CostumeThumbnail
-                  src={`${CDN_URL}${cost.image_path_base}portrait.png`}
-                  alt={cost.title}
-                  weaponType={cost.weapon_type}
-                  rarity={cost.rarity}
-                  isLarge
-                  isDark={cost.is_ex_costume}
-                  className="group"
-                  imgClasses="transform transition-transform ease-out-cubic group-hover:scale-110"
-                  weapon={cost.weapon}
-                  attribute={cost.attribute}
-                >
-                  <Link
-                    href={`/characters/${cost.character.slug}/${cost.slug}`}
-                    passHref
-                    className="absolute inset-0 z-10"
-                  >
-                    <span className="sr-only">See more about {cost.title}</span>
-                  </Link>
-                </CostumeThumbnail>
-                <div className="bg-grey-dark border border-beige/50 h-12 flex items-center pt-2 justify-center">
-                  <Checkbox
-                    label={
-                      ownedCostumesSet.has(cost.costume_id)
-                        ? "Owned"
-                        : "Owned?"
-                    }
-                    isChecked={ownedCostumesSet.has(cost.costume_id)}
-                    setState={() => toggleFromInventory(cost.costume_id)}
-                  />
-                </div>
-              </div>
-            );
-          }
-
-          return (
-            <div
-              className="group flex flex-col items-center gap-y-2 relative font-mono"
-              key={cost.costume_id}
+  const renderItem = (cost: ICostume) => {
+    if (!isSmall) {
+      return (
+        <div className="group relative">
+          <div className="relative flex flex-col items-center justify-center gap-y-2 font-mono mb-2">
+            <p className="text-center text-sm mb-0 leading-none">
+              {cost.is_ex_costume && (
+                <span className="text-rarity-4">EX </span>
+              )}
+              {cost.character.name}
+            </p>
+            <span className="text-xs text-center text-beige line-clamp-1 leading-none transition-opacity ease-out-cubic group-hover:opacity-0 -mt-1 pb-2">
+              {cost.title}
+            </span>
+            <button
+              onClick={() => addCostumePanel(cost.costume_id)}
+              className="absolute bottom-1 flex gap-x-1 rounded-full bg-brown px-2 py-1 transition hover:bg-brown/80 ease-out-cubic translate-y-3 opacity-0 group-hover:opacity-100 group-hover:translate-y-2 umami--click--pin-costume-button"
             >
-              <CostumeThumbnail
-                href={`/characters/${cost?.character.slug}/${cost?.slug}`}
-                src={`${CDN_URL}${cost?.image_path_base}battle.png`}
-                alt={`${cost?.title} thumbnail`}
-                rarity={cost.rarity}
-                weaponType={cost?.weapon_type}
-                isDark={cost?.is_ex_costume}
-                attribute={cost.attribute}
-              />
-              <p className="text-center text-sm mb-0 leading-none">
-                {cost.is_ex_costume && (
-                  <span className="text-rarity-4">EX </span>
-                )}
-                {cost.character.name}
-              </p>
-              <span className="text-xs text-center text-beige line-clamp-1 leading-none transition-opacity ease-out-cubic group-hover:opacity-0 -mt-1">
-                {cost.title}
-              </span>
-              <button
-                onClick={() => addCostumePanel(cost.costume_id)}
-                className="absolute bottom-0 flex gap-x-1 rounded-full bg-brown px-2 py-1 transition hover:bg-brown/80 ease-out-cubic translate-y-3 opacity-0 group-hover:opacity-100 group-hover:translate-y-2 umami--click--pin-costume-button"
-              >
-                <AiOutlinePushpin />
-                <span className="text-xs">PIN</span>
-              </button>
-            </div>
-          );
-        })}
-    </div>
+              <AiOutlinePushpin />
+              <span className="text-xs">PIN</span>
+            </button>
+          </div>
+          <CostumeThumbnail
+            src={`${CDN_URL}${cost.image_path_base}portrait.png`}
+            alt={cost.title}
+            weaponType={cost.weapon_type}
+            rarity={cost.rarity}
+            isLarge
+            isDark={cost.is_ex_costume}
+            className="group"
+            imgClasses="transform transition-transform ease-out-cubic group-hover:scale-110"
+            weapon={cost.weapon}
+            attribute={cost.attribute}
+          >
+            <Link
+              href={`/characters/${cost.character.slug}/${cost.slug}`}
+              passHref
+              className="absolute inset-0 z-10"
+            >
+              <span className="sr-only">See more about {cost.title}</span>
+            </Link>
+          </CostumeThumbnail>
+          <div className="bg-grey-dark border border-beige/50 h-12 flex items-center pt-2 justify-center">
+            <Checkbox
+              label={
+                ownedCostumesSet.has(cost.costume_id)
+                  ? "Owned"
+                  : "Owned?"
+              }
+              isChecked={ownedCostumesSet.has(cost.costume_id)}
+              setState={() => toggleFromInventory(cost.costume_id)}
+            />
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <div className="group flex flex-col items-center gap-y-2 relative font-mono">
+        <CostumeThumbnail
+          href={`/characters/${cost?.character.slug}/${cost?.slug}`}
+          src={`${CDN_URL}${cost?.image_path_base}battle.png`}
+          alt={`${cost?.title} thumbnail`}
+          rarity={cost.rarity}
+          weaponType={cost?.weapon_type}
+          isDark={cost?.is_ex_costume}
+          attribute={cost.attribute}
+        />
+        <p className="text-center text-sm mb-0 leading-none">
+          {cost.is_ex_costume && (
+            <span className="text-rarity-4">EX </span>
+          )}
+          {cost.character.name}
+        </p>
+        <span className="text-xs text-center text-beige line-clamp-1 leading-none transition-opacity ease-out-cubic group-hover:opacity-0 -mt-1">
+          {cost.title}
+        </span>
+        <button
+          onClick={() => addCostumePanel(cost.costume_id)}
+          className="absolute bottom-0 flex gap-x-1 rounded-full bg-brown px-2 py-1 transition hover:bg-brown/80 ease-out-cubic translate-y-3 opacity-0 group-hover:opacity-100 group-hover:translate-y-2 umami--click--pin-costume-button"
+        >
+          <AiOutlinePushpin />
+          <span className="text-xs">PIN</span>
+        </button>
+      </div>
+    );
+  };
+
+  return (
+    <VirtualGrid
+      items={visibleCostumes}
+      renderItem={renderItem}
+      getItemKey={(cost) => cost.costume_id}
+      isSmall={isSmall}
+      estimateRowHeight={isSmall ? 140 : 470}
+    />
   );
 }
 

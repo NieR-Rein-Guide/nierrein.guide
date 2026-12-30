@@ -2,28 +2,21 @@ import { getTiers } from "@models/tiers";
 import { FEATURED_TIERLISTS } from "@config/constants";
 import { cachedPrismaRead } from "@libs/cached-prisma";
 
-export type TierlistsSearchParams = Promise<{
-  [key: string]: string | string[] | undefined;
-}>;
+export interface TierlistsQuery {
+  attribute?: string;
+  type?: string;
+  from?: string;
+  sortBy?: string;
+}
 
 export async function getTierlistsPageData(
-  searchParams: TierlistsSearchParams,
-  defaultTab: number,
-  pvpSlug?: string,
+  query: TierlistsQuery,
+  region?: "GLOBAL" | "JP",
 ) {
-  const [query, { pve, pvp }, characters] = await Promise.all([
-    searchParams,
-    getTiers(),
-    cachedPrismaRead("dump", "character", "findMany", {}),
+  const [{ pve, pvp }, characters] = await Promise.all([
+    getTiers(region),
+    cachedPrismaRead("dump", "character", "findMany", {}, false, region),
   ]);
-  const props = {
-    characters,
-    defaultTab,
-    defaultPvpTab: 0,
-    pve,
-    pvp,
-    tierlists: [],
-  };
 
   const where = {
     updated_at: {
@@ -57,16 +50,10 @@ export async function getTierlistsPageData(
     };
   }
 
-  props.tierlists = await cachedPrismaRead("nrg", "tierlists", "findMany", {
+  const tierlists = await cachedPrismaRead("nrg", "tierlists", "findMany", {
     orderBy,
     where,
   });
 
-  if (pvpSlug !== undefined) {
-    props.defaultPvpTab = pvp.findIndex(
-      (tierlist) => tierlist.tierlist.slug === pvpSlug,
-    );
-  }
-
-  return props;
+  return { characters, pve, pvp, tierlists };
 }

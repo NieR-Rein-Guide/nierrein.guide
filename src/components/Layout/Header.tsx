@@ -231,7 +231,7 @@ export default function Header(): JSX.Element {
           )}
           aria-hidden="true"
         />
-        <div className="relative flex justify-between items-center flex-wrap gap-y-8 mt-2 mb-2 xl:mt-16 xl:mb-12">
+        <div className="relative flex justify-between items-center flex-wrap gap-y-8 py-2 xl:py-0 xl:mt-16 xl:mb-12">
           <Link
             href="/"
             passHref={true}
@@ -379,6 +379,8 @@ export default function Header(): JSX.Element {
           </div>
         </div>
       </header>
+
+      <div className="h-8 xl:hidden" aria-hidden="true" />
 
       <nav
         className={classNames(

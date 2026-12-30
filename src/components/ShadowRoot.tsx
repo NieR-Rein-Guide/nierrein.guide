@@ -6,7 +6,7 @@ export class ShadowRoot extends React.Component<any, any> {
     super(props)
   }
   attachShadow(host) {
-    if (host == null) {
+    if (host == null || host.shadowRoot) {
       return
     }
     host.attachShadow({ mode: 'open' })

@@ -28,6 +28,7 @@ import { FiArrowDown, FiEdit, FiThumbsUp } from "react-icons/fi";
 import { useCreatedTierlists } from "@store/created-tierlists";
 import Link from "next/link";
 import { useInventoryStore } from "@store/inventory";
+import { invalidateAndRefetchApiCache } from "@hooks/useRegionSWR";
 import Checkbox from "@components/form/Checkbox";
 import {
   memo,
@@ -147,6 +148,8 @@ export function TierlistContent({
     });
 
     addVote(tierlist.tierlist_id);
+
+    await invalidateAndRefetchApiCache("/api/tierlists-page");
 
     router.refresh();
   }

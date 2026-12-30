@@ -415,7 +415,7 @@ canvas {
 }
 
 [data-radix-popper-content-wrapper] {
-  z-index: 30 !important;
+  z-index: 10000 !important;
 }
 
 @keyframes popover-in {

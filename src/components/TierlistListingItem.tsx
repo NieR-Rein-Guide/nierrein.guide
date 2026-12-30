@@ -5,7 +5,6 @@ import Element from "./Element";
 import { tierlists } from "@generated/prisma-nrg/client";
 import Chip from "@mui/material/Chip";
 import axios from "axios";
-import { useRouter } from "next/navigation";
 import { FiThumbsUp } from "react-icons/fi";
 import Tooltip from "@mui/material/Tooltip";
 import { useTierlistsVotes } from "@store/tierlist-votes";
@@ -13,6 +12,7 @@ import { formatDistance } from "date-fns";
 import { useCurrentDate } from "@components/CurrentDateProvider";
 import Image from "next/image";
 import { CDN_URL } from "@config/constants";
+import { invalidateAndRefetchApiCache } from "@hooks/useRegionSWR";
 
 export default function TierlistListingItem({
   title,
@@ -24,7 +24,6 @@ export default function TierlistListingItem({
   updated_at,
 }: tierlists) {
   const currentDate = useCurrentDate();
-  const router = useRouter();
   const localVotes = useTierlistsVotes((state) => state.votes);
   const addVote = useTierlistsVotes((state) => state.addVote);
 
@@ -41,7 +40,7 @@ export default function TierlistListingItem({
 
     addVote(tierlist_id);
 
-    router.refresh();
+    await invalidateAndRefetchApiCache("/api/tierlists-page");
   }
 
   return (

@@ -6,6 +6,8 @@ import CssBaseline from "@mui/material/CssBaseline";
 import { Suspense, type JSX } from "react";
 import { Toaster } from "react-hot-toast";
 import NProgress from "@components/nprogress";
+import PageDataPreloader from "@components/PageDataPreloader";
+import DownloadingPill from "@components/DownloadingPill";
 
 // Design tokens matching the site's Tailwind palette
 const BEIGE = "#bda699";
@@ -400,6 +402,8 @@ export default function Providers({
       <ThemeProvider theme={muiTheme}>
         <CssBaseline />
         <Toaster />
+        <PageDataPreloader />
+        <DownloadingPill />
         {children}
         <Suspense fallback={null}>
           <NProgress />

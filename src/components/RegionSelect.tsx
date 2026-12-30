@@ -38,7 +38,7 @@ export default function RegionSelect(): JSX.Element {
           sideOffset={8}
           align="end"
           className={classNames(
-            "z-50 bg-grey-dark border border-beige/30 p-2 shadow-2xl",
+            "z-[10000] bg-grey-dark border border-beige/30 p-2 shadow-2xl",
             "min-w-[140px]",
             reducedMotion
               ? ""

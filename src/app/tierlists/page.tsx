@@ -1,12 +1,13 @@
-import TierlistsRoute from "./TierlistsRoute";
-import type { TierlistsSearchParams } from "./data";
+import { Suspense } from "react";
+import Loading from "./loading";
+import TierlistsPageClient from "./TierlistsPageClient";
 
 export const instant = false;
 
-export default function Page({
-  searchParams,
-}: {
-  searchParams: TierlistsSearchParams;
-}) {
-  return <TierlistsRoute searchParams={searchParams} defaultTab={0} />;
+export default function Page() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <TierlistsPageClient defaultTab={0} />
+    </Suspense>
+  );
 }
