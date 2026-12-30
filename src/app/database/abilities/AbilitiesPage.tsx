@@ -1,8 +1,10 @@
 "use client";
 
 import type { JSX } from "react";
+import { useRegionSWR } from "@hooks/useRegionSWR";
+import LoadingState from "@components/LoadingState";
+import ErrorState from "@components/ErrorState";
 import Layout from "@components/Layout";
-import Meta from "@components/Meta";
 import Ability from "@components/Ability";
 import MaterialTable from "@components/MaterialTable";
 import { ExportCsv, ExportPdf } from "@material-table/exporters";
@@ -29,7 +31,7 @@ import slug from "slugg";
 import * as Tabs from "@radix-ui/react-tabs";
 import { abilitiesBehaviorsTypes } from "@utils/behaviorTypes";
 
-interface AbilitiesPageProps {
+interface AbilitiesData {
   weaponAbilities: (weapon_ability & {
     links: (weapon_ability_link & {
       weapon: weapon;
@@ -44,19 +46,36 @@ interface AbilitiesPageProps {
   })[];
 }
 
-export default function AbilitiesPage({
-  weaponAbilities,
-  costumeAbilities,
-}: AbilitiesPageProps): JSX.Element {
-  return (
-    <Layout className="overflow-x-auto">
-      <Meta
-        title="Abilities - Database"
-        description="List of abilities."
-        cover="https://nierrein.guide/database/abilities.jpg"
-      />
 
-      <section className="mx-auto p-6">
+export default function AbilitiesPage(): JSX.Element {
+  const { data, error, isLoading, mutate } = useRegionSWR<AbilitiesData>("/api/abilities");
+
+  if (isLoading) {
+    return (
+      <Layout className="overflow-x-auto">
+        <section className="mx-auto p-6">
+          <DatabaseNavbar />
+          <LoadingState message="Loading abilities..." />
+        </section>
+      </Layout>
+    );
+  }
+
+  if (error || !data) {
+    return (
+      <Layout className="overflow-x-auto">
+        <section className="mx-auto p-6">
+          <DatabaseNavbar />
+          <ErrorState error={error} onRetry={() => mutate()} message="Failed to load abilities." />
+        </section>
+      </Layout>
+    );
+  }
+
+  const { weaponAbilities, costumeAbilities } = data;
+
+  return (
+    <Layout className="overflow-x-auto"><section className="mx-auto p-6">
         <DatabaseNavbar />
         <Tabs.Root className="mt-4" defaultValue="weapons">
           <Tabs.List className="grid grid-cols-2 md:grid-cols-2 gap-8 mb-8">

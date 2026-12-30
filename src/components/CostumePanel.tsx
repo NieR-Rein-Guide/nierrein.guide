@@ -1,4 +1,4 @@
-import useSWR from "swr";
+import { useRegionSWR } from "@hooks/useRegionSWR";
 import LoadingIcon from "@components/LoadingIcon";
 import { usePanelStore } from "@store/panels";
 import { FiArrowDownCircle, FiArrowUpCircle, FiXCircle } from "react-icons/fi";
@@ -28,7 +28,6 @@ import { useState } from "react";
 import { Gauge } from "./Gauge";
 import { useInventoryStore } from "@store/inventory";
 import Checkbox from "./form/Checkbox";
-import { fetcher } from "@utils/fetcher";
 import getCostumeLevelsByRarity from "@utils/getCostumeLevelsByRarity";
 import { useSettingsStore } from "@store/settings";
 
@@ -56,11 +55,7 @@ export function CostumePanel({ costumeId }) {
     data: costume,
     error,
     isLoading,
-  } = useSWR<CostumeData>(`/api/costume/${costumeId}`, fetcher, {
-    revalidateOnFocus: false,
-    revalidateIfStale: false,
-    revalidateOnReconnect: false,
-  });
+  } = useRegionSWR<CostumeData>(`/api/costume/${costumeId}`);
 
   const [isCollapsed, setIsCollapsed] = useState(false);
 

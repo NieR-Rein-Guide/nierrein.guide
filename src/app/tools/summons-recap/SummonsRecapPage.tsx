@@ -1,8 +1,10 @@
 "use client";
 
 import type { JSX } from "react";
+import { useRegionSWR } from "@hooks/useRegionSWR";
+import LoadingState from "@components/LoadingState";
+import ErrorState from "@components/ErrorState";
 import Layout from "@components/Layout";
-import Meta from "@components/Meta";
 import WeaponThumbnail from "@components/WeaponThumbnail";
 import CostumeThumbnail from "@components/CostumeThumbnail";
 import SVG from "react-inlinesvg";
@@ -31,7 +33,7 @@ import { useState } from "react";
 import CostumeSelect from "@components/characters/CostumeSelect";
 import WeaponSelect from "@components/weapons/WeaponSelect";
 
-interface SummonsRecapProps {
+interface SummonsRecapData {
   costumes: (costume & {
     costume_ability_link: (costume_ability_link & {
       costume_ability: costume_ability;
@@ -54,8 +56,8 @@ interface SummonsRecapProps {
   })[];
 }
 
-type CostumeWithRelations = SummonsRecapProps["costumes"][number];
-type WeaponWithRelations = SummonsRecapProps["weapons"][number];
+type CostumeWithRelations = SummonsRecapData["costumes"][number];
+type WeaponWithRelations = SummonsRecapData["weapons"][number];
 
 interface SelectionProps {
   allCostumes: CostumeWithRelations[];
@@ -66,13 +68,30 @@ interface SelectionProps {
   selectWeapons: WeaponWithRelations[];
 }
 
-export default function SummonsRecapPage({
-  costumes,
-  weapons,
-}: SummonsRecapProps): JSX.Element {
+export default function SummonsRecapPage(): JSX.Element {
+  const { data, error, isLoading, mutate } = useRegionSWR<SummonsRecapData>("/api/summons-recap");
+
   const imageContainer = useRef(null);
   const [summonedCostumes, setSummonedCostumes] = useState([]);
   const [summonedWeapons, setSummonedWeapons] = useState([]);
+
+  if (isLoading) {
+    return (
+      <Layout>
+        <LoadingState message="Loading..." />
+      </Layout>
+    );
+  }
+
+  if (error || !data) {
+    return (
+      <Layout>
+        <ErrorState error={error} onRetry={() => mutate()} message="Failed to load data." />
+      </Layout>
+    );
+  }
+
+  const { costumes, weapons } = data;
 
   const allCostumes = costumes;
   const allWeapons = weapons;
@@ -115,14 +134,7 @@ export default function SummonsRecapPage({
   }
 
   return (
-    <Layout>
-      <Meta
-        title="Summons recap"
-        description="Select what you pulled."
-        cover="https://nierrein.guide/tools/summons-recap.jpg"
-      />
-
-      <nav className="mb-8">
+    <Layout><nav className="mb-8">
         <Link href="/tools" passHref={true} className="btn">
           <SVG src="/decorations/arrow-left.svg" className="h-6" />
           <span>Return to Tools</span>

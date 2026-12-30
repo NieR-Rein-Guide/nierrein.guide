@@ -1,8 +1,10 @@
 "use client";
 
 import type { JSX } from "react";
+import { useRegionSWR } from "@hooks/useRegionSWR";
+import LoadingState from "@components/LoadingState";
+import ErrorState from "@components/ErrorState";
 import Layout from "@components/Layout";
-import Meta from "@components/Meta";
 import type {
   character,
   costume,
@@ -14,7 +16,7 @@ import Link from "next/link";
 import Lines from "@components/decorations/Lines";
 import getEmblemPath from "@utils/getEmblemPath";
 
-interface EmblemsPageProps {
+interface EmblemsData {
   emblems: (emblem & {
     costume: (costume & {
       character: character;
@@ -31,19 +33,30 @@ const COLLABS_EMBLEMS_IDS = [
   13, // Phantasmal
 ];
 
-export default function EmblemsPage({
-  emblems,
-  characters,
-}: EmblemsPageProps): JSX.Element {
-  return (
-    <Layout>
-      <Meta
-        title="Emblems - Database"
-        description="All emblems (Abstract, Bloody, Fractured...)."
-        cover="https://nierrein.guide/database/emblems.jpg"
-      />
 
-      <section className="p-6">
+export default function EmblemsPage(): JSX.Element {
+  const { data, error, isLoading, mutate } = useRegionSWR<EmblemsData>("/api/emblems");
+
+  if (isLoading) {
+    return (
+      <Layout>
+        <LoadingState message="Loading emblems..." />
+      </Layout>
+    );
+  }
+
+  if (error || !data) {
+    return (
+      <Layout>
+        <ErrorState error={error} onRetry={() => mutate()} message="Failed to load emblems." />
+      </Layout>
+    );
+  }
+
+  const { emblems, characters } = data;
+
+  return (
+    <Layout><section className="p-6">
         {emblems.map((emblem) => {
           const emblemCharactersIds = emblem.costume.map(
             (cost) => cost.character_id

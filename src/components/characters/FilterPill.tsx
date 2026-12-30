@@ -34,7 +34,7 @@ export default function FilterPill({
             "focus-visible:outline-2 focus-visible:outline-beige-active focus-visible:outline-offset-2",
             isActive
               ? "bg-beige/15 border-beige/60 text-beige-active"
-              : "bg-grey-dark border-beige/20 text-beige-inactive hover:border-beige/50 hover:text-beige",
+              : "bg-grey-dark border-beige/20 text-beige-inactive hover:border-beige/50 hover:text-beige transition-colors duration-150",
           )}
         >
           <span
@@ -42,7 +42,7 @@ export default function FilterPill({
               "inline-block w-2 h-2 rotate-45 border transition-colors duration-150",
               isActive
                 ? "bg-beige-active border-beige-active"
-                : "border-beige/40 group-hover:border-beige",
+                : "border-beige/40 group-hover:border-beige transition-colors duration-150",
             )}
             aria-hidden="true"
           />

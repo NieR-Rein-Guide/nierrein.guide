@@ -40,7 +40,7 @@ export default function EventsHeader(): JSX.Element {
             "focus-visible:outline-2 focus-visible:outline-beige-active focus-visible:outline-offset-2",
             eventsDisplayType === "listing"
               ? "text-beige-active bg-beige/15"
-              : "text-beige-inactive hover:text-beige",
+              : "text-beige-inactive hover:text-beige transition-colors duration-150",
           )}
         >
           <MdViewList size={14} />
@@ -55,7 +55,7 @@ export default function EventsHeader(): JSX.Element {
             "focus-visible:outline-2 focus-visible:outline-beige-active focus-visible:outline-offset-2",
             eventsDisplayType === "timeline"
               ? "text-beige-active bg-beige/15"
-              : "text-beige-inactive hover:text-beige",
+              : "text-beige-inactive hover:text-beige transition-colors duration-150",
           )}
         >
           <CiViewTimeline size={14} />

@@ -62,7 +62,7 @@ function DatabaseLayout({
             isFiltersOpen
               ? "border-l-0 rounded-tr-md rounded-br-md"
               : "opacity-0 pointer-events-none xl:opacity-100 xl:pointer-events-auto",
-            "fixed mt-12 flex flex-col gap-y-4 px-4 xl:sticky xl:top-8 xl:flex xl:col-span-2 xl:self-start z-50 transition-all ease-out-cubic bg-grey-dark py-2 border border-beige/20 max-h-[70vh] overflow-y-auto",
+            "fixed mt-12 flex flex-col gap-y-4 px-4 xl:sticky xl:top-8 xl:flex xl:col-span-2 xl:self-start z-50 transition-transform ease-out-cubic bg-grey-dark py-2 border border-beige/20 max-h-[70vh] overflow-y-auto",
           )}
         >
           {aside}

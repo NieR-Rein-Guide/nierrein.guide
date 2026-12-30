@@ -33,7 +33,6 @@ import FormControl from "@mui/material/FormControl";
 import InputLabel from "@mui/material/InputLabel";
 import ListItemText from "@mui/material/ListItemText";
 import MenuItem from "@mui/material/MenuItem";
-import Modal from "@mui/material/Modal";
 import Select from "@mui/material/Select";
 import MuiCheckbox from "@mui/material/Checkbox";
 import AbilityThumbnail from "@components/AbilityThumbnail";
@@ -52,6 +51,10 @@ import DatabaseLayout from "@components/Layout/Database";
 import ATTRIBUTES from "@utils/attributes";
 import Element from "@components/Element";
 import { useCurrentDate } from "@components/CurrentDateProvider";
+
+import dynamic from "next/dynamic";
+
+const Modal = dynamic(() => import("@mui/material/Modal"), { ssr: false });
 
 export type ICostume = costume & {
   costume_ability_link: (costume_ability_link & {

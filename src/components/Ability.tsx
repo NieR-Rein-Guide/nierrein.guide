@@ -1,6 +1,7 @@
 import { CDN_URL } from "@config/constants";
 import classNames from "classnames";
 import Link from "next/link";
+import Image from "next/image";
 import SVG from "react-inlinesvg";
 
 import type { JSX } from "react";
@@ -91,7 +92,13 @@ export default function Ability({
               isSmall ? "h-12 w-12 p-2" : "h-16 w-16"
             )}
           >
-            <img alt="" src={`${CDN_URL}${imagePathBase}standard.png`} />
+            <Image
+              alt=""
+              src={`${CDN_URL}${imagePathBase}standard.png`}
+              width={64}
+              height={64}
+              className="w-full h-full object-contain"
+            />
           </div>
 
           {href && !fullLink && (

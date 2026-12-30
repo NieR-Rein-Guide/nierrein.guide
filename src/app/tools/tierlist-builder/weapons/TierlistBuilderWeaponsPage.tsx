@@ -1,8 +1,10 @@
 "use client";
 
 import type { JSX } from "react";
+import { useRegionSWR } from "@hooks/useRegionSWR";
+import LoadingState from "@components/LoadingState";
+import ErrorState from "@components/ErrorState";
 import Layout from "@components/Layout";
-import Meta from "@components/Meta";
 import SVG from "react-inlinesvg";
 import { produce } from "immer";
 import type {
@@ -30,13 +32,11 @@ import Autocomplete from "@mui/material/Autocomplete";
 import FormControl from "@mui/material/FormControl";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
-import Modal from "@mui/material/Modal";
 import Select from "@mui/material/Select";
 import TextField from "@mui/material/TextField";
 import Tooltip from "@mui/material/Tooltip";
 import BtnSecondary from "@components/btn/secondary";
 import axios from "axios";
-import dynamic from "next/dynamic";
 import toast from "react-hot-toast";
 import { useRouter, useSearchParams } from "next/navigation";
 import Checkbox from "@components/form/Checkbox";
@@ -48,6 +48,10 @@ import { useCreatedTierlists } from "@store/created-tierlists";
 import getBaseRarity from "@utils/getBaseRarity";
 import { useFilteredWeapons } from "@hooks/useFilteredWeapons";
 import { useCurrentDate } from "@components/CurrentDateProvider";
+
+import dynamic from "next/dynamic";
+
+const Modal = dynamic(() => import("@mui/material/Modal"), { ssr: false });
 
 const Wysiwyg = dynamic(() => import("@components/Wysiwyg"), {
   ssr: false,
@@ -95,7 +99,7 @@ const getListStyle = (isDraggingOver) => ({
   background: isDraggingOver ? "#bda699" : "#0C0C0C",
 });
 
-interface TierlistBuilderProps {
+interface TierlistBuilderData {
   weapons: (weapon & {
     weapon_ability_link: (weapon_ability_link & {
       weapon_ability: weapon_ability;
@@ -107,18 +111,30 @@ interface TierlistBuilderProps {
   })[];
 }
 
-export default function TierlistBuilderWeaponsPage({
-  weapons,
-}: TierlistBuilderProps): JSX.Element {
-  return (
-    <Layout>
-      <Meta
-        title="Tierlist Builder - Weapons"
-        description="Build your own tier list."
-        cover="https://nierrein.guide/tools/tierlist-weapons.jpg"
-      />
 
-      <nav className="mb-8">
+export default function TierlistBuilderWeaponsPage(): JSX.Element {
+  const { data, error, isLoading, mutate } = useRegionSWR<TierlistBuilderData>("/api/tierlist-builder/weapons");
+
+  if (isLoading) {
+    return (
+      <Layout>
+        <LoadingState message="Loading..." />
+      </Layout>
+    );
+  }
+
+  if (error || !data) {
+    return (
+      <Layout>
+        <ErrorState error={error} onRetry={() => mutate()} message="Failed to load data." />
+      </Layout>
+    );
+  }
+
+  const { weapons } = data;
+
+  return (
+    <Layout><nav className="mb-8">
         <Link href="/tierlists" passHref={true} className="btn">
           <SVG src="/decorations/arrow-left.svg" className="h-6" />
           <span>See all tier lists</span>
@@ -132,7 +148,7 @@ export default function TierlistBuilderWeaponsPage({
   );
 }
 
-function TierlistBuilder({ weapons }: TierlistBuilderProps): JSX.Element {
+function TierlistBuilder({ weapons }: { weapons: TierlistBuilderData["weapons"] }): JSX.Element {
   const currentDate = useCurrentDate();
   const router = useRouter();
   const searchParams = useSearchParams();

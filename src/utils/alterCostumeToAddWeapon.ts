@@ -2,10 +2,32 @@ import prisma from "@libs/prisma";
 import type { costumes_link } from "@generated/prisma-nrg/client";
 import { cachedPrismaRead } from "@libs/cached-prisma";
 
-const weaponInclude = {
+const weaponSelect = {
+  weapon_id: true,
+  asset_id: true,
+  evolution_group_id: true,
+  evolution_order: true,
+  weapon_type: true,
+  rarity: true,
+  attribute: true,
+  is_ex_weapon: true,
+  is_subjugation_weapon: true,
+  is_rd_weapon: true,
+  release_time: true,
+  slug: true,
+  name: true,
+  image_path: true,
   weapon_stat: {
     orderBy: {
       level: "asc",
+    },
+    select: {
+      weapon_id: true,
+      level: true,
+      atk: true,
+      hp: true,
+      vit: true,
+      is_refined: true,
     },
   },
   weapon_ability_link: {
@@ -22,8 +44,22 @@ const weaponInclude = {
     orderBy: {
       slot_number: "asc",
     },
-    include: {
-      weapon_ability: true,
+    select: {
+      weapon_id: true,
+      slot_number: true,
+      ability_id: true,
+      ability_level: true,
+      is_awaken: true,
+      weapon_ability: {
+        select: {
+          ability_id: true,
+          ability_level: true,
+          name: true,
+          description: true,
+          image_path_base: true,
+          behaviour_types: true,
+        },
+      },
     },
   },
   weapon_skill_link: {
@@ -33,8 +69,24 @@ const weaponInclude = {
     orderBy: {
       slot_number: "asc",
     },
-    include: {
-      weapon_skill: true,
+    select: {
+      weapon_id: true,
+      slot_number: true,
+      skill_id: true,
+      skill_level: true,
+      weapon_skill: {
+        select: {
+          skill_id: true,
+          skill_level: true,
+          cooldown_time: true,
+          name: true,
+          description: true,
+          short_description: true,
+          image_path: true,
+          act_type: true,
+          behaviour_types: true,
+        },
+      },
     },
   },
 } as const;
@@ -42,6 +94,7 @@ const weaponInclude = {
 export default async function alterCostumeToAddWeapon(
   costume,
   link?: costumes_link | null,
+  region?: "GLOBAL" | "JP",
 ) {
   const costumeLink =
     link === undefined
@@ -61,8 +114,8 @@ export default async function alterCostumeToAddWeapon(
     where: {
       weapon_id: costumeLink.weapon_id,
     },
-    include: weaponInclude,
-  });
+    select: weaponSelect,
+  }, false, region);
 
   costume.weapon = weapon;
 }
@@ -71,7 +124,7 @@ export default async function alterCostumeToAddWeapon(
  * Batch variant: attaches weapons to many costumes with 2 queries total
  * instead of 2 per costume. Mutates the costumes array in place.
  */
-export async function batchAlterCostumesToAddWeapons(costumes: any[]) {
+export async function batchAlterCostumesToAddWeapons(costumes: any[], region?: "GLOBAL" | "JP") {
   if (costumes.length === 0) return;
 
   const costumeIds = costumes.map((c) => c.costume_id);
@@ -90,8 +143,8 @@ export async function batchAlterCostumesToAddWeapons(costumes: any[]) {
         where: {
           weapon_id: { in: weaponIds },
         },
-        include: weaponInclude,
-      })
+        select: weaponSelect,
+      }, false, region)
     : [];
 
   const weaponMap = new Map(weapons.map((w: any) => [w.weapon_id, w]));

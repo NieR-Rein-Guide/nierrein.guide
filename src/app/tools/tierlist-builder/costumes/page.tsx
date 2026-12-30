@@ -1,17 +1,24 @@
+import type { Metadata } from "next";
 import TierlistBuilderCostumesPage from "./TierlistBuilderCostumesPage";
-import { getAllCostumes } from "@models/costume";
-export const instant = false;
 
-export default async function Page() {
-  const { costumes } = await getAllCostumes({
-    orderBy: { costume_id: "desc" },
-  });
+export const metadata: Metadata = {
+  title: "Tierlist Builder - Costumes - NieR Re[in] Guide",
+  description: "Build your own costumes tier list.",
+  openGraph: {
+    title: "Tierlist Builder - Costumes",
+    description: "Build your own costumes tier list.",
+    images: ["https://nierrein.guide/tools/tierlist-costumes.jpg"],
+    url: "https://nierrein.guide/tools/tierlist-builder/costumes",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tierlist Builder - Costumes",
+    description: "Build your own costumes tier list.",
+    images: ["https://nierrein.guide/tools/tierlist-costumes.jpg"],
+  },
+};
 
-  const props = JSON.parse(
-    JSON.stringify({
-      costumes,
-    }),
-  );
-
-  return <TierlistBuilderCostumesPage {...props} />;
+export default function Page() {
+  return <TierlistBuilderCostumesPage />;
 }

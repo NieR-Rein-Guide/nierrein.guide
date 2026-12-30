@@ -13,8 +13,7 @@ import { FiClock } from "react-icons/fi";
 import { MdHourglassEmpty, MdHourglassTop } from "react-icons/md";
 import { FaCalendarCheck } from "react-icons/fa";
 import { CostumeThumbnailPin } from "@components/characters/CostumeThumbnailPin";
-import useSWR from "swr";
-import { fetcher } from "@utils/fetcher";
+import { useRegionSWR } from "@hooks/useRegionSWR";
 import { useIntersectionObserver } from "react-intersection-observer-hook";
 import { eventsTypes } from "@utils/eventsTypes";
 
@@ -84,14 +83,14 @@ export function EventItem({
       <div
         className={classNames(
           cardClasses,
-          "relative bg-grey-dark border transition-all",
+          "relative bg-grey-dark border transition-colors duration-150",
           {
-            "border-beige/20 hover:border-beige/100": isEnded && !isInFuture,
-            "border-green-300/60 hover:border-green-300/100":
+            "border-beige/20 hover:border-beige/100 transition-colors duration-150": isEnded && !isInFuture,
+            "border-green-300/60 hover:border-green-300/100 transition-colors duration-150":
               !isEnded && !isNearlyEnded && !isInFuture,
-            "border-orange-300/60 hover:border-orange-300/100":
+            "border-orange-300/60 hover:border-orange-300/100 transition-colors duration-150":
               isNearlyEnded && !isEnded && !isInFuture,
-            "border-violet-400 hover:border-violet-400/100": isInFuture,
+            "border-violet-400 hover:border-violet-400/100 transition-colors duration-150": isInFuture,
           },
         )}
       >
@@ -208,15 +207,25 @@ export function EventItem({
   );
 }
 
+interface EventCostume {
+  costume_id: number;
+  slug: string;
+  title: string;
+  image_path_base: string;
+  rarity: string;
+  weapon_type: string;
+  is_ex_costume: boolean;
+  character: {
+    character_id: number;
+    slug: string;
+    name: string;
+    image_path: string;
+  };
+}
+
 function EventCostumes({ id }: { id: number }) {
-  const { data: costumes, isLoading } = useSWR(
+  const { data: costumes, isLoading } = useRegionSWR<EventCostume[]>(
     `/api/event/costumes/${id}`,
-    fetcher,
-    {
-      revalidateOnFocus: false,
-      revalidateIfStale: false,
-      revalidateOnReconnect: false,
-    },
   );
 
   return (

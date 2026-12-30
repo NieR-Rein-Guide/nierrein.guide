@@ -1,7 +1,34 @@
 import prisma from "@libs/prisma";
 import { cachedPrismaRead } from "@libs/cached-prisma";
 
-export default async function alterWeaponToAddCostume(weapon) {
+const costumeSelect = {
+  costume_id: true,
+  character_id: true,
+  asset_id: true,
+  emblem_id: true,
+  debris_id: true,
+  attribute: true,
+  weapon_type: true,
+  rarity: true,
+  release_time: true,
+  is_ex_costume: true,
+  is_rd_costume: true,
+  slug: true,
+  title: true,
+  description: true,
+  image_path_base: true,
+  character: {
+    select: {
+      character_id: true,
+      slug: true,
+      name: true,
+      image_path: true,
+      debris_id: true,
+    },
+  },
+} as const;
+
+export default async function alterWeaponToAddCostume(weapon, region?: "GLOBAL" | "JP") {
   const link = await prisma.nrg.costumes_link.findFirst({
     where: {
       weapon_id: weapon.weapon_id,
@@ -17,10 +44,8 @@ export default async function alterWeaponToAddCostume(weapon) {
     where: {
       costume_id: link.costume_id,
     },
-    include: {
-      character: true,
-    },
-  });
+    select: costumeSelect,
+  }, false, region);
 
   weapon.costume = costume;
 }
@@ -29,7 +54,7 @@ export default async function alterWeaponToAddCostume(weapon) {
  * Batch variant: attaches costumes to many weapons with 2 queries total
  * instead of 2 per weapon. Mutates the weapons array in place.
  */
-export async function batchAlterWeaponsToAddCostumes(weapons: any[]) {
+export async function batchAlterWeaponsToAddCostumes(weapons: any[], region?: "GLOBAL" | "JP") {
   if (weapons.length === 0) return;
 
   const weaponIds = weapons.map((w) => w.weapon_id);
@@ -40,8 +65,6 @@ export async function batchAlterWeaponsToAddCostumes(weapons: any[]) {
     },
   });
 
-  // A weapon can be linked to multiple costumes; findFirst takes the first.
-  // Build a map keeping only the first link per weapon_id to match existing behavior.
   const linkMap = new Map<number, (typeof links)[number]>();
   for (const link of links) {
     if (!linkMap.has(link.weapon_id)) {
@@ -56,10 +79,8 @@ export async function batchAlterWeaponsToAddCostumes(weapons: any[]) {
         where: {
           costume_id: { in: costumeIds },
         },
-        include: {
-          character: true,
-        },
-      })
+        select: costumeSelect,
+      }, false, region)
     : [];
 
   const costumeMap = new Map(costumes.map((c: any) => [c.costume_id, c]));

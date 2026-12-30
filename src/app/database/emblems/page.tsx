@@ -1,48 +1,24 @@
+import type { Metadata } from "next";
 import EmblemsPage from "./EmblemsPage";
-import { cachedPrismaRead } from "@libs/cached-prisma";
-import { getCachedCurrentDate } from "@libs/cached-date";
-export const instant = false;
 
-export default async function Page() {
-  const currentDate = await getCachedCurrentDate();
-  const emblems = await cachedPrismaRead("dump", "emblem", "findMany", {
-    include: {
-      costume: {
-        where: {
-          release_time: {
-            lt: currentDate,
-          },
-        },
-        include: {
-          character: true,
-        },
-      },
-    },
-    orderBy: {
-      emblem_id: "asc",
-    },
-  });
+export const metadata: Metadata = {
+  title: "Emblems - Database - NieR Re[in] Guide",
+  description: "All emblems (Abstract, Bloody, Fractured...).",
+  openGraph: {
+    title: "Emblems - Database",
+    description: "All emblems (Abstract, Bloody, Fractured...).",
+    images: ["https://nierrein.guide/database/emblems.jpg"],
+    url: "https://nierrein.guide/database/emblems",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Emblems - Database",
+    description: "All emblems (Abstract, Bloody, Fractured...).",
+    images: ["https://nierrein.guide/database/emblems.jpg"],
+  },
+};
 
-  const characters = await cachedPrismaRead("dump", "character", "findMany", {
-    include: {
-      costume: {
-        where: {
-          rarity: "RARE",
-        },
-      },
-    },
-  });
-
-  const filteredCharacters = characters.filter(
-    (character) => character.costume.length > 0,
-  );
-
-  const props = JSON.parse(
-    JSON.stringify({
-      emblems,
-      characters: filteredCharacters,
-    }),
-  );
-
-  return <EmblemsPage {...props} />;
+export default function Page() {
+  return <EmblemsPage />;
 }

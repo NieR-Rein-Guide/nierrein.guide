@@ -587,7 +587,7 @@ function ExportButton({
               exportProgress.stage !== "error" && (
                 <div className="w-full h-2 bg-grey-foreground bordered overflow-hidden">
                   <div
-                    className="h-full bg-beige transition-all duration-300"
+                    className="h-full bg-beige transition-[width] duration-300"
                     style={{
                       width: `${
                         exportProgress.total > 0
@@ -778,7 +778,7 @@ function LoaderOverlay(): JSX.Element | null {
       <div className="flex flex-col items-center gap-4 text-beige">
         <div className="w-64 h-2 bg-grey-dark bordered overflow-hidden">
           <div
-            className="h-full bg-beige transition-all duration-300"
+            className="h-full bg-beige transition-[width] duration-300"
             style={{ width: `${progress}%` }}
           />
         </div>

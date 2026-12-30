@@ -40,7 +40,6 @@ import Button from "@mui/material/Button";
 import FormControl from "@mui/material/FormControl";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
-import Modal from "@mui/material/Modal";
 import Select from "@mui/material/Select";
 import { MdFilterAlt } from "react-icons/md";
 import { useWeaponsFilters } from "@store/weapons-filters";
@@ -48,6 +47,10 @@ import Stat from "@components/Stat";
 import DatabaseLayout from "@components/Layout/Database";
 import { useCurrentDate } from "@components/CurrentDateProvider";
 import ATTRIBUTES from "@utils/attributes";
+
+import dynamic from "next/dynamic";
+
+const Modal = dynamic(() => import("@mui/material/Modal"), { ssr: false });
 
 export type IWeapon = weapon & {
   weapon_ability_link: (weapon_ability_link & {

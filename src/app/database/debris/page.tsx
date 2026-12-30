@@ -1,23 +1,24 @@
+import type { Metadata } from "next";
 import DebrisPage from "./DebrisPage";
-import { cachedPrismaRead } from "@libs/cached-prisma";
-export const instant = false;
 
-export default async function Page() {
-  const debris = await cachedPrismaRead("dump", "debris", "findMany", {
-    orderBy: {
-      release_time: "desc",
-    },
-    include: {
-      costume: {
-        include: {
-          character: true,
-        },
-      },
-      character: true,
-    },
-  });
+export const metadata: Metadata = {
+  title: "Debris - Database - NieR Re[in] Guide",
+  description: "List of debris.",
+  openGraph: {
+    title: "Debris - Database",
+    description: "List of debris.",
+    images: ["https://nierrein.guide/database/debris.jpg"],
+    url: "https://nierrein.guide/database/debris",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Debris - Database",
+    description: "List of debris.",
+    images: ["https://nierrein.guide/database/debris.jpg"],
+  },
+};
 
-  const props = { debris };
-
-  return <DebrisPage {...props} />;
+export default function Page() {
+  return <DebrisPage />;
 }

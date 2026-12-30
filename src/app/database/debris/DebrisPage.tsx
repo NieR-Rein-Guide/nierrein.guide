@@ -1,8 +1,10 @@
 "use client";
 
 import type { JSX } from "react";
+import { useRegionSWR } from "@hooks/useRegionSWR";
+import LoadingState from "@components/LoadingState";
+import ErrorState from "@components/ErrorState";
 import Layout from "@components/Layout";
-import Meta from "@components/Meta";
 import MaterialTable from "@components/MaterialTable";
 import { ExportCsv, ExportPdf } from "@material-table/exporters";
 import DebrisThumbnail from "@components/DebrisThumbnail";
@@ -29,43 +31,53 @@ import { CharacterDiamond } from "@components/characters/CharacterRows";
 import Checkbox from "@mui/material/Checkbox";
 import { DEBRIS_RARITY, rarityLookup } from "@components/database/debris";
 
-interface DebrisPageProps {
+interface DebrisData {
   debris: (debris & {
     costume: (costume & {
       character: character;
     })[];
     character: character[];
   })[];
-  links?: costumes_link[];
-  costumes?: (costume & {
-    costume_ability_link: (costume_ability_link & {
-      costume_ability: costume_ability;
-    })[];
-    character: character;
-    costume_skill_link: (costume_skill_link & {
-      costume_skill: costume_skill;
-    })[];
-    costume_stat: costume_stat[];
-  })[];
 }
 
-export default function DebrisPage({ debris }: DebrisPageProps): JSX.Element {
+
+export default function DebrisPage(): JSX.Element {
+  const { data, error, isLoading, mutate } = useRegionSWR<DebrisData>("/api/debris");
+
   const addCostumePanel = usePanelStore((state) => state.addCostume);
-  const [filteredDebris, setFilteredDebris] = useState(debris);
+  const [filteredDebris, setFilteredDebris] = useState<DebrisData["debris"]>([]);
+
+  if (isLoading) {
+    return (
+      <Layout className="overflow-x-auto">
+        <section className="mx-auto p-6">
+          <DatabaseNavbar />
+          <LoadingState message="Loading debris..." />
+        </section>
+      </Layout>
+    );
+  }
+
+  if (error || !data) {
+    return (
+      <Layout className="overflow-x-auto">
+        <section className="mx-auto p-6">
+          <DatabaseNavbar />
+          <ErrorState error={error} onRetry={() => mutate()} message="Failed to load debris." />
+        </section>
+      </Layout>
+    );
+  }
+
+  const { debris } = data;
+  const displayDebris = filteredDebris.length > 0 ? filteredDebris : debris;
 
   return (
-    <Layout className="overflow-x-auto">
-      <Meta
-        title="Debris - Database"
-        description="List of debris."
-        cover="https://nierrein.guide/database/debris.jpg"
-      />
-
-      <section className="mx-auto p-6">
+    <Layout className="overflow-x-auto"><section className="mx-auto p-6">
         <DatabaseNavbar />
         <MaterialTable
-          title={`${filteredDebris.length} debris in the database.`}
-          data={filteredDebris}
+          title={`${displayDebris.length} debris in the database.`}
+          data={displayDebris}
           columns={[
             {
               field: "name",

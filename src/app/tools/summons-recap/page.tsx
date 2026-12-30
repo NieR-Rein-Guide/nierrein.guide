@@ -1,24 +1,22 @@
+import type { Metadata } from "next";
 import SummonsRecapPage from "./SummonsRecapPage";
-import { getAllCostumes } from "@models/costume";
-import { getAllWeapons } from "@models/weapon";
-export const instant = false;
 
-export default async function Page() {
-  const [costumesData, weaponsData] = await Promise.all([
-    getAllCostumes({
-      orderBy: {
-        release_time: "desc",
-      },
-    }),
-    getAllWeapons(),
-  ]);
+export const metadata: Metadata = {
+  title: "Summons Recap - NieR Re[in] Guide",
+  description: "Recap of your summons.",
+  openGraph: {
+    title: "Summons Recap",
+    description: "Recap of your summons.",
+    url: "https://nierrein.guide/tools/summons-recap",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Summons Recap",
+    description: "Recap of your summons.",
+  },
+};
 
-  const props = JSON.parse(
-    JSON.stringify({
-      costumes: costumesData.costumes,
-      weapons: weaponsData.weapons,
-    }),
-  );
-
-  return <SummonsRecapPage {...props} />;
+export default function Page() {
+  return <SummonsRecapPage />;
 }

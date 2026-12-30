@@ -214,7 +214,7 @@ export default function WeaponsToolbar({
                 "flex items-center gap-x-2 px-3 py-2 text-sm text-left transition-colors duration-150 cursor-pointer",
                 affinity === "all"
                   ? "bg-beige/15 text-beige-active"
-                  : "text-beige-inactive hover:bg-beige/5 hover:text-beige",
+                  : "text-beige-inactive hover:bg-beige/5 hover:text-beige transition-colors duration-150",
               )}
             >
               All affinities
@@ -227,7 +227,7 @@ export default function WeaponsToolbar({
                   "flex items-center gap-x-2 px-3 py-2 text-sm text-left transition-colors duration-150 cursor-pointer",
                   affinity === attr
                     ? "bg-beige/15 text-beige-active"
-                    : "text-beige-inactive hover:bg-beige/5 hover:text-beige",
+                    : "text-beige-inactive hover:bg-beige/5 hover:text-beige transition-colors duration-150",
                 )}
               >
                 <Element size={20} type={attr} />

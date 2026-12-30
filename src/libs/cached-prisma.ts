@@ -39,8 +39,12 @@ export function normalizeCacheValue(value: unknown): unknown {
 async function resolveRegionDatabase(
   database: Database,
   skipRegion = false,
+  regionOverride?: "GLOBAL" | "JP",
 ): Promise<Database> {
   if (database !== "dump" || skipRegion) return database;
+  if (regionOverride) {
+    return regionOverride === "JP" ? "dumpJp" : "dump";
+  }
   try {
     const store = await cookies();
     if (store.get("region")?.value === "JP") return "dumpJp";
@@ -72,10 +76,13 @@ const cachedQuery = cache(
 );
 
 /**
- * Read from Prisma without Next.js cache. The "use cache" directive was
- * removed because Next.js 16 cache serialization cannot handle Prisma 7
- * result objects (caused RangeError: Maximum call stack size exceeded).
- * TODO: re-introduce caching once queries are optimized (batched, selected).
+ * Read from Prisma with per-request deduplication via React.cache.
+ * Identical queries issued during a single request render only hit the
+ * database once. Results are normalized to plain JSON-serializable objects.
+ *
+ * Cross-request caching is handled at the API route level via Cache-Control
+ * headers (s-maxage + stale-while-revalidate) since Next.js 16 "use cache"
+ * cannot serialize Prisma 7 result objects.
  */
 export async function cachedPrismaRead<T = any>(
   database: Database,
@@ -83,8 +90,9 @@ export async function cachedPrismaRead<T = any>(
   operation: ReadOperation,
   args?: unknown,
   skipRegion = false,
+  regionOverride?: "GLOBAL" | "JP",
 ): Promise<T> {
-  const resolved = await resolveRegionDatabase(database, skipRegion);
+  const resolved = await resolveRegionDatabase(database, skipRegion, regionOverride);
   const result = await cachedQuery(
     resolved,
     model,

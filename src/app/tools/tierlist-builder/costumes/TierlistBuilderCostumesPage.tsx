@@ -1,8 +1,10 @@
 "use client";
 
 import type { JSX } from "react";
+import { useRegionSWR } from "@hooks/useRegionSWR";
+import LoadingState from "@components/LoadingState";
+import ErrorState from "@components/ErrorState";
 import Layout from "@components/Layout";
-import Meta from "@components/Meta";
 import SVG from "react-inlinesvg";
 import { produce } from "immer";
 import type {
@@ -35,13 +37,11 @@ import Autocomplete from "@mui/material/Autocomplete";
 import FormControl from "@mui/material/FormControl";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
-import Modal from "@mui/material/Modal";
 import TextField from "@mui/material/TextField";
 import Tooltip from "@mui/material/Tooltip";
 import Select from "@mui/material/Select";
 import BtnSecondary from "@components/btn/secondary";
 import axios from "axios";
-import dynamic from "next/dynamic";
 import toast from "react-hot-toast";
 import { useRouter, useSearchParams } from "next/navigation";
 import CostumeSelect from "@components/characters/CostumeSelect";
@@ -50,6 +50,10 @@ import { RANK_THUMBNAILS } from "@utils/rankThumbnails";
 import ATTRIBUTES from "@utils/attributes";
 import Element from "@components/Element";
 import { useCurrentDate } from "@components/CurrentDateProvider";
+
+import dynamic from "next/dynamic";
+
+const Modal = dynamic(() => import("@mui/material/Modal"), { ssr: false });
 
 const Wysiwyg = dynamic(() => import("@components/Wysiwyg"), {
   ssr: false,
@@ -97,7 +101,7 @@ const getListStyle = (isDraggingOver) => ({
   background: isDraggingOver ? "#bda699" : "#0C0C0C",
 });
 
-interface TierlistBuilderProps {
+interface TierlistBuilderData {
   costumes: (costume & {
     costume_ability_link: (costume_ability_link & {
       costume_ability: costume_ability;
@@ -111,18 +115,30 @@ interface TierlistBuilderProps {
   })[];
 }
 
-export default function TierlistBuilderCostumesPage({
-  costumes,
-}: TierlistBuilderProps): JSX.Element {
-  return (
-    <Layout>
-      <Meta
-        title="Tierlist Builder - Costumes"
-        description="Build your own costumes tier list."
-        cover="https://nierrein.guide/tools/tierlist-costumes.jpg"
-      />
 
-      <nav className="mb-8">
+export default function TierlistBuilderCostumesPage(): JSX.Element {
+  const { data, error, isLoading, mutate } = useRegionSWR<TierlistBuilderData>("/api/tierlist-builder/costumes");
+
+  if (isLoading) {
+    return (
+      <Layout>
+        <LoadingState message="Loading..." />
+      </Layout>
+    );
+  }
+
+  if (error || !data) {
+    return (
+      <Layout>
+        <ErrorState error={error} onRetry={() => mutate()} message="Failed to load data." />
+      </Layout>
+    );
+  }
+
+  const { costumes } = data;
+
+  return (
+    <Layout><nav className="mb-8">
         <Link href="/tierlists" passHref={true} className="btn">
           <SVG src="/decorations/arrow-left.svg" className="h-6" />
           <span>See all tier lists</span>
@@ -136,7 +152,7 @@ export default function TierlistBuilderCostumesPage({
   );
 }
 
-function TierlistBuilder({ costumes }: TierlistBuilderProps): JSX.Element {
+function TierlistBuilder({ costumes }: { costumes: TierlistBuilderData["costumes"] }): JSX.Element {
   const currentDate = useCurrentDate();
   const router = useRouter();
   const searchParams = useSearchParams();

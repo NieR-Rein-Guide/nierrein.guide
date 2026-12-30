@@ -212,7 +212,7 @@ export default function CharactersToolbar({
                 "flex items-center gap-x-2 px-3 py-2 text-sm text-left transition-colors duration-150 cursor-pointer",
                 affinity === "all"
                   ? "bg-beige/15 text-beige-active"
-                  : "text-beige-inactive hover:bg-beige/5 hover:text-beige",
+                  : "text-beige-inactive hover:bg-beige/5 hover:text-beige transition-colors duration-150",
               )}
             >
               All affinities
@@ -225,7 +225,7 @@ export default function CharactersToolbar({
                   "flex items-center gap-x-2 px-3 py-2 text-sm text-left transition-colors duration-150 cursor-pointer",
                   affinity === attr
                     ? "bg-beige/15 text-beige-active"
-                    : "text-beige-inactive hover:bg-beige/5 hover:text-beige",
+                    : "text-beige-inactive hover:bg-beige/5 hover:text-beige transition-colors duration-150",
                 )}
               >
                 <Element size={20} type={attr} />
@@ -348,7 +348,7 @@ export function SortSelect({
                     "focus-visible:outline-2 focus-visible:outline-beige-active",
                     option.value === value
                       ? "bg-beige/15 text-beige-active"
-                      : "text-beige-inactive hover:bg-beige/5 hover:text-beige",
+                      : "text-beige-inactive hover:bg-beige/5 hover:text-beige transition-colors duration-150",
                   )}
                 >
                   <span
@@ -397,7 +397,7 @@ export function QuickToggle({
         "focus-visible:outline-2 focus-visible:outline-beige-active focus-visible:outline-offset-2",
         isActive
           ? "bg-beige/15 border-beige/60 text-beige-active"
-          : "bg-grey-dark border-beige/20 text-beige-inactive hover:border-beige/50 hover:text-beige",
+          : "bg-grey-dark border-beige/20 text-beige-inactive hover:border-beige/50 hover:text-beige transition-colors duration-150",
       )}
     >
       <span

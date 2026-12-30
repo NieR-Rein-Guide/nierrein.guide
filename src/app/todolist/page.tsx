@@ -410,7 +410,7 @@ function TodoListItem({ todo, updateTodo }: TodoListItemProps) {
 
         <img
           className={classNames(
-            "absolute h-16 left-2 transform scale-90 ease-out-cubic transition-all",
+            "absolute h-16 left-2 transform scale-90 ease-out-cubic transition-transform",
             todo.checked ? "opacity-100 scale-100" : "opacity-0"
           )}
           src="/ui/costume_emblem/costume_emblem099_full.png"

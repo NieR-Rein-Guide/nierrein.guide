@@ -1,8 +1,11 @@
 "use client";
 
 import type { JSX } from "react";
+import { useRegionSWR } from "@hooks/useRegionSWR";
+import LoadingState from "@components/LoadingState";
+import ErrorState from "@components/ErrorState";
+import { useShallow } from "zustand/react/shallow";
 import Layout from "@components/Layout";
-import Meta from "@components/Meta";
 import Radio from "@components/form/Radio";
 import { LOADOUT_TYPES, useLoadoutStore } from "@store/loadout";
 import WeaponThumbnail from "@components/WeaponThumbnail";
@@ -10,7 +13,6 @@ import CostumeThumbnail from "@components/CostumeThumbnail";
 import CompanionThumbnail from "@components/CompanionThumbnail";
 import DebrisThumbnail from "@components/DebrisThumbnail";
 import { memo, useEffect, useState } from "react";
-import Modal from "@mui/material/Modal";
 import MaterialTable from "@components/MaterialTable";
 import { CDN_URL } from "@config/constants";
 import RARITY from "@utils/rarity";
@@ -57,7 +59,11 @@ import Link from "next/link";
 import { useInventoryStore } from "@store/inventory";
 import Checkbox from "@components/form/Checkbox";
 
-interface LoadoutBuilderProps {
+import dynamic from "next/dynamic";
+
+const Modal = dynamic(() => import("@mui/material/Modal"), { ssr: false });
+
+interface LoadoutBuilderData {
   costumes: (costume & {
     costume_ability_link: (costume_ability_link & {
       costume_ability: costume_ability;
@@ -86,79 +92,65 @@ interface LoadoutBuilderProps {
       large_set_description: string;
     };
   })[];
-  memoirsSetLookup;
-  abilitiesLookup;
-  charactersLookup;
-  weaponsAbilitiesLookup;
+  memoirsSetLookup: Record<string, string>;
+  abilitiesLookup: Record<string, string>;
+  charactersLookup: Record<string, string>;
+  weaponsAbilitiesLookup: Record<string, string>;
 }
 
-export default function LoadoutBuilderPage({
-  costumes,
-  weapons,
-  companions,
-  debris,
-  memoirs,
-  memoirsSetLookup,
-  abilitiesLookup,
-  charactersLookup,
-  weaponsAbilitiesLookup,
-}: LoadoutBuilderProps): JSX.Element {
-  /**
-   * Loadout slots
-   */
-  const slots = useLoadoutStore((state) => state.slots);
+export default function LoadoutBuilderPage(): JSX.Element {
+  const { data, error, isLoading, mutate } = useRegionSWR<LoadoutBuilderData>("/api/loadout-builder");
 
-  /**
-   * Select a costume
-   */
+  const slots = useLoadoutStore((state) => state.slots);
   const setCostume = useLoadoutStore((state) => state.setCostume);
   const costumeModal = useLoadoutStore((state) => state.costumeModal);
   const setCostumeModal = useLoadoutStore((state) => state.setCostumeModal);
-
-  /**
-   * Select up to 3 weapons
-   */
   const weaponsModal = useLoadoutStore((state) => state.weaponsModal);
   const setWeaponsModal = useLoadoutStore((state) => state.setWeaponsModal);
   const setWeapon = useLoadoutStore((state) => state.setWeapon);
-
-  /**
-   * Companion
-   */
   const companionModal = useLoadoutStore((state) => state.companionModal);
   const setCompanionModal = useLoadoutStore((state) => state.setCompanionModal);
   const setCompanion = useLoadoutStore((state) => state.setCompanion);
-
-  /**
-   * Debris
-   */
   const debrisModal = useLoadoutStore((state) => state.debrisModal);
   const setDebrisModal = useLoadoutStore((state) => state.setDebrisModal);
   const setDebris = useLoadoutStore((state) => state.setDebris);
-
-  /**
-   * Memoirs
-   */
   const memoirsModal = useLoadoutStore((state) => state.memoirsModal);
   const setMemoirsModal = useLoadoutStore((state) => state.setMemoirsModal);
   const setMemoir = useLoadoutStore((state) => state.setMemoir);
-
-  /**
-   * Inventory
-   */
   const [showOnlyInventory, setShowOnlyInventory] = useState(false);
   const ownedCostumes = useInventoryStore((state) => state.costumes);
   const ownedWeapons = useInventoryStore((state) => state.weapons);
 
-  return (
-    <Layout>
-      <Meta
-        title="Loadout Builder"
-        description="Build your own loadout."
-        cover="https://nierrein.guide/tools/loadout-builder.jpg"
-      />
+  if (isLoading) {
+    return (
+      <Layout>
+        <LoadingState message="Loading loadout builder..." />
+      </Layout>
+    );
+  }
 
-      <nav className="mb-8">
+  if (error || !data) {
+    return (
+      <Layout>
+        <ErrorState error={error} onRetry={() => mutate()} message="Failed to load loadout builder." />
+      </Layout>
+    );
+  }
+
+  const {
+    costumes,
+    weapons,
+    companions,
+    debris,
+    memoirs,
+    memoirsSetLookup,
+    abilitiesLookup,
+    charactersLookup,
+    weaponsAbilitiesLookup,
+  } = data;
+
+  return (
+    <Layout><nav className="mb-8">
         <Link href="/loadouts" passHref={true} className="btn">
           <SVG src="/decorations/arrow-left.svg" className="h-6" />
           <span>See all loadouts</span>
@@ -469,13 +461,15 @@ function LoadoutSettings({
 function LoadoutSave() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
-  const loadout = useLoadoutStore((state) => ({
-    title: state.title,
-    description: state.description,
-    type: state.type,
-    attribute: state.attribute,
-    slots: state.slots,
-  }));
+  const loadout = useLoadoutStore(
+    useShallow((state) => ({
+      title: state.title,
+      description: state.description,
+      type: state.type,
+      attribute: state.attribute,
+      slots: state.slots,
+    })),
+  );
 
   async function saveLoadout() {
     if (loading) return;

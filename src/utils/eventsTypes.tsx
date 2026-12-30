@@ -40,6 +40,6 @@ export const eventsTypes = {
   },
   campaign: {
     label: "Campaign",
-    icon: <img src="" alt="" />,
+    icon: null,
   },
 };

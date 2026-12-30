@@ -15,6 +15,7 @@ import RegionSelect from "@components/RegionSelect";
 import { ITEMS } from "@components/DatabaseNavbar";
 import { SEARCH_CONFIGURED } from "@config/search";
 import { trackEvent, umamiClick } from "@utils/umami";
+import { useReducedMotion } from "@utils/useReducedMotion";
 
 const Lottie = dynamic(() => import("react-lottie-player"), {
   ssr: false,
@@ -34,9 +35,27 @@ export default function Header(): JSX.Element {
   const [logoData, setLogoData] = useState<object | null>(null);
   const [isLogoLoaded, setIsLogoLoaded] = useState(false);
   const [isMac, setIsMac] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     setIsMac(/Mac|iPhone|iPad|iPod/.test(navigator.platform));
+  }, []);
+
+  useEffect(() => {
+    let ticking = false;
+    const handleScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          setIsScrolled(window.scrollY > 8);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
@@ -76,7 +95,19 @@ export default function Header(): JSX.Element {
 
   useEffect(() => {
     done();
+    setIsNavOpened(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (isNavOpened) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isNavOpened]);
 
   function handleNavToggle() {
     setIsNavOpened((prev) => !prev);
@@ -94,7 +125,7 @@ export default function Header(): JSX.Element {
               <a
                 href="https://nier.fandom.com/wiki/NieR_Reincarnation"
                 className={classNames(
-                  "group flex items-center gap-x-1 text-base px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
+                  "group flex items-center gap-x-1 text-base px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200 active:scale-[0.97] active:opacity-80",
                   umamiClick("external-link-nier-wiki"),
                 )}
               >
@@ -108,7 +139,7 @@ export default function Header(): JSX.Element {
               <a
                 href="https://reinlibrary.neocities.org/"
                 className={classNames(
-                  "group flex items-center gap-x-1 text-base px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
+                  "group flex items-center gap-x-1 text-base px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200 active:scale-[0.97] active:opacity-80",
                   umamiClick("external-link-rein-library"),
                 )}
               >
@@ -122,7 +153,7 @@ export default function Header(): JSX.Element {
               <a
                 href="https://nierrein.com/"
                 className={classNames(
-                  "group flex items-center gap-x-1 text-base px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
+                  "group flex items-center gap-x-1 text-base px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200 active:scale-[0.97] active:opacity-80",
                   umamiClick("external-link-nierrein-com"),
                 )}
               >
@@ -136,7 +167,7 @@ export default function Header(): JSX.Element {
               <a
                 href="https://www.youtube.com/@BillyCoolGR/featured"
                 className={classNames(
-                  "group flex items-center gap-x-1 text-base px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
+                  "group flex items-center gap-x-1 text-base px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200 active:scale-[0.97] active:opacity-80",
                   umamiClick("external-link-youtube-billycool"),
                 )}
               >
@@ -146,7 +177,7 @@ export default function Header(): JSX.Element {
               <a
                 href="https://www.youtube.com/@naotohex/videos"
                 className={classNames(
-                  "group flex items-center gap-x-1 text-base px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
+                  "group flex items-center gap-x-1 text-base px-2 py-1 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200 active:scale-[0.97] active:opacity-80",
                   umamiClick("external-link-youtube-naotohex"),
                 )}
               >
@@ -156,7 +187,7 @@ export default function Header(): JSX.Element {
               <a
                 href="https://lunar-tear.com/"
                 className={classNames(
-                  "group flex items-center gap-x-1 text-base px-2 py-1 ml-3 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200 relative before:absolute before:left-[-8px] before:top-[-8px] before:bottom-[-8px] before:w-0 before:border-l before:border-beige-inactive/20 before:content-['']",
+                  "group flex items-center gap-x-1 text-base px-2 py-1 ml-3 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200 active:scale-[0.97] active:opacity-80 relative before:absolute before:left-[-8px] before:top-[-8px] before:bottom-[-8px] before:w-0 before:border-l before:border-beige-inactive/20 before:content-['']", 
                   umamiClick("external-link-lunar-tear"),
                 )}
               >
@@ -170,7 +201,7 @@ export default function Header(): JSX.Element {
               <a
                 href="https://veritr1x.github.io/bunker/"
                 className={classNames(
-                  "group flex items-center gap-x-1 text-base px-2 py-1 ml-3 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200",
+                  "group flex items-center gap-x-1 text-base px-2 py-1 ml-3 rounded-md hover:bg-beige/10 hover:text-beige-active transition-colors duration-200 active:scale-[0.97] active:opacity-80",
                   umamiClick("external-link-bunker"),
                 )}
               >
@@ -191,13 +222,21 @@ export default function Header(): JSX.Element {
         </div>
       </div>
 
-      <header className="container relative">
-        <div className="flex justify-between items-center flex-wrap gap-y-8 mt-4 xl:mt-16 mb-12">
+      <header className="container sticky top-0 xl:relative z-[9999] xl:z-50">
+        <div
+          className={classNames(
+            "absolute inset-0 bg-grey-dark border-b border-beige/30 pointer-events-none xl:hidden",
+            reducedMotion ? "" : "transition-opacity duration-200",
+            isScrolled ? "opacity-100" : "opacity-0",
+          )}
+          aria-hidden="true"
+        />
+        <div className="relative flex justify-between items-center flex-wrap gap-y-8 mt-4 xl:mt-16 mb-12">
           <Link
             href="/"
             passHref={true}
             className={classNames(
-              "flex items-center relative group",
+              "flex items-center relative group active:scale-[0.97] transition-transform duration-150",
               umamiClick("nav-logo-home"),
             )}
             onMouseEnter={start}
@@ -262,7 +301,7 @@ export default function Header(): JSX.Element {
                       href={nav.href}
                       passHref={true}
                       className={classNames(
-                        "flex flex-col items-center justify-center",
+                        "flex flex-col items-center justify-center active:scale-[0.97] transition-transform duration-150",
                         pathname === nav.href ? "active" : null,
                         pathname !== nav.href ? "inactive" : null,
                         umamiClick(
@@ -293,7 +332,7 @@ export default function Header(): JSX.Element {
                         setIsSearchOpen(true);
                       }}
                       aria-label="Search"
-                      className="flex flex-col items-center justify-center inactive"
+                      className="flex flex-col items-center justify-center inactive active:scale-[0.97] transition-transform duration-150"
                     >
                       <div className="h-16 w-16 md:h-20 md:w-20 lg:h-24 lg:w-24 xl:h-16 xl:w-16">
                         <Image
@@ -331,7 +370,11 @@ export default function Header(): JSX.Element {
                 isNavOpened ? "scale-90" : "scale-100",
               )}
             >
-              <SVG src="/decorations/menu.svg" width={55} height={36} />
+              <SVG
+                src={isNavOpened ? "/decorations/menu-close.svg" : "/decorations/menu.svg"}
+                width={55}
+                height={36}
+              />
             </button>
           </div>
         </div>
@@ -339,7 +382,7 @@ export default function Header(): JSX.Element {
 
       <nav
         className={classNames(
-          "xl:flex flex-col gap-y-3 xl:flex-row justify-center gap-x-6 w-full relative bg-grey-dark border-y py-4 border-beige/50 -mt-8 xl:mt-0 mb-16 transition ease-out-cubic transform origin-top xl:scale-y-100 xl:max-h-full px-4 xl:px-0",
+          "xl:flex flex-col gap-y-3 xl:flex-row justify-start xl:justify-center gap-x-6 w-full bg-grey-dark border-beige/50 fixed inset-0 z-[9998] overflow-y-auto [-webkit-overflow-scrolling:touch] [overscroll-behavior:contain] pt-[120px] pb-4 px-4 xl:overflow-visible xl:relative xl:inset-auto xl:z-auto xl:border-y xl:py-4 xl:px-0 xl:mt-0 xl:mb-16 transition ease-out-cubic",
           isNavOpened ? "flex" : "hidden",
         )}
       >
@@ -349,7 +392,7 @@ export default function Header(): JSX.Element {
               key={item.href}
               href={item.href}
               className={classNames(
-                "group flex gap-x-2 items-center transition ease-out-cubic hover:text-white",
+                "group flex gap-x-2 items-center transition ease-out-cubic hover:text-white active:scale-[0.97] active:opacity-80 active:text-white duration-150",
                 pathname === item.href
                   ? "text-white pointer-events-none"
                   : "text-beige",
@@ -382,7 +425,7 @@ export default function Header(): JSX.Element {
                 setIsSearchOpen(true);
               }}
               aria-label="Search"
-              className="group flex gap-x-2 items-center transition ease-out-cubic hover:text-white text-beige"
+              className="group flex gap-x-2 items-center transition ease-out-cubic hover:text-white text-beige active:scale-[0.97] active:opacity-80 active:text-white duration-150"
             >
               <Image
                 className="transition ease-out-cubic opacity-50 group-hover:opacity-100"
@@ -391,13 +434,8 @@ export default function Header(): JSX.Element {
                 src="/icons/search.png"
                 alt="Search icon"
               />
-              <span className="inline-flex items-center gap-x-1">
-                <kbd className="rounded border border-beige/20 bg-beige/5 px-1.5 py-0.5 text-[10px] text-beige/60 font-sans">
-                  {isMac ? "⌘" : "Ctrl"}
-                </kbd>
-                <kbd className="rounded border border-beige/20 bg-beige/5 px-1.5 py-0.5 text-xs text-beige/60 font-sans">
-                  K
-                </kbd>
+              <span className="text-lg text-center font-display xl:text-xl">
+                Search
               </span>
             </button>
           )}
@@ -405,41 +443,46 @@ export default function Header(): JSX.Element {
         <div className="xl:hidden mt-4 pt-2 border-t border-beige/50">
           <h3 className="text-beige text-xl text-center">Database</h3>
         </div>
-        {ITEMS.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className={classNames(
-              "group flex gap-x-2 items-center transition ease-out-cubic hover:text-white",
-              pathname === item.href
-                ? "text-white pointer-events-none"
-                : "text-beige",
-              umamiClick(
-                `nav-database-${item.label.toLowerCase().replace(/\s+/g, "-")}`,
-              ),
-            )}
-          >
-            <Image
+        <div className="grid grid-cols-2 gap-4 xl:contents">
+          {ITEMS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
               className={classNames(
-                "transition ease-out-cubic group-hover:opacity-100",
-                pathname === item.href ? "opacity-100" : "opacity-50",
+                "group flex gap-x-2 items-center transition ease-out-cubic hover:text-white active:scale-[0.97] active:opacity-80 active:text-white duration-150",
+                pathname === item.href
+                  ? "text-white pointer-events-none"
+                  : "text-beige",
+                umamiClick(
+                  `nav-database-${item.label.toLowerCase().replace(/\s+/g, "-")}`,
+                ),
               )}
-              height={28}
-              width={28}
-              src={item.icon}
-              alt={`${item.label} icon`}
-            />
-            <span className="text-lg text-center font-display xl:text-xl">
-              {item.label}
-            </span>
-          </Link>
-        ))}
+            >
+              <Image
+                className={classNames(
+                  "transition ease-out-cubic group-hover:opacity-100",
+                  pathname === item.href ? "opacity-100" : "opacity-50",
+                )}
+                height={28}
+                width={28}
+                src={item.icon}
+                alt={`${item.label} icon`}
+              />
+              <span className="text-lg text-center font-display xl:text-xl">
+                {item.label}
+              </span>
+            </Link>
+          ))}
+        </div>
 
+        <div className="xl:hidden mt-4 pt-2 border-t border-beige/50">
+          <h3 className="text-beige text-xl text-center">Community Links</h3>
+        </div>
         <div className="grid grid-cols-2 gap-3 xl:hidden">
           <a
             href="https://nier.fandom.com/wiki/NieR_Reincarnation"
             className={classNames(
-              "flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200",
+              "flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white active:text-white transition-colors duration-200 active:scale-[0.97] active:opacity-80",
               umamiClick("external-link-mobile-nier-wiki"),
             )}
           >
@@ -453,7 +496,7 @@ export default function Header(): JSX.Element {
           <a
             href="https://reinlibrary.neocities.org/"
             className={classNames(
-              "flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200",
+              "flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white active:text-white transition-colors duration-200 active:scale-[0.97] active:opacity-80",
               umamiClick("external-link-mobile-rein-library"),
             )}
           >
@@ -467,7 +510,7 @@ export default function Header(): JSX.Element {
           <a
             href="https://nierrein.com/"
             className={classNames(
-              "flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200",
+              "flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white active:text-white transition-colors duration-200 active:scale-[0.97] active:opacity-80",
               umamiClick("external-link-mobile-nierrein-com"),
             )}
           >
@@ -481,7 +524,7 @@ export default function Header(): JSX.Element {
           <a
             href="https://www.youtube.com/@BillyCoolGR/featured"
             className={classNames(
-              "flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200",
+              "flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white active:text-white transition-colors duration-200 active:scale-[0.97] active:opacity-80",
               umamiClick("external-link-mobile-youtube-billycool"),
             )}
           >
@@ -490,19 +533,16 @@ export default function Header(): JSX.Element {
           <a
             href="https://www.youtube.com/@naotohex/videos"
             className={classNames(
-              "flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200",
+              "flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white active:text-white transition-colors duration-200 active:scale-[0.97] active:opacity-80",
               umamiClick("external-link-mobile-youtube-naotohex"),
             )}
           >
             <FaYoutube className="w-4 h-4 opacity-70" /> Naoto Hex
           </a>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3 xl:hidden">
           <a
             href="https://lunar-tear.com/"
             className={classNames(
-              "flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200",
+              "flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white active:text-white transition-colors duration-200 active:scale-[0.97] active:opacity-80",
               umamiClick("external-link-mobile-lunar-tear"),
             )}
           >
@@ -516,7 +556,7 @@ export default function Header(): JSX.Element {
           <a
             href="https://veritr1x.github.io/bunker/"
             className={classNames(
-              "flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white transition-colors duration-200",
+              "flex items-center gap-x-1.5 text-sm px-2.5 py-1.5 text-beige hover:text-white active:text-white transition-colors duration-200 active:scale-[0.97] active:opacity-80",
               umamiClick("external-link-mobile-bunker"),
             )}
           >

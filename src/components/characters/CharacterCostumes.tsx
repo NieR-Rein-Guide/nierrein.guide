@@ -36,7 +36,7 @@ export default function CharacterCostumes({
               rarity={RARITY[costume.rarity]}
               sizeClasses="min-h-16 min-w-16 h-16 w-16"
               imgClasses={classNames(
-                "transition-all filter group-hover:brightness-100",
+                "transition-[filter] duration-150 filter group-hover:brightness-100",
                 currentCostume.costume_id === costume.costume_id
                   ? ""
                   : "brightness-50"

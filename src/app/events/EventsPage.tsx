@@ -1,6 +1,7 @@
 "use client";
 
 import type { JSX } from "react";
+import Image from "next/image";
 import Meta from "@components/Meta";
 import * as Tabs from "@radix-ui/react-tabs";
 import Layout from "@components/Layout";
@@ -35,41 +36,43 @@ export default function Events({
           className="grid items-start md:grid-cols-12"
           defaultValue="All"
         >
-          <Tabs.List className="md:col-span-2 md:sticky md:top-16">
-            <TierlistTab className="w-full" index="All">
-              <span className="text-base text-shadow text-white">All</span>
-            </TierlistTab>
+          <div className="events-tabs-wrapper min-w-0 md:col-span-2 md:sticky md:top-16">
+            <Tabs.List className="events-tabs-list">
+              <TierlistTab className="md:w-full" index="All">
+                <span className="text-base text-shadow text-white">All</span>
+              </TierlistTab>
 
-            {GROUPS.map(([, value]) => {
-              const activeEvents: Event[] = value.events.filter(
-                (item: Event) =>
-                  new Date(item.attributes.end_date).getTime() >
-                  currentTimestamp,
-              );
+              {GROUPS.map(([, value]) => {
+                const activeEvents: Event[] = value.events.filter(
+                  (item: Event) =>
+                    new Date(item.attributes.end_date).getTime() >
+                    currentTimestamp,
+                );
 
-              return (
-                <TierlistTab
-                  key={value.label}
-                  index={value.label}
-                  className="w-full"
-                >
-                  <span className="text-base text-shadow text-white">
-                    {value.label}
-                  </span>
-                  {activeEvents?.length > 0 && (
-                    <span className="absolute top-0 right-4 md:-top-4 md:-right-4 text-xs mt-2">
-                      <img src="/icons/costumes/awaken_rank_icon_default.png" />
-                      <span className="font-labor absolute left-1/2 top-1/2 transform -translate-y-1/2 -translate-x-1/2 font-semibold text-white">
-                        {activeEvents.length}
-                      </span>
+                return (
+                  <TierlistTab
+                    key={value.label}
+                    index={value.label}
+                    className="md:w-full"
+                  >
+                    <span className="text-base text-shadow text-white">
+                      {value.label}
                     </span>
-                  )}
-                </TierlistTab>
-              );
-            })}
-          </Tabs.List>
+                    {activeEvents?.length > 0 && (
+                      <span className="absolute top-0 right-4 md:-top-4 md:-right-4 text-xs mt-2">
+                        <Image src="/icons/costumes/awaken_rank_icon_default.png" alt="" width={16} height={16} />
+                        <span className="font-labor absolute left-1/2 top-1/2 transform -translate-y-1/2 -translate-x-1/2 font-semibold text-white">
+                          {activeEvents.length}
+                        </span>
+                      </span>
+                    )}
+                  </TierlistTab>
+                );
+              })}
+            </Tabs.List>
+          </div>
 
-          <div className="mt-12 md:mt-0 md:col-span-10">
+          <div className="mt-12 min-w-0 md:mt-0 md:col-span-10">
             <Tabs.Content value="All">
               <EventsListing
                 type="all"

@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState, type JSX } from "react";
-import Meta from "@components/Meta";
+import { useRegionSWR } from "@hooks/useRegionSWR";
+import LoadingState from "@components/LoadingState";
+import ErrorState from "@components/ErrorState";
 import Layout from "@components/Layout";
 import { useSettingsStore } from "@store/settings";
 import { useInventoryStore } from "@store/inventory";
@@ -17,17 +19,15 @@ import {
 import type { character } from "@generated/prisma-dump/client";
 import type { ViewType } from "@components/characters/ViewSelector";
 
-interface WeaponsPageRedesignedProps {
+interface WeaponsPageData {
   weapons: IWeapon[];
   abilitiesLookup: { [key: string]: string };
   characters: character[];
 }
 
-export default function WeaponsPageRedesigned({
-  weapons,
-  abilitiesLookup,
-  characters,
-}: WeaponsPageRedesignedProps): JSX.Element {
+export default function WeaponsPageRedesigned(): JSX.Element {
+  const { data, error, isLoading, mutate } = useRegionSWR<WeaponsPageData>("/api/weapons-page");
+
   const currentDate = useCurrentDate();
   const showInventory = useSettingsStore((s) => s.showInventory);
   const order = useSettingsStore((s) => s.order);
@@ -49,10 +49,9 @@ export default function WeaponsPageRedesigned({
     setDisplayType(databaseDisplayType as ViewType);
   }, [databaseDisplayType]);
 
-  function handleViewChange(value: ViewType) {
-    setDisplayType(value);
-    setDatabaseDisplayType(value);
-  }
+  const weapons = data?.weapons ?? [];
+  const abilitiesLookup = data?.abilitiesLookup ?? {};
+  const characters = data?.characters ?? [];
 
   const filteredWeapons = useMemo(
     () =>
@@ -83,14 +82,29 @@ export default function WeaponsPageRedesigned({
     ],
   );
 
+  function handleViewChange(value: ViewType) {
+    setDisplayType(value);
+    setDatabaseDisplayType(value);
+  }
+
+  if (isLoading) {
+    return (
+      <Layout hasContainer={false}>
+        <LoadingState message="Loading weapons..." />
+      </Layout>
+    );
+  }
+
+  if (error || !data) {
+    return (
+      <Layout hasContainer={false}>
+        <ErrorState error={error} onRetry={() => mutate()} message="Failed to load weapons." />
+      </Layout>
+    );
+  }
+
   return (
     <Layout hasContainer={false}>
-      <Meta
-        title="Weapons"
-        description="All the weapons of NieR Re[in]carnation"
-        cover="https://nierrein.guide/cover-weapons.jpg"
-      />
-
       <div className={displayType === "table" ? "w-full px-2 md:px-4 lg:px-8 py-8" : "container py-8"}>
         <WeaponsToolbar
           characters={characters}

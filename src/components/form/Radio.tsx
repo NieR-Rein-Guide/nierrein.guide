@@ -27,12 +27,12 @@ export default function Radio({
         <span className={classNames("pl-10", labelClassname)}>{name}</span>
       )}
       <SVG
-        className="transform transition-all absolute -top-1"
+        className="transform transition-transform absolute -top-1"
         src="/decorations/radio.svg"
       />
       <SVG
         className={classNames(
-          "transform  transition-all absolute -top-1 ease-out-cubic",
+          "transform transition-transform absolute -top-1 ease-out-cubic",
           !isChecked && "opacity-0 scale-75",
           isChecked && "opacity-100 scale-100"
         )}

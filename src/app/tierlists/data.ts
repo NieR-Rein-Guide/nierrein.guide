@@ -11,14 +11,11 @@ export async function getTierlistsPageData(
   defaultTab: number,
   pvpSlug?: string,
 ) {
-  const query = await searchParams;
-  const { pve, pvp } = await getTiers();
-  const characters = await cachedPrismaRead(
-    "dump",
-    "character",
-    "findMany",
-    {},
-  );
+  const [query, { pve, pvp }, characters] = await Promise.all([
+    searchParams,
+    getTiers(),
+    cachedPrismaRead("dump", "character", "findMany", {}),
+  ]);
   const props = {
     characters,
     defaultTab,

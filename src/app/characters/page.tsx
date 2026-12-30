@@ -1,23 +1,24 @@
+import type { Metadata } from "next";
 import CharactersPageRedesigned from "@components/characters/CharactersPageRedesigned";
-import { getAllCostumes } from "@models/costume";
-import { cachedPrismaRead } from "@libs/cached-prisma";
-export const instant = false;
 
-export default async function Page() {
-  const [{ costumes, abilitiesLookup, charactersLookup }, characters] =
-    await Promise.all([
-      getAllCostumes({
-        orderBy: {
-          release_time: "desc",
-        },
-      }),
-      cachedPrismaRead("dump", "character", "findMany", {
-        orderBy: {
-          character_id: "asc",
-        },
-      }),
-    ]);
-  const props = { costumes, abilitiesLookup, charactersLookup, characters };
+export const metadata: Metadata = {
+  title: "Costumes - NieR Re[in] Guide",
+  description: "Costumes in the database.",
+  openGraph: {
+    title: "Costumes",
+    description: "Costumes in the database.",
+    images: ["https://nierrein.guide/cover-characters.jpg"],
+    url: "https://nierrein.guide/characters",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Costumes",
+    description: "Costumes in the database.",
+    images: ["https://nierrein.guide/cover-characters.jpg"],
+  },
+};
 
-  return <CharactersPageRedesigned {...props} />;
+export default function Page() {
+  return <CharactersPageRedesigned />;
 }

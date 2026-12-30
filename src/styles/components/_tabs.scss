@@ -5,3 +5,67 @@
 [data-radix-collection-item][data-state="active"] {
   @apply bg-beige text-grey-lighter;
 }
+
+.events-tabs-wrapper {
+  @media (max-width: 767px) {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 48px;
+      background: linear-gradient(
+        to right,
+        transparent,
+        theme("colors.grey.lighter") 80%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+  }
+}
+
+.events-tabs-list {
+  @media (max-width: 767px) {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 0;
+    scrollbar-width: thin;
+    scrollbar-color: theme("colors.beige.dark") transparent;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 48px;
+    padding-bottom: 4px;
+
+    &::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: theme("colors.beige.dark");
+      border-radius: 2px;
+    }
+
+    [role="tab"] {
+      flex-shrink: 0;
+      border-bottom: 2px solid transparent;
+      padding: 0.75rem 1rem;
+
+      &::before {
+        display: none;
+      }
+
+      &[data-state="active"] {
+        background: transparent;
+        border-bottom-color: theme("colors.beige.active");
+      }
+    }
+  }
+}
