@@ -231,7 +231,7 @@ export default function Header(): JSX.Element {
           )}
           aria-hidden="true"
         />
-        <div className="relative flex justify-between items-center flex-wrap gap-y-8 mt-4 xl:mt-16 mb-12">
+        <div className="relative flex justify-between items-center flex-wrap gap-y-8 mt-2 mb-2 xl:mt-16 xl:mb-12">
           <Link
             href="/"
             passHref={true}
@@ -382,7 +382,7 @@ export default function Header(): JSX.Element {
 
       <nav
         className={classNames(
-          "xl:flex flex-col gap-y-3 xl:flex-row justify-start xl:justify-center gap-x-6 w-full bg-grey-dark border-beige/50 fixed inset-0 z-[9998] overflow-y-auto [-webkit-overflow-scrolling:touch] [overscroll-behavior:contain] pt-[120px] pb-4 px-4 xl:overflow-visible xl:relative xl:inset-auto xl:z-auto xl:border-y xl:py-4 xl:px-0 xl:mt-0 xl:mb-16 transition ease-out-cubic",
+          "xl:flex flex-col gap-y-3 xl:flex-row justify-start xl:justify-center gap-x-6 w-full bg-grey-dark border-beige/50 fixed inset-0 z-[9998] overflow-y-auto [-webkit-overflow-scrolling:touch] [overscroll-behavior:contain] pt-[88px] pb-4 px-4 xl:overflow-visible xl:relative xl:inset-auto xl:z-auto xl:border-y xl:py-4 xl:px-0 xl:mt-0 xl:mb-16 transition ease-out-cubic",
           isNavOpened ? "flex" : "hidden",
         )}
       >
